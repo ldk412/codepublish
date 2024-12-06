@@ -1,5 +1,5 @@
--- @owner: opentestcase027
--- @date: 2022/5/12
+
+
 -- @testpoint: 自定义转换关系,指定assignment模式,创建成功
 
 --step1:建立自定义类型转换函数;expect:创建函数成功

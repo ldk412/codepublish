@@ -1,5 +1,5 @@
--- @owner: opentestcase027
--- @date: 2022/5/13
+
+
 -- @testpoint: 验证自定义类型转换函数名符合命名规则; 创建函数成功
 
 --step1:建立自定义类型转换函数;expect:创建函数成功

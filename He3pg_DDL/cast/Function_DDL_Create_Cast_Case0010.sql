@@ -1,5 +1,5 @@
--- @owner: opentestcase027
--- @date: 2022/5/13
+
+
 -- @testpoint: 显式调用模式下,自定义函数中argument_type的类型与cast的source_type类型不一致且不能二进制强转; 合理报错
 
 --step1:建立自定义类型转换函数;expect:创建函数成功

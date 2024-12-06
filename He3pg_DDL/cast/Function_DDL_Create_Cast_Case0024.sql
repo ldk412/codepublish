@@ -1,5 +1,5 @@
--- @owner: opentestcase027
--- @date: 2022/5/13
+
+
 -- @testpoint: 自定义转换函数，加入第二个非必填参数。自定义转换关系assignment模式下insert into操作隐含调用;调用成功
 
 --step1:建立自定义类型转换函数;expect:创建函数成功
