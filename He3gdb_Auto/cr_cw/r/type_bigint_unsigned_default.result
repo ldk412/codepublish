@@ -1,0 +1,82 @@
+#--source connect.inc
+#
+# data_type_test#bigint
+#
+# Setup
+drop database if exists gdbtest;
+create database gdbtest;
+use gdbtest;
+# Test
+drop table if exists t1;
+# CASE 1
+CREATE TABLE t1 (
+id BIGINT NOT NULL,
+c1 bigint UNSIGNED default 100,
+c2 bigint UNSIGNED default 100,
+PRIMARY KEY (id)
+)distributed by hash(id)(g1,g2);
+# CASE 2
+insert into t1 (id) values(1);
+insert into t1 (id) values(2);
+insert into t1 (id) values(3);
+insert into t1 (id) values(4);
+insert into t1 (id) values(5);
+# CASE 3
+select * from t1;
+ID	C1	C2
+1	100	100
+2	100	100
+3	100	100
+4	100	100
+5	100	100
+select * from t1 where id = 1;
+ID	C1	C2
+1	100	100
+select * from t1 storagedb g1;
+ID	C1	C2
+select * from t1 storagedb g2;
+ID	C1	C2
+1	100	100
+2	100	100
+3	100	100
+4	100	100
+5	100	100
+# CASE 4
+update t1 set c1 = c1 + 10;
+select * from t1;
+ID	C1	C2
+1	110	100
+2	110	100
+3	110	100
+4	110	100
+5	110	100
+update t1 set c2 = c2 + 100 where id = 2;
+select * from t1;
+ID	C1	C2
+1	110	100
+2	110	200
+3	110	100
+4	110	100
+5	110	100
+# CASE 5
+delete from t1 where id = 5;
+select * from t1;
+ID	C1	C2
+1	110	100
+2	110	200
+3	110	100
+4	110	100
+# CASE 6
+truncate t1;
+select * from t1;
+ID	C1	C2
+# CASE 7
+drop table t1;
+CREATE TABLE t1 (
+id INT NOT NULL,
+c1 int,
+c2 int,
+PRIMARY KEY (id)
+)distributed by hash(id)(g1,g2);
+# Cleanup
+DROP DATABASE gdbtest;

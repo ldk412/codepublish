@@ -1,0 +1,45 @@
+#--source connect.inc
+#
+# data_DDL_test#
+#
+# Setup
+drop database if exists gdbtest;
+create database gdbtest;
+use gdbtest;
+# Test
+# Case1
+CREATE TABLE IF NOT EXISTS gdbtest.dup_t1(
+int_1 INT NOT NULL PRIMARY KEY,
+set_1 SET('One','Two','Three','Four') NOT NULL,
+set_2 SET('A','B','C','D','E','F','G'),
+enum_1 ENUM('S', 'M', 'L', 'XL', 'XXL', 'XXXL') NOT NULL,
+enum_2 ENUM('F','M') NOT NULL
+) DISTRIBUTED BY DUPLICATE(g1,g2);
+insert into dup_t1 values(1,'One','A','M','F');
+insert into dup_t1 values(2,'Two','B','L','F');
+insert into dup_t1 values(3,'Three','C','S','F');
+insert into dup_t1 values(4,'Four','D','XL','F');
+insert into dup_t1 values(5,'Four','E','XXL','F');
+select * from dup_t1;
+INT_1	SET_1	SET_2	ENUM_1	ENUM_2
+1	One	A	M	F
+2	Two	B	L	F
+3	Three	C	S	F
+4	Four	D	XL	F
+5	Four	E	XXL	F
+select * from dup_t1 storagedb g1;
+INT_1	SET_1	SET_2	ENUM_1	ENUM_2
+1	One	A	M	F
+2	Two	B	L	F
+3	Three	C	S	F
+4	Four	D	XL	F
+5	Four	E	XXL	F
+select * from dup_t1 storagedb g2;
+INT_1	SET_1	SET_2	ENUM_1	ENUM_2
+1	One	A	M	F
+2	Two	B	L	F
+3	Three	C	S	F
+4	Four	D	XL	F
+5	Four	E	XXL	F
+# Cleanup
+DROP DATABASE gdbtest;

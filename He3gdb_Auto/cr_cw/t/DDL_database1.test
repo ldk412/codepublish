@@ -1,0 +1,19 @@
+--echo #--source connect.inc
+--echo #
+--echo # data_DDL_test#create_database
+--echo #
+--disable_warnings
+
+--echo # Setup
+drop database if exists gdbtest;
+
+--echo # Test
+--echo # Case1
+create database gdbtest;
+--echo # Case2
+use gdbtest;
+--echo # Case3
+drop database gdbtest;
+
+--echo # Cleanup
+DROP DATABASE if exists gdbtest;

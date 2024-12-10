@@ -1,0 +1,60 @@
+--echo #--source connect.inc
+--echo #
+--echo # data_type_test#clob
+--echo #
+--disable_warnings
+
+--echo # Setup
+drop database if exists gdbtest;
+create database gdbtest;
+use gdbtest;
+
+--echo # Test
+drop table if exists t1;
+
+--echo # CASE 1
+CREATE TABLE t1 (
+  id char(100) NOT NULL,
+  c1 clob,
+  c2 clob,
+  PRIMARY KEY (id)
+)distributed by hash(id)(g1,g2);
+
+--echo # CASE 2
+insert into t1 values('aaa','aaa','aaa');
+insert into t1 values('bbb','bbb','bbb');
+insert into t1 values('ccc','ccc','ccc');
+insert into t1 values('ddd','ddd','ddd');
+insert into t1 values('eee','eee','eee');
+
+--echo # CASE 3
+select * from t1;
+select * from t1 where id = 'aaa';
+select * from t1 storagedb g1;
+select * from t1 storagedb g2;
+
+--echo # CASE 4
+update t1 set c1 = 'fdjwqal';
+select * from t1;
+update t1 set c2 = 'l2erjl' where id = 'bbb';
+select * from t1;
+
+--echo # CASE 5
+delete from t1 where id = 'eee';
+select * from t1;
+
+--echo # CASE 6
+truncate t1;
+select * from t1;
+
+--echo # CASE 7
+drop table t1;
+CREATE TABLE t1 (
+  id INT NOT NULL,
+  c1 int,
+  c2 int,
+  PRIMARY KEY (id)
+)distributed by hash(id)(g1,g2);
+
+--echo # Cleanup
+DROP DATABASE gdbtest;

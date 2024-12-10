@@ -1,0 +1,27 @@
+--echo #--source connect.inc
+--echo #
+--echo # data_DDL_test#
+--echo #
+--disable_warnings
+
+--echo # Setup
+drop database if exists gdbtest;
+create database gdbtest;
+use gdbtest;
+
+--echo # Test
+--echo # Case1
+CREATE TABLE t1(id INT NOT NULL,
+c1 DATE NOT NULL,
+c2 DATE NOT NULL,
+c3 int NOT NULL,
+flag char(100),
+PRIMARY KEY (id)
+)
+DISTRIBUTED BY HASH(id) (g1,g2);
+
+
+select STR_TO_DATE('2024,10,31','%Y,%m,%d');
+
+--echo # Cleanup
+DROP DATABASE gdbtest;

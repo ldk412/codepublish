@@ -1,0 +1,37 @@
+--echo #--source connect.inc
+--echo #
+--echo # data_DDL_test#
+--echo #
+--disable_warnings
+
+--echo # Setup
+drop database if exists gdbtest;
+create database gdbtest;
+use gdbtest;
+
+--echo # Test
+--echo # Case1
+CREATE TABLE t1(id INT NOT NULL,
+c1 TIMESTAMP NOT NULL,
+c2 DATETIME NOT NULL,
+c3 int NOT NULL,
+flag char(100),
+PRIMARY KEY (id)
+)
+DISTRIBUTED BY HASH(id) (g1,g2);
+
+insert into t1 values(1,'2024-10-30 17:30:00','2024-10-30 17:30:00',10,'FST');
+insert into t1 values(2,'2024-10-30 17:30:00','2024-10-30 17:30:00',20,'SEC');
+insert into t1 values(3,'2024-10-30 17:30:00','2024-10-30 17:30:00',30,'SEC');
+insert into t1 values(4,'2024-10-30 17:30:00','2024-10-30 17:30:00',40,'THD');
+insert into t1 values(5,'2024-10-30 17:30:00','2024-10-30 17:30:00',50,'THD');
+
+SELECT TIME(c1) from t1;
+select TIME(c2) from t1;
+
+select TIME('2024-10-31 17:30:00');
+select TIME('17:30:00');
+
+
+--echo # Cleanup
+DROP DATABASE gdbtest;

@@ -1,0 +1,38 @@
+#--source connect.inc
+#
+# data_DDL_test#
+#
+# Setup
+drop database if exists gdbtest;
+create database gdbtest;
+use gdbtest;
+# Test
+# Case1
+CREATE TABLE titles(
+title_id INT NOT NULL,
+title VARCHAR(80) NOT NULL,
+pub_id VARCHAR(4),
+PRIMARY KEY (title_id)
+)
+DISTRIBUTED BY HASH(title_id) (g1,g2);
+insert into titles values(1,'a','c');
+select * from titles;
+TITLE_ID	TITLE	PUB_ID
+1	a	c
+select * from titles storagedb g1;
+TITLE_ID	TITLE	PUB_ID
+select * from titles storagedb g2;
+TITLE_ID	TITLE	PUB_ID
+1	a	c
+# Case2
+create table t2 as select * from titles;
+select * from t2;
+TITLE_ID	TITLE	PUB_ID
+1	a	c
+select * from t2 storagedb g1;
+TITLE_ID	TITLE	PUB_ID
+select * from t2 storagedb g2;
+TITLE_ID	TITLE	PUB_ID
+1	a	c
+# Cleanup
+DROP DATABASE gdbtest;

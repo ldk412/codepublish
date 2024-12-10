@@ -1,0 +1,22 @@
+#--source connect.inc
+#
+# data_type_test#time
+#
+# Setup
+drop database if exists gdbtest;
+create database gdbtest;
+use gdbtest;
+# Test
+drop table if exists t1;
+# CASE 1
+CREATE TABLE t1 (
+id time NOT NULL,
+c1 time,
+c2 time,
+PRIMARY KEY (id)
+)distributed by hash(id)(g1,g2);
+# CASE 2
+insert into t1 values('838:59:59','-842:59:59','840:59:59');
+ERROR HY000: ORA-01722: Incorrect time value: '-842:59:59' for column 'c1' at row 1(Proxyid:1 Clusterid:1 Groupid:2 DBid:4),please rollback!
+# Cleanup
+DROP DATABASE gdbtest;

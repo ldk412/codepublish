@@ -1,0 +1,46 @@
+#--source connect.inc
+#
+# data_DDL_test#
+#
+# Setup
+drop database if exists gdbtest;
+create database gdbtest;
+use gdbtest;
+# Test
+# Case1
+CREATE TABLE t1(id INT NOT NULL,
+c1 CHAR(100) NOT NULL,
+c2 VARCHAR(100) NOT NULL,
+c3 VARCHAR2(100) NOT NULL,
+flag char(100),
+PRIMARY KEY (id)
+)
+DISTRIBUTED BY HASH(id) (g1,g2);
+insert into t1 values(1,'ABC','123','FST','FST');
+insert into t1 values(2,'DEF','456','SEC','SEC');
+insert into t1 values(3,'GHI','789','SEC','SEC');
+insert into t1 values(4,'JKL','A01','THD','THD');
+insert into t1 values(5,'MNO','A02','THD','THD');
+select RAWTOHEX(c1) from t1;
+RAWTOHEX(C1)
+414243
+444546
+474849
+4A4B4C
+4D4E4F
+select RAWTOHEX(c2) from t1;
+RAWTOHEX(C2)
+313233
+343536
+373839
+413031
+413032
+select RAWTOHEX(c3) from t1;
+RAWTOHEX(C3)
+465354
+534543
+534543
+544844
+544844
+# Cleanup
+DROP DATABASE gdbtest;

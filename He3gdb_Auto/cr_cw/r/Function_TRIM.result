@@ -1,0 +1,49 @@
+#--source connect.inc
+#
+# data_DDL_test#
+#
+# Setup
+drop database if exists gdbtest;
+create database gdbtest;
+use gdbtest;
+# Test
+# Case1
+CREATE TABLE t1(id INT NOT NULL,
+c1 CHAR(100) NOT NULL,
+c2 VARCHAR(100) NOT NULL,
+c3 VARCHAR2(100) NOT NULL,
+flag char(100),
+PRIMARY KEY (id)
+)
+DISTRIBUTED BY HASH(id) (g1,g2);
+insert into t1 values(1,'ABC','123','FST','FST');
+insert into t1 values(2,'DEF','456','SEC','SEC');
+insert into t1 values(3,'GHI','789','SEC','SEC');
+insert into t1 values(4,'JKL','A01','THD','THD');
+insert into t1 values(5,'MNO','A02','THD','THD');
+select TRIM(c1) from t1;
+TRIM(C1)
+ABC
+DEF
+GHI
+JKL
+MNO
+select TRIM(c2) from t1;
+TRIM(C2)
+123
+456
+789
+A01
+A02
+select TRIM(c3) from t1;
+TRIM(C3)
+FST
+SEC
+SEC
+THD
+THD
+select TRIM('        242 dada4e 12 sW ');
+TRIM('        242 DADA4E 12 SW ')
+242 dada4e 12 sW
+# Cleanup
+DROP DATABASE gdbtest;

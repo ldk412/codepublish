@@ -1,0 +1,15 @@
+#--source connect.inc
+#
+# data_DDL_test#create_database
+#
+# Setup
+drop database if exists gdbtest;
+# Test
+# Case1
+create database gdbtest;
+# Case2
+use gdbtest;
+# Case3
+drop database gdbtest;
+# Cleanup
+DROP DATABASE if exists gdbtest;

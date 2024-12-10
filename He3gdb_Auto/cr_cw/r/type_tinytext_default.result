@@ -1,0 +1,82 @@
+#--source connect.inc
+#
+# data_type_test#tinytext
+#
+# Setup
+drop database if exists gdbtest;
+create database gdbtest;
+use gdbtest;
+# Test
+drop table if exists t1;
+# CASE 1
+CREATE TABLE t1 (
+id char(100)  NOT NULL,
+c1 tinytext default null,
+c2 tinytext default null,
+PRIMARY KEY (id)
+)distributed by hash(id)(g1,g2);
+# CASE 2
+insert into t1 (id) values('aaa');
+insert into t1 (id) values('bbb');
+insert into t1 (id) values('ccc');
+insert into t1 (id) values('ddd');
+insert into t1 (id) values('eee');
+# CASE 3
+select * from t1;
+ID	C1	C2
+bbb	NULL	NULL
+ccc	NULL	NULL
+ddd	NULL	NULL
+eee	NULL	NULL
+aaa	NULL	NULL
+select * from t1 where id = 'aaa';
+ID	C1	C2
+aaa	NULL	NULL
+select * from t1 storagedb g1;
+ID	C1	C2
+bbb	NULL	NULL
+ccc	NULL	NULL
+ddd	NULL	NULL
+eee	NULL	NULL
+select * from t1 storagedb g2;
+ID	C1	C2
+aaa	NULL	NULL
+# CASE 4
+update t1 set c1 = 'fdjwqal';
+select * from t1;
+ID	C1	C2
+bbb	fdjwqal	NULL
+ccc	fdjwqal	NULL
+ddd	fdjwqal	NULL
+eee	fdjwqal	NULL
+aaa	fdjwqal	NULL
+update t1 set c2 = 'l2erjl' where id = 'bbb';
+select * from t1;
+ID	C1	C2
+bbb	fdjwqal	l2erjl
+ccc	fdjwqal	NULL
+ddd	fdjwqal	NULL
+eee	fdjwqal	NULL
+aaa	fdjwqal	NULL
+# CASE 5
+delete from t1 where id = 'ccc';
+select * from t1;
+ID	C1	C2
+bbb	fdjwqal	l2erjl
+ddd	fdjwqal	NULL
+eee	fdjwqal	NULL
+aaa	fdjwqal	NULL
+# CASE 6
+truncate t1;
+select * from t1;
+ID	C1	C2
+# CASE 7
+drop table t1;
+CREATE TABLE t1 (
+id INT NOT NULL,
+c1 int,
+c2 int,
+PRIMARY KEY (id)
+)distributed by hash(id)(g1,g2);
+# Cleanup
+DROP DATABASE gdbtest;

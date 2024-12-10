@@ -1,0 +1,36 @@
+--echo #--source connect.inc
+--echo #
+--echo # data_DDL_test#
+--echo #
+--disable_warnings
+
+--echo # Setup
+drop database if exists gdbtest;
+create database gdbtest;
+use gdbtest;
+
+--echo # Test
+--echo # Case1
+CREATE TABLE t1(
+id INT KEY,
+f DATETIME
+)
+DISTRIBUTED BY HASH(f)(g1,g2);
+
+insert into t1 values(1,'2024-10-15 15:45:45');
+insert into t1 values(2,'2024-10-15 15:45:45');
+
+
+select * from t1;
+select * from t1 storagedb g1;
+select * from t1 storagedb g2;
+--echo # Case2
+create table t2 like t1;
+insert into t2 select * from t1;
+
+select * from t2;
+select * from t2 storagedb g1;
+select * from t2 storagedb g2;
+
+--echo # Cleanup
+DROP DATABASE gdbtest;

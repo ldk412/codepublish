@@ -1,0 +1,77 @@
+#--source connect.inc
+#
+# data_type_test#year
+#
+# Setup
+drop database if exists gdbtest;
+create database gdbtest;
+use gdbtest;
+# Test
+drop table if exists t1;
+# CASE 1
+CREATE TABLE t1 (
+id year NOT NULL,
+c1 year,
+c2 year,
+PRIMARY KEY (id)
+)distributed by hash(id)(g1,g2);
+# CASE 2
+insert into t1 values('0000','0000','0000');
+insert into t1 values('2155','2155','2155');
+insert into t1 values('69','69','69');
+# CASE 3
+select * from t1;
+ID	C1	C2
+2155	2155	2155
+0000	0000	0000
+2069	2069	2069
+select * from t1 where id = '0000';
+ID	C1	C2
+0000	0000	0000
+select * from t1 where id = '2155';
+ID	C1	C2
+2155	2155	2155
+select * from t1 where id = '69';
+ID	C1	C2
+2069	2069	2069
+select * from t1 storagedb g1;
+ID	C1	C2
+2155	2155	2155
+select * from t1 storagedb g2;
+ID	C1	C2
+0000	0000	0000
+2069	2069	2069
+# CASE 4
+update t1 set c2 = '1994' where id = '0000';
+select * from t1;
+ID	C1	C2
+2155	2155	2155
+0000	0000	1994
+2069	2069	2069
+update t1 set c2 = '1994' where id = '2155';
+select * from t1;
+ID	C1	C2
+2155	2155	1994
+0000	0000	1994
+2069	2069	2069
+update t1 set c2 = '1994' where id = '69';
+select * from t1;
+ID	C1	C2
+2155	2155	1994
+0000	0000	1994
+2069	2069	1994
+# CASE 5
+delete from t1 where id = '0000';
+select * from t1;
+ID	C1	C2
+2155	2155	1994
+2069	2069	1994
+delete from t1 where id = '2155';
+select * from t1;
+ID	C1	C2
+2069	2069	1994
+delete from t1 where id = '69';
+select * from t1;
+ID	C1	C2
+# Cleanup
+DROP DATABASE gdbtest;

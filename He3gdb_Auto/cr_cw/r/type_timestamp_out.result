@@ -1,0 +1,22 @@
+#--source connect.inc
+#
+# data_type_test#timestamp
+#
+# Setup
+drop database if exists gdbtest;
+create database gdbtest;
+use gdbtest;
+# Test
+drop table if exists t1;
+# CASE 1
+CREATE TABLE t1 (
+id timestamp NOT NULL,
+c1 timestamp,
+c2 timestamp,
+PRIMARY KEY (id)
+)distributed by hash(id)(g1,g2);
+# CASE 2
+insert into t1 values('1971-01-01 00:00:01.000000','1970-01-01 00:00:01.000000','2040-01-19 03:14:07.999999');
+ERROR HY000: ORA-01722: Incorrect datetime value: '1970-01-01 00:00:01.000000' for column 'c1' at row 1(Proxyid:1 Clusterid:1 Groupid:1 DBid:2),please rollback!
+# Cleanup
+DROP DATABASE gdbtest;

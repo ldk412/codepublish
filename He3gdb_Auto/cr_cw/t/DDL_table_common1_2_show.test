@@ -1,0 +1,36 @@
+--echo #--source connect.inc
+--echo #
+--echo # data_DDL_test#
+--echo #
+--disable_warnings
+
+--echo # Setup
+drop database if exists gdbtest;
+create database gdbtest;
+use gdbtest;
+
+--echo # Test
+--echo # Case1
+CREATE TABLE titles(
+title_id INT NOT NULL,
+title VARCHAR(80) NOT NULL,
+pub_id VARCHAR(4),
+PRIMARY KEY (title_id)
+)
+DISTRIBUTED BY HASH(title_id) (g1,g2);
+
+insert into titles values(1,'a','c');
+
+show create table titles;
+
+--echo # Case2
+create table t2 as select * from titles;
+
+select * from t2;
+select * from t2 storagedb g1;
+select * from t2 storagedb g2;
+
+show create table t2;
+
+--echo # Cleanup
+DROP DATABASE gdbtest;

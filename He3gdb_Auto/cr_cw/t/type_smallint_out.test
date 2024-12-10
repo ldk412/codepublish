@@ -1,0 +1,28 @@
+--echo #--source connect.inc
+--echo #
+--echo # data_type_test#smallint
+--echo #
+--disable_warnings
+
+--echo # Setup
+drop database if exists gdbtest;
+create database gdbtest;
+use gdbtest;
+
+--echo # Test
+drop table if exists t1;
+
+--echo # CASE 1
+CREATE TABLE t1 (
+  id smallint NOT NULL,
+  c1 smallint,
+  c2 smallint,
+  PRIMARY KEY (id)
+)distributed by hash(id)(g1,g2);
+
+--echo # CASE 2
+--error 1438
+insert into t1 values(-32768,-32769,32768);
+
+--echo # Cleanup
+DROP DATABASE gdbtest;

@@ -1,0 +1,42 @@
+--echo #--source connect.inc
+--echo #
+--echo # data_DDL_test#
+--echo #
+--disable_warnings
+
+--echo # Setup
+drop database if exists gdbtest;
+create database gdbtest;
+use gdbtest;
+
+--echo # Test
+--echo # Case1
+CREATE TABLE IF NOT EXISTS gdbtest.dup_t1(
+int_1 INT NOT NULL PRIMARY KEY,
+set_1 SET('One','Two','Three','Four') NOT NULL,
+set_2 SET('A','B','C','D','E','F','G'),
+enum_1 ENUM('S', 'M', 'L', 'XL', 'XXL', 'XXXL') NOT NULL,
+enum_2 ENUM('F','M') NOT NULL
+) DISTRIBUTED BY DUPLICATE(g1,g2);
+
+insert into dup_t1 values(1,'One','A','M','F');
+insert into dup_t1 values(2,'Two','B','L','F');
+insert into dup_t1 values(3,'Three','C','S','F');
+insert into dup_t1 values(4,'Four','D','XL','F');
+insert into dup_t1 values(5,'Four','E','XXL','F');
+
+select * from dup_t1;
+select * from dup_t1 storagedb g1;
+select * from dup_t1 storagedb g2;
+
+
+--echo # Case2
+create table t2 like dup_t1;
+insert into t2 select * from dup_t1;
+
+select * from t2;
+select * from t2 storagedb g1;
+select * from t2 storagedb g2;
+
+--echo # Cleanup
+DROP DATABASE gdbtest;

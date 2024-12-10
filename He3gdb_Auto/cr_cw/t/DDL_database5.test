@@ -1,0 +1,19 @@
+--echo #--source connect.inc
+--echo #
+--echo # data_DDL_test#create_database
+--echo #
+--disable_warnings
+
+--echo # Setup
+drop database if exists gdbtest;
+
+--echo # Test
+--echo # Case1
+create database gdbtest character set utf8;
+--echo # Case2
+ALTER DATABASE gdbtest DEFAULT CHARACTER SET gbk;
+--echo # Case3
+drop database if exists gdbtest;
+
+--echo # Cleanup
+drop database if exists gdbtest;

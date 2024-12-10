@@ -1,0 +1,45 @@
+#--source connect.inc
+#
+# data_DDL_test#
+#
+# Setup
+drop database if exists gdbtest;
+create database gdbtest;
+use gdbtest;
+# Test
+# Case1
+CREATE TABLE gdbtest.titles (
+year_col INT,
+col2 CHAR(5) NOT NULL PRIMARY KEY)
+DISTRIBUTED BY RANGE(year_col)(
+g1[0,1970) [2000,2010) [1990,1995),
+g2[1970,1990));
+insert into titles values(100,'a');
+insert into titles values(2000,'b');
+insert into titles values(1970,'c');
+insert into titles values(1990,'d');
+show create table titles;
+TABLE	CREATE TABLE
+titles	CREATE TABLE `titles` (
+  `year_col` int DEFAULT NULL,
+  `col2` char(5) NOT NULL,
+  PRIMARY KEY (`col2`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin
+ DISTRIBUTED BY RANGE(`year_col`)(
+g1[0,1970) [2000,2010) [1990,1995),
+g2[1970,1990))
+# Case2
+create table t2 like titles;
+insert into t2 select * from titles;
+show create table t2;
+TABLE	CREATE TABLE
+t2	CREATE TABLE `t2` (
+  `year_col` int DEFAULT NULL,
+  `col2` char(5) NOT NULL,
+  PRIMARY KEY (`col2`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin
+ DISTRIBUTED BY RANGE(`year_col`)(
+g1[0,1970) [2000,2010) [1990,1995),
+g2[1970,1990))
+# Cleanup
+DROP DATABASE gdbtest;

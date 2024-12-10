@@ -1,0 +1,48 @@
+#--source connect.inc
+#
+# data_DDL_test#
+#
+# Setup
+drop database if exists gdbtest;
+create database gdbtest;
+use gdbtest;
+# Test
+# Case1
+CREATE TABLE IF NOT EXISTS gdbtest.dup_t1(
+int_1 INT NOT NULL PRIMARY KEY,
+set_1 SET('One','Two','Three','Four') NOT NULL,
+set_2 SET('A','B','C','D','E','F','G'),
+enum_1 ENUM('S', 'M', 'L', 'XL', 'XXL', 'XXXL') NOT NULL,
+enum_2 ENUM('F','M') NOT NULL
+) DISTRIBUTED BY DUPLICATE(g1,g2);
+insert into dup_t1 values(1,'One','A','M','F');
+insert into dup_t1 values(2,'Two','B','L','F');
+insert into dup_t1 values(3,'Three','C','S','F');
+insert into dup_t1 values(4,'Four','D','XL','F');
+insert into dup_t1 values(5,'Four','E','XXL','F');
+show create table dup_t1;
+TABLE	CREATE TABLE
+dup_t1	CREATE TABLE `dup_t1` (
+  `int_1` int NOT NULL,
+  `set_1` set('One','Two','Three','Four') NOT NULL,
+  `set_2` set('A','B','C','D','E','F','G') DEFAULT NULL,
+  `enum_1` enum('S','M','L','XL','XXL','XXXL') NOT NULL,
+  `enum_2` enum('F','M') NOT NULL,
+  PRIMARY KEY (`int_1`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin
+ DISTRIBUTED BY DUPLICATE(g1,g2)
+# Case2
+create table t2 as select * from dup_t1;
+show create table t2;
+TABLE	CREATE TABLE
+t2	CREATE TABLE `t2` (
+  `int_1` int NOT NULL,
+  `set_1` set('One','Two','Three','Four') NOT NULL,
+  `set_2` set('A','B','C','D','E','F','G') DEFAULT NULL,
+  `enum_1` enum('S','M','L','XL','XXL','XXXL') NOT NULL,
+  `enum_2` enum('F','M') NOT NULL,
+  PRIMARY KEY (`int_1`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin
+ DISTRIBUTED BY DUPLICATE(g1,g2)
+# Cleanup
+DROP DATABASE gdbtest;

@@ -1,0 +1,29 @@
+--echo #--source connect.inc
+--echo #
+--echo # data_type_test#timestamp
+--echo #
+--disable_warnings
+
+--echo # Setup
+drop database if exists gdbtest;
+create database gdbtest;
+use gdbtest;
+
+--echo # Test
+drop table if exists t1;
+
+--echo # CASE 1
+CREATE TABLE t1 (
+  id timestamp NOT NULL,
+  c1 timestamp,
+  c2 timestamp,
+  PRIMARY KEY (id)
+)distributed by hash(id)(g1,g2);
+
+--echo # CASE 2
+--error 1722
+insert into t1 values('1971-01-01 00:00:01.000000','1970-01-01 00:00:01.000000','2040-01-19 03:14:07.999999');
+
+
+--echo # Cleanup
+DROP DATABASE gdbtest;

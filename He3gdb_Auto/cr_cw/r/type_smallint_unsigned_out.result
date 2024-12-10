@@ -1,0 +1,22 @@
+#--source connect.inc
+#
+# data_type_test#smallint
+#
+# Setup
+drop database if exists gdbtest;
+create database gdbtest;
+use gdbtest;
+# Test
+drop table if exists t1;
+# CASE 1
+CREATE TABLE t1 (
+id smallint NOT NULL,
+c1 smallint,
+c2 smallint,
+PRIMARY KEY (id)
+)distributed by hash(id)(g1,g2);
+# CASE 2
+insert into t1 values(65535,65536,65536);
+ERROR HY000: ORA-01438: value larger than specified precision allowed for this column(Proxyid:1 Clusterid:1 Groupid:1 DBid:2),please rollback!
+# Cleanup
+DROP DATABASE gdbtest;

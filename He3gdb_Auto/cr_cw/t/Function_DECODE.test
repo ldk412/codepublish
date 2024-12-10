@@ -1,0 +1,34 @@
+--echo #--source connect.inc
+--echo #
+--echo # data_DDL_test#
+--echo #
+--disable_warnings
+
+--echo # Setup
+drop database if exists gdbtest;
+create database gdbtest;
+use gdbtest;
+
+--echo # Test
+--echo # Case1
+CREATE TABLE t1(id INT NOT NULL,
+c1 CHAR(100) ,
+c2 VARCHAR(100) ,
+c3 VARCHAR2(100) ,
+flag char(100),
+PRIMARY KEY (id)
+)
+DISTRIBUTED BY HASH(id) (g1,g2);
+
+insert into t1 values(1,NULL,'123','wrwadfa','FST');
+insert into t1 values(2,'fds',NULL,'dsfa','SEC');
+insert into t1 values(3,'dsa','789','ewe','SEC');
+insert into t1 values(4,'sda','sas1',NULL,'THD');
+insert into t1 values(5,'fgf','A2sff1202','gsd','THD');
+
+select decode(c1,null,1,0) from t1;
+select decode(c2,null,1,0) from t1;
+select decode(c3,null,1,0) from t1;
+
+--echo # Cleanup
+DROP DATABASE gdbtest;

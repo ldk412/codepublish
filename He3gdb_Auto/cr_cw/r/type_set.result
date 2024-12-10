@@ -1,0 +1,85 @@
+#--source connect.inc
+#
+# data_type_test#set
+#
+# Setup
+drop database if exists gdbtest;
+create database gdbtest;
+use gdbtest;
+# Test
+drop table if exists t1;
+# CASE 1
+CREATE TABLE t1 (
+id char(100)  NOT NULL,
+c1 SET('A','B','C','D','E'),
+c2 SET('value1','value2','value3','value4','value5'),
+PRIMARY KEY (id)
+)distributed by hash(id)(g1,g2);
+# CASE 2
+insert into t1 values('aaa','A','value1');
+insert into t1 values('bbb','B','value2');
+insert into t1 values('ccc','C','value3');
+insert into t1 values('ddd','D','value4');
+insert into t1 values('eee','E','value5');
+# CASE 3
+select * from t1;
+ID	C1	C2
+bbb	B	value2
+ccc	C	value3
+ddd	D	value4
+eee	E	value5
+aaa	A	value1
+select * from t1 where id = 'aaa';
+ID	C1	C2
+aaa	A	value1
+select * from t1 storagedb g1;
+ID	C1	C2
+bbb	B	value2
+ccc	C	value3
+ddd	D	value4
+eee	E	value5
+select * from t1 storagedb g1;
+ID	C1	C2
+bbb	B	value2
+ccc	C	value3
+ddd	D	value4
+eee	E	value5
+# CASE 4
+update t1 set c1 = 'A';
+select * from t1;
+ID	C1	C2
+bbb	A	value2
+ccc	A	value3
+ddd	A	value4
+eee	A	value5
+aaa	A	value1
+update t1 set c2 = 'value1' where id = 'bbb';
+select * from t1;
+ID	C1	C2
+bbb	A	value1
+ccc	A	value3
+ddd	A	value4
+eee	A	value5
+aaa	A	value1
+# CASE 5
+delete from t1 where id = 'ccc';
+select * from t1;
+ID	C1	C2
+bbb	A	value1
+ddd	A	value4
+eee	A	value5
+aaa	A	value1
+# CASE 6
+truncate t1;
+select * from t1;
+ID	C1	C2
+# CASE 7
+drop table t1;
+CREATE TABLE t1 (
+id INT NOT NULL,
+c1 int,
+c2 int,
+PRIMARY KEY (id)
+)distributed by hash(id)(g1,g2);
+# Cleanup
+DROP DATABASE gdbtest;

@@ -1,0 +1,42 @@
+#--source connect.inc
+#
+# data_type_test#mediumint
+#
+# Setup
+drop database if exists gdbtest;
+create database gdbtest;
+use gdbtest;
+# Test
+drop table if exists t1;
+# CASE 1
+CREATE TABLE t1 (
+id MEDIUMINT unsigned NOT NULL,
+c1 mediumint unsigned,
+c2 mediumint unsigned,
+PRIMARY KEY (id)
+)distributed by hash(id)(g1,g2);
+# CASE 2
+insert into t1 values(16777215,16777215,16777215);
+# CASE 3
+select * from t1;
+ID	C1	C2
+16777215	16777215	16777215
+select * from t1 where id = 16777215;
+ID	C1	C2
+16777215	16777215	16777215
+select * from t1 storagedb g1;
+ID	C1	C2
+16777215	16777215	16777215
+select * from t1 storagedb g2;
+ID	C1	C2
+# CASE 4
+update t1 set c2 = 100 where id = 16777215;
+select * from t1;
+ID	C1	C2
+16777215	16777215	100
+# CASE 5
+delete from t1 where id = 16777215;
+select * from t1;
+ID	C1	C2
+# Cleanup
+DROP DATABASE gdbtest;

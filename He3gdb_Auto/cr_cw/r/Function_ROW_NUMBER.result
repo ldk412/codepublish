@@ -1,0 +1,32 @@
+#--source connect.inc
+#
+# data_DDL_test#
+#
+# Setup
+drop database if exists gdbtest;
+create database gdbtest;
+use gdbtest;
+# Test
+# Case1
+CREATE TABLE t1(id INT NOT NULL,
+c1 CHAR(100) NOT NULL,
+c2 VARCHAR(100) NOT NULL,
+c3 VARCHAR2(100) NOT NULL,
+flag char(100),
+PRIMARY KEY (id)
+)
+DISTRIBUTED BY HASH(id) (g1,g2);
+insert into t1 values(1,'ABC','123','FST','FST');
+insert into t1 values(2,'DEF','456','SEC','SEC');
+insert into t1 values(3,'GHI','789','SEC','SEC');
+insert into t1 values(4,'JKL','A01','THD','THD');
+insert into t1 values(5,'MNO','A02','THD','THD');
+SELECT ROW_NUMBER() OVER(),* FROM T1;
+ROW_NUMBER() OVER()	ID	C1	C2	C3	FLAG
+1	1	ABC	123	FST	FST
+2	2	DEF	456	SEC	SEC
+3	3	GHI	789	SEC	SEC
+4	4	JKL	A01	THD	THD
+5	5	MNO	A02	THD	THD
+# Cleanup
+DROP DATABASE gdbtest;

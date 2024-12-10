@@ -1,0 +1,24 @@
+--echo #--source connect.inc
+--echo #
+--echo # data_DDL_test#
+--echo #
+--disable_warnings
+
+--echo # Setup
+drop database if exists gdbtest;
+create database gdbtest;
+use gdbtest;
+
+--echo # Test
+--echo # Case1
+create table t1(
+id int primary key,
+c1 char(10),
+c2 char(10))distributed by hash(id)(g1,g2);
+
+insert into t1 values(1,'a','b');
+
+select * from t1;
+
+--echo # Cleanup
+DROP DATABASE gdbtest;

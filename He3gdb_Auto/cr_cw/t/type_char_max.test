@@ -1,0 +1,41 @@
+--echo #--source connect.inc
+--echo #
+--echo # data_type_test#char
+--echo #
+--disable_warnings
+
+--echo # Setup
+drop database if exists gdbtest;
+create database gdbtest;
+use gdbtest;
+
+--echo # Test
+drop table if exists t1;
+
+--echo # CASE 1
+CREATE TABLE t1 (
+  id char(10) NOT NULL,
+  c1 char(10),
+  c2 char(10),
+  PRIMARY KEY (id)
+)distributed by hash(id)(g1,g2);
+
+--echo # CASE 2
+insert into t1 values('aaaaaaaaaa','aaaaaaaaaa','aaaaaaaaaa');
+
+--echo # CASE 3
+select * from t1;
+select * from t1 where id = 'aaaaaaaaaa';
+select * from t1 storagedb g1;
+select * from t1 storagedb g2;
+
+--echo # CASE 4
+update t1 set c2 = 'l2erjl' where id = 'aaaaaaaaaa';
+select * from t1;
+
+--echo # CASE 5
+delete from t1 where id = 'aaaaaaaaaa';
+select * from t1;
+
+--echo # Cleanup
+DROP DATABASE gdbtest;

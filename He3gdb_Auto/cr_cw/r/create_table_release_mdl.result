@@ -1,0 +1,15 @@
+#--source connect.inc
+#
+# Bug#29871406 HANG IN ACQUIRE_LOCK WHEN ALTERING TABLESPACE
+# Create table in tablespace with RANGE partition caused MDL lock
+# on the tablespace to be left behind on the participant, thus
+# preventing further use of the tablespace
+#
+use test;
+drop table if exists t1;
+CREATE TABLE t1 (
+a INT NOT NULL,
+PRIMARY KEY (a)
+)distributed by hash(a)(g1,g2);
+# Cleanup
+DROP TABLE t1;

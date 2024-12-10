@@ -1,0 +1,24 @@
+#--source connect.inc
+#
+# data_type_test#year
+#
+# Setup
+drop database if exists gdbtest;
+create database gdbtest;
+use gdbtest;
+# Test
+drop table if exists t1;
+# CASE 1
+CREATE TABLE t1 (
+id year NOT NULL,
+c1 year,
+c2 year,
+PRIMARY KEY (id)
+)distributed by hash(id)(g1,g2);
+# CASE 2
+insert into t1 values('1000','1000','1000');
+ERROR HY000: ORA-01438: value larger than specified precision allowed for this column(Proxyid:1 Clusterid:1 Groupid:2 DBid:4),please rollback!
+insert into t1 values('2157','2157','2157');
+ERROR HY000: ORA-01438: value larger than specified precision allowed for this column(Proxyid:1 Clusterid:1 Groupid:1 DBid:2),please rollback!
+# Cleanup
+DROP DATABASE gdbtest;

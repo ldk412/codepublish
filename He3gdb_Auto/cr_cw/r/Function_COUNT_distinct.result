@@ -1,0 +1,32 @@
+#--source connect.inc
+#
+# data_DDL_test#
+#
+# Setup
+drop database if exists gdbtest;
+create database gdbtest;
+use gdbtest;
+# Test
+# Case1
+CREATE TABLE t1(
+id INT NOT NULL,
+c1 INT NOT NULL,
+c2 INT UNSIGNED NOT NULL,
+c3 INT NOT NULL,
+flag char(100),
+PRIMARY KEY (id)
+)
+DISTRIBUTED BY HASH(id) (g1,g2);
+insert into t1 values(1,-100,100,10,'FST');
+insert into t1 values(2,-200,200,20,'SEC');
+insert into t1 values(3,-300,300,30,'SEC');
+insert into t1 values(4,4000,400,40,'THD');
+insert into t1 values(5,5000,500,50,'THD');
+select count(distinct flag) from t1;
+COUNT(DISTINCT FLAG)
+3
+select count(distinct c1) from t1;
+COUNT(DISTINCT C1)
+5
+# Cleanup
+DROP DATABASE gdbtest;

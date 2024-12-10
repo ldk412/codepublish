@@ -1,0 +1,28 @@
+#--source connect.inc
+#
+# data_DDL_test#
+#
+# Setup
+drop database if exists gdbtest;
+create database gdbtest;
+use gdbtest;
+# Test
+# Case1
+CREATE TABLE t1(id INT NOT NULL,
+c1 timestamp NOT NULL,
+c2 timestamp NOT NULL,
+c3 int NOT NULL,
+flag char(100),
+PRIMARY KEY (id)
+)
+DISTRIBUTED BY HASH(id) (g1,g2);
+insert into t1 values(1,SYSTIMESTAMP,SYSTIMESTAMP,10,'FST');
+insert into t1 values(2,SYSTIMESTAMP,SYSTIMESTAMP,20,'SEC');
+SELECT count(*) from t1;
+COUNT(*)
+2
+select COUNT(SYSTIMESTAMP);
+COUNT(SYSTIMESTAMP)
+1
+# Cleanup
+DROP DATABASE gdbtest;

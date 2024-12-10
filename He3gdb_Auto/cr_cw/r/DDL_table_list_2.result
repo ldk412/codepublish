@@ -1,0 +1,38 @@
+#--source connect.inc
+#
+# data_DDL_test#list
+#
+# Setup
+drop database if exists gdbtest;
+create database gdbtest;
+use gdbtest;
+# Test
+# Case1
+Create table t1(a varchar(4),b char(6)) distributed by list(a)
+(g1 values in('CN'),g2 values in ('HK'));
+insert into t1 values('CN','A');
+insert into t1 values('HK','A');
+select * from t1;
+A	B
+CN	A
+HK	A
+select * from t1 storagedb g1;
+A	B
+CN	A
+select * from t1 storagedb g2;
+A	B
+HK	A
+# Case2
+create table t2 as select * from t1;
+select * from t2;
+A	B
+CN	A
+HK	A
+select * from t2 storagedb g1;
+A	B
+CN	A
+select * from t2 storagedb g2;
+A	B
+HK	A
+# Cleanup
+DROP DATABASE gdbtest;

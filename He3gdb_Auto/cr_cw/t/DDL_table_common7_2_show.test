@@ -1,0 +1,36 @@
+--echo #--source connect.inc
+--echo #
+--echo # data_DDL_test#
+--echo #
+--disable_warnings
+
+--echo # Setup
+drop database if exists gdbtest;
+create database gdbtest;
+use gdbtest;
+
+--echo # Test
+--echo # Case1
+CREATE TABLE titles(
+title_id INT NOT NULL,
+title VARCHAR(80) NOT NULL,
+pub_id VARCHAR(4) NULL,
+PRIMARY KEY (title_id)
+)
+DISTRIBUTED BY DUPLICATE(g1);
+
+insert into titles values(1,'One','A');
+insert into titles values(100000,'One','A');
+insert into titles values(9999,'One','A');
+insert into titles values(7896,'One','A');
+insert into titles values(333,'One','A');
+
+show create table titles;
+
+--echo # Case2
+create table t2 as select * from titles;
+
+show create table t2;
+
+--echo # Cleanup
+DROP DATABASE gdbtest;

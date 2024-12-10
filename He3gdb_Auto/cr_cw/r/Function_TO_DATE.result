@@ -1,0 +1,29 @@
+#--source connect.inc
+#
+# data_DDL_test#
+#
+# Setup
+drop database if exists gdbtest;
+create database gdbtest;
+use gdbtest;
+# Test
+# Case1
+CREATE TABLE t1(id INT NOT NULL,
+c1 DATE NOT NULL,
+c2 DATE NOT NULL,
+c3 int NOT NULL,
+flag char(100),
+PRIMARY KEY (id)
+)
+DISTRIBUTED BY HASH(id) (g1,g2);
+insert into t1 values(1,TO_DATE('2024-10-30','YYYY-MM-DD'),TO_DATE('2024-10-30','YYYY-MM-DD'),10,'FST');
+insert into t1 values(2,TO_DATE('2024-10-30','YYYY-MM-DD'),TO_DATE('2024-10-30','YYYY-MM-DD'),20,'SEC');
+SELECT * from t1;
+ID	C1	C2	C3	FLAG
+1	2024-10-30 00:00:00	2024-10-30 00:00:00	10	FST
+2	2024-10-30 00:00:00	2024-10-30 00:00:00	20	SEC
+select TO_DATE('2024-10-31','YYYY-MM-DD');
+TO_DATE('2024-10-31','YYYY-MM-DD')
+2024-10-31 00:00:00
+# Cleanup
+DROP DATABASE gdbtest;

@@ -1,0 +1,42 @@
+#--source connect.inc
+#
+# data_DDL_test#
+#
+# Setup
+drop database if exists gdbtest;
+create database gdbtest;
+use gdbtest;
+# Test
+# Case1
+CREATE TABLE t1(id INT NOT NULL,
+c1 TIMESTAMP NOT NULL,
+c2 DATETIME NOT NULL,
+c3 int NOT NULL,
+flag char(100),
+PRIMARY KEY (id)
+)
+DISTRIBUTED BY HASH(id) (g1,g2);
+insert into t1 values(1,'2024-10-30 17:30:00','2024-10-30 17:30:00',10,'FST');
+insert into t1 values(2,'2024-10-30 17:30:00','2024-10-30 17:30:00',20,'SEC');
+insert into t1 values(3,'2024-10-30 17:30:00','2024-10-30 17:30:00',30,'SEC');
+insert into t1 values(4,'2024-10-30 17:30:00','2024-10-30 17:30:00',40,'THD');
+insert into t1 values(5,'2024-10-30 17:30:00','2024-10-30 17:30:00',50,'THD');
+select ADD_MONTHS(c1,1) from t1;
+ADD_MONTHS(C1,1)
+2024-11-30 17:30:00
+2024-11-30 17:30:00
+2024-11-30 17:30:00
+2024-11-30 17:30:00
+2024-11-30 17:30:00
+select ADD_MONTHS(c2,1) from t1;
+ADD_MONTHS(C2,1)
+2024-11-30 17:30:00
+2024-11-30 17:30:00
+2024-11-30 17:30:00
+2024-11-30 17:30:00
+2024-11-30 17:30:00
+SELECT ADD_MONTHS('2024-10-30 17:30:00',2);
+ADD_MONTHS('2024-10-30 17:30:00',2)
+2024-12-30 17:30:00
+# Cleanup
+DROP DATABASE gdbtest;

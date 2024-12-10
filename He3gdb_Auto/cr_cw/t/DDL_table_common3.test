@@ -1,0 +1,27 @@
+--echo #--source connect.inc
+--echo #
+--echo # data_DDL_test#
+--echo #
+--disable_warnings
+
+--echo # Setup
+drop database if exists gdbtest;
+create database gdbtest;
+use gdbtest;
+
+--echo # Test
+--echo # Case1
+CREATE TABLE t1(
+id INT KEY,
+f DATETIME)
+DISTRIBUTED BY RANGE(MONTH(f))(g1 VALUES LESS THAN(5), g2 VALUES LESS THAN(12));
+
+insert into t1 values(1,'2024-10-15 15:52:52');
+insert into t1 values(1,'2024-04-15 15:52:52');
+
+select * from t1;
+select * from t1 storagedb g1;
+select * from t1 storagedb g2;
+
+--echo # Cleanup
+DROP DATABASE gdbtest;

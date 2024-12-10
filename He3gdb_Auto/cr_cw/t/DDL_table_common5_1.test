@@ -1,0 +1,41 @@
+--echo #--source connect.inc
+--echo #
+--echo # data_DDL_test#
+--echo #
+--disable_warnings
+
+--echo # Setup
+drop database if exists gdbtest;
+create database gdbtest;
+use gdbtest;
+
+--echo # Test
+--echo # Case1
+CREATE TABLE gdbtest.titles (
+year_col INT,
+col2 CHAR(5) NOT NULL PRIMARY KEY)
+DISTRIBUTED BY LIST(year_col)(
+g1 VALUES IN (1991,1992,1993),
+g2 VALUES IN (1994,1995));
+
+insert into titles values(1991,'a');
+insert into titles values(1992,'b');
+insert into titles values(1993,'c');
+insert into titles values(1994,'d');
+insert into titles values(1994,'e');
+
+select * from titles;
+select * from titles storagedb g1;
+select * from titles storagedb g2;
+
+--echo # Case2
+create table t2 like titles;
+insert into t2 select * from titles;
+
+select * from t2;
+select * from t2 storagedb g1;
+select * from t2 storagedb g2;
+
+
+--echo # Cleanup
+DROP DATABASE gdbtest;

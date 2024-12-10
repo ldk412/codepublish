@@ -1,0 +1,31 @@
+--echo #--source connect.inc
+--echo #
+--echo # data_DDL_test#duplicate
+--echo #
+--disable_warnings
+
+--echo # Setup
+drop database if exists gdbtest;
+create database gdbtest;
+use gdbtest;
+
+--echo # Test
+--echo # Case1
+Create table t1(a varchar(4),b char(6)) distributed by duplicate(g1,g2);
+
+
+insert into t1 values('a','b');
+
+select * from t1;
+select * from t1 storagedb g1;
+select * from t1 storagedb g2;
+
+--echo # Case2
+create table t2 as select * from t1;
+
+select * from t2;
+select * from t2 storagedb g1;
+select * from t2 storagedb g2;
+
+--echo # Cleanup
+DROP DATABASE gdbtest;

@@ -1,0 +1,67 @@
+#--source connect.inc
+#
+# data_DDL_test#
+#
+# Setup
+drop database if exists gdbtest;
+create database gdbtest;
+use gdbtest;
+# Test
+# Case1
+CREATE TABLE t1(id INT NOT NULL,
+c1 DECIMAL(10,5) NOT NULL,
+c2 DECIMAL(10,5) NOT NULL,
+c3 int NOT NULL,
+flag char(100),
+PRIMARY KEY (id)
+)
+DISTRIBUTED BY HASH(id) (g1,g2);
+insert into t1 values(1,-1000.11,100.11,10,'FST');
+insert into t1 values(2,-2000.22,200.22,20,'SEC');
+insert into t1 values(3,-3000.33,300.33,30,'SEC');
+insert into t1 values(4,4000.44,400.44,40,'THD');
+insert into t1 values(5,5000.55,500.55,50,'THD');
+select TRUNC(c1,1) from t1;
+TRUNC(C1,1)
+-1000.1
+-2000.2
+-3000.3
+4000.4
+5000.5
+select TRUNC(c1) from t1;
+TRUNC(C1)
+-1000
+-2000
+-3000
+4000
+5000
+select TRUNC(c2) from t1;
+TRUNC(C2)
+100
+200
+300
+400
+500
+select TRUNC(c2,1) from t1;
+TRUNC(C2,1)
+100.1
+200.2
+300.3
+400.4
+500.5
+select TRUNC(456231.154564513) from t1;
+TRUNC(456231.154564513)
+456231
+456231
+456231
+456231
+456231
+select TRUNC(456231.154564513,5) from t1;
+TRUNC(456231.154564513,5)
+456231.15456
+456231.15456
+456231.15456
+456231.15456
+456231.15456
+# Cleanup
+DROP DATABASE gdbtest;

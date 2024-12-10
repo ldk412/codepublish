@@ -1,0 +1,33 @@
+#--source connect.inc
+#
+# data_DDL_test#
+#
+# Setup
+drop database if exists gdbtest;
+create database gdbtest;
+use gdbtest;
+# Test
+# Case1
+CREATE TABLE titles(
+title_id INT NOT NULL,
+title VARCHAR(80) NOT NULL,
+pub_id VARCHAR(4) NULL,
+PRIMARY KEY (title_id)
+)
+DISTRIBUTED BY DUPLICATE(g1);
+insert into titles values(1,'One','A');
+insert into titles values(100000,'One','A');
+insert into titles values(9999,'One','A');
+insert into titles values(7896,'One','A');
+insert into titles values(333,'One','A');
+show create table titles;
+TABLE	CREATE TABLE
+titles	CREATE TABLE `titles` (
+  `title_id` int NOT NULL,
+  `title` varchar(80) NOT NULL,
+  `pub_id` varchar(4) DEFAULT NULL,
+  PRIMARY KEY (`title_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin
+ DISTRIBUTED BY DUPLICATE(g1)
+# Cleanup
+DROP DATABASE gdbtest;

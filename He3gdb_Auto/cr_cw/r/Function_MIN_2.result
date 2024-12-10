@@ -1,0 +1,42 @@
+#--source connect.inc
+#
+# data_DDL_test#
+#
+# Setup
+drop database if exists gdbtest;
+create database gdbtest;
+use gdbtest;
+# Test
+# Case1
+CREATE TABLE t1(
+id INT NOT NULL,
+c1 TINYINT NOT NULL,
+c2 TINYINT UNSIGNED NOT NULL,
+c3 TINYINT NOT NULL,
+flag char(100),
+PRIMARY KEY (id)
+)
+DISTRIBUTED BY HASH(id) (g1,g2);
+insert into t1 values(1,10,10,10,'FST');
+insert into t1 values(2,20,20,20,'SEC');
+insert into t1 values(3,30,30,30,'SEC');
+insert into t1 values(4,40,40,40,'THD');
+insert into t1 values(5,50,50,50,'THD');
+select min(c1) from t1;
+MIN(C1)
+10
+select min(c1) from t1 group by flag;
+MIN(C1)
+10
+20
+40
+select min(c2) from t1;
+MIN(C2)
+10
+select min(c2) from t1 group by flag;
+MIN(C2)
+10
+20
+40
+# Cleanup
+DROP DATABASE gdbtest;

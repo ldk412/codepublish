@@ -1,0 +1,18 @@
+#--source connect.inc
+#
+# data_DDL_test#create_database
+#
+# Setup
+drop database if exists gdbtest;
+# Test
+# Case1
+create database gdbtest character set utf8;
+# Case2
+use gdbtest;
+select database();
+DATABASE()
+gdbtest
+# Case3
+drop database if exists gdbtest;
+# Cleanup
+drop database if exists gdbtest;

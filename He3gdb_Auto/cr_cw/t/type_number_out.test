@@ -1,0 +1,28 @@
+--echo #--source connect.inc
+--echo #
+--echo # data_type_test#number
+--echo #
+--disable_warnings
+
+--echo # Setup
+drop database if exists gdbtest;
+create database gdbtest;
+use gdbtest;
+
+--echo # Test
+drop table if exists t1;
+
+--echo # CASE 1
+CREATE TABLE t1 (
+  id number(2,1) NOT NULL,
+  c1 number(2,1),
+  c2 number(2,1),
+  PRIMARY KEY (id)
+)distributed by hash(id)(g1,g2);
+
+--echo # CASE 2
+--error 1438
+insert into t1 values(1.1,1111.11,1111.11);
+
+--echo # Cleanup
+DROP DATABASE gdbtest;

@@ -1,0 +1,34 @@
+--echo #--source connect.inc
+--echo #
+--echo # data_DDL_test#
+--echo #
+--disable_warnings
+
+--echo # Setup
+drop database if exists gdbtest;
+create database gdbtest;
+use gdbtest;
+
+--echo # Test
+--echo # Case1
+CREATE TABLE t1(id INT NOT NULL,
+c1 DATE NOT NULL,
+c2 DECIMAL(10,5) NOT NULL,
+c3 int NOT NULL,
+flag char(100),
+PRIMARY KEY (id)
+)
+DISTRIBUTED BY HASH(id) (g1,g2);
+
+select COUNT(CURDATE());
+
+insert into t1 values(1,CURDATE(),100.11,10,'FST');
+insert into t1 values(2,CURDATE(),200.22,20,'SEC');
+insert into t1 values(3,CURDATE(),300.33,30,'SEC');
+insert into t1 values(4,CURDATE(),400.44,40,'THD');
+insert into t1 values(5,CURDATE(),500.55,50,'THD');
+
+select count(distinct c1) from t1;
+
+--echo # Cleanup
+DROP DATABASE gdbtest;

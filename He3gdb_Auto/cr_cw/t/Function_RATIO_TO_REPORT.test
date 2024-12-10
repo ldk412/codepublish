@@ -1,0 +1,33 @@
+--echo #--source connect.inc
+--echo #
+--echo # data_DDL_test#
+--echo #
+--disable_warnings
+
+--echo # Setup
+drop database if exists gdbtest;
+create database gdbtest;
+use gdbtest;
+
+--echo # Test
+--echo # Case1
+CREATE TABLE t1(
+id INT NOT NULL,
+c1 int NOT NULL,
+c2 int UNSIGNED NOT NULL,
+c3 int NOT NULL,
+flag char(100),
+PRIMARY KEY (id)
+)
+DISTRIBUTED BY HASH(id) (g1,g2);
+
+insert into t1 values(1,-1000,100,10,'FST');
+insert into t1 values(2,2000,200,20,'SEC');
+insert into t1 values(3,3000,300,30,'SEC');
+insert into t1 values(4,4000,400,40,'THD');
+insert into t1 values(5,-5000,500,50,'THD');
+
+select RATIO_TO_REPORT(c3) over() from t1;
+
+--echo # Cleanup
+DROP DATABASE gdbtest;

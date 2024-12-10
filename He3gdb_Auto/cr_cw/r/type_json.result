@@ -1,0 +1,82 @@
+#--source connect.inc
+#
+# data_type_test#JSON
+#
+# Setup
+drop database if exists gdbtest;
+create database gdbtest;
+use gdbtest;
+# Test
+drop table if exists t1;
+# CASE 1
+CREATE TABLE t1 (
+id char(100) NOT NULL,
+c1 JSON,
+c2 JSON,
+PRIMARY KEY (id)
+)distributed by hash(id)(g1,g2);
+# CASE 2
+insert into t1 values('aaa','{"id": 1, "name": "张一"}','{"age": 1, "class": "张一"}');
+insert into t1 values('bbb','{"id": 2, "name": "张二"}','{"age": 2, "class": "张二"}');
+insert into t1 values('ccc','{"id": 3, "name": "张三"}','{"age": 3, "class": "张三"}');
+insert into t1 values('ddd','{"id": 4, "name": "张四"}','{"age": 4, "class": "张四"}');
+insert into t1 values('eee','{"id": 5, "name": "张五"}','{"age": 5, "class": "张五"}');
+# CASE 3
+select * from t1;
+ID	C1	C2
+bbb	{"id": 2, "name": "张二"}	{"age": 2, "class": "张二"}
+ccc	{"id": 3, "name": "张三"}	{"age": 3, "class": "张三"}
+ddd	{"id": 4, "name": "张四"}	{"age": 4, "class": "张四"}
+eee	{"id": 5, "name": "张五"}	{"age": 5, "class": "张五"}
+aaa	{"id": 1, "name": "张一"}	{"age": 1, "class": "张一"}
+select * from t1 where id = 'aaa';
+ID	C1	C2
+aaa	{"id": 1, "name": "张一"}	{"age": 1, "class": "张一"}
+select * from t1 storagedb g1;
+ID	C1	C2
+bbb	{"id": 2, "name": "张二"}	{"age": 2, "class": "张二"}
+ccc	{"id": 3, "name": "张三"}	{"age": 3, "class": "张三"}
+ddd	{"id": 4, "name": "张四"}	{"age": 4, "class": "张四"}
+eee	{"id": 5, "name": "张五"}	{"age": 5, "class": "张五"}
+select * from t1 storagedb g2;
+ID	C1	C2
+aaa	{"id": 1, "name": "张一"}	{"age": 1, "class": "张一"}
+# CASE 4
+update t1 set c1 = '{"id": 10, "name": "张一"}';
+select * from t1;
+ID	C1	C2
+bbb	{"id": 10, "name": "张一"}	{"age": 2, "class": "张二"}
+ccc	{"id": 10, "name": "张一"}	{"age": 3, "class": "张三"}
+ddd	{"id": 10, "name": "张一"}	{"age": 4, "class": "张四"}
+eee	{"id": 10, "name": "张一"}	{"age": 5, "class": "张五"}
+aaa	{"id": 10, "name": "张一"}	{"age": 1, "class": "张一"}
+update t1 set c2 = '{"id": 100, "name": "李一"}' where id = 'bbb';
+select * from t1;
+ID	C1	C2
+bbb	{"id": 10, "name": "张一"}	{"id": 100, "name": "李一"}
+ccc	{"id": 10, "name": "张一"}	{"age": 3, "class": "张三"}
+ddd	{"id": 10, "name": "张一"}	{"age": 4, "class": "张四"}
+eee	{"id": 10, "name": "张一"}	{"age": 5, "class": "张五"}
+aaa	{"id": 10, "name": "张一"}	{"age": 1, "class": "张一"}
+# CASE 5
+delete from t1 where id = 'eee';
+select * from t1;
+ID	C1	C2
+bbb	{"id": 10, "name": "张一"}	{"id": 100, "name": "李一"}
+ccc	{"id": 10, "name": "张一"}	{"age": 3, "class": "张三"}
+ddd	{"id": 10, "name": "张一"}	{"age": 4, "class": "张四"}
+aaa	{"id": 10, "name": "张一"}	{"age": 1, "class": "张一"}
+# CASE 6
+truncate t1;
+select * from t1;
+ID	C1	C2
+# CASE 7
+drop table t1;
+CREATE TABLE t1 (
+id INT NOT NULL,
+c1 int,
+c2 int,
+PRIMARY KEY (id)
+)distributed by hash(id)(g1,g2);
+# Cleanup
+DROP DATABASE gdbtest;

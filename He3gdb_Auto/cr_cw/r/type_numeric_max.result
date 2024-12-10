@@ -1,0 +1,42 @@
+#--source connect.inc
+#
+# data_type_test#numeric
+#
+# Setup
+drop database if exists gdbtest;
+create database gdbtest;
+use gdbtest;
+# Test
+drop table if exists t1;
+# CASE 1
+CREATE TABLE t1 (
+id numeric(3,1) NOT NULL,
+c1 numeric(3,1),
+c2 numeric(3,1),
+PRIMARY KEY (id)
+)distributed by hash(id)(g1,g2);
+# CASE 2
+insert into t1 values(99.9,99.9,99.9);
+# CASE 3
+select * from t1;
+ID	C1	C2
+99.9	99.9	99.9
+select * from t1 where id = 99.9;
+ID	C1	C2
+99.9	99.9	99.9
+select * from t1 storagedb g1;
+ID	C1	C2
+select * from t1 storagedb g2;
+ID	C1	C2
+99.9	99.9	99.9
+# CASE 4
+update t1 set c2 = 8.8 where id = 99.9;
+select * from t1;
+ID	C1	C2
+99.9	99.9	8.8
+# CASE 5
+delete from t1 where id = 99.9;
+select * from t1;
+ID	C1	C2
+# Cleanup
+DROP DATABASE gdbtest;

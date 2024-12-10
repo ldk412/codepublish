@@ -1,0 +1,82 @@
+#--source connect.inc
+#
+# data_type_test#double
+#
+# Setup
+drop database if exists gdbtest;
+create database gdbtest;
+use gdbtest;
+# Test
+drop table if exists t1;
+# CASE 1
+CREATE TABLE t1 (
+id int NOT NULL,
+c1 double default 9.9,
+c2 double default 9.9,
+PRIMARY KEY (id)
+)distributed by hash(id)(g1,g2);
+# CASE 2
+insert into t1 (id) values(1.1);
+insert into t1 (id) values(2.2);
+insert into t1 (id) values(3.3);
+insert into t1 (id) values(4.4);
+insert into t1 (id) values(5.5);
+# CASE 3
+select * from t1;
+ID	C1	C2
+1	9.9	9.9
+2	9.9	9.9
+3	9.9	9.9
+4	9.9	9.9
+6	9.9	9.9
+select * from t1 where id = 1.1;
+ID	C1	C2
+select * from t1 storagedb g1;
+ID	C1	C2
+select * from t1 storagedb g2;
+ID	C1	C2
+1	9.9	9.9
+2	9.9	9.9
+3	9.9	9.9
+4	9.9	9.9
+6	9.9	9.9
+# CASE 4
+update t1 set c1 = c1 + 10;
+select * from t1;
+ID	C1	C2
+1	19.9	9.9
+2	19.9	9.9
+3	19.9	9.9
+4	19.9	9.9
+6	19.9	9.9
+update t1 set c2 = c2 + 100 where id = 2.2;
+select * from t1;
+ID	C1	C2
+1	19.9	9.9
+2	19.9	9.9
+3	19.9	9.9
+4	19.9	9.9
+6	19.9	9.9
+# CASE 5
+delete from t1 where id = 5.5;
+select * from t1;
+ID	C1	C2
+1	19.9	9.9
+2	19.9	9.9
+3	19.9	9.9
+4	19.9	9.9
+6	19.9	9.9
+# CASE 6
+truncate t1;
+select * from t1;
+ID	C1	C2
+# CASE 7
+drop table t1;
+CREATE TABLE t1 (
+id INT NOT NULL,
+c1 int,
+c2 int,
+PRIMARY KEY (id)
+)distributed by hash(id)(g1,g2);
+# Cleanup
+DROP DATABASE gdbtest;

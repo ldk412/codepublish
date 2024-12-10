@@ -1,0 +1,46 @@
+#--source connect.inc
+#
+# data_DDL_test#
+#
+# Setup
+drop database if exists gdbtest;
+create database gdbtest;
+use gdbtest;
+# Test
+# Case1
+CREATE TABLE t1(id INT NOT NULL,
+c1 CHAR(100) NOT NULL,
+c2 VARCHAR(100) NOT NULL,
+c3 VARCHAR2(100) NOT NULL,
+flag char(100),
+PRIMARY KEY (id)
+)
+DISTRIBUTED BY HASH(id) (g1,g2);
+insert into t1 values(1,'ABC','123','FST','FST');
+insert into t1 values(2,'DEF','456','SEC','SEC');
+insert into t1 values(3,'GHI','789','SEC','SEC');
+insert into t1 values(4,'JKL','A01','THD','THD');
+insert into t1 values(5,'MNO','A02','THD','THD');
+select ORA_HASH(c1,2) from t1;
+ORA_HASH(C1,2)
+2
+1
+0
+2
+0
+select ORA_HASH(c2,3) from t1;
+ORA_HASH(C2,3)
+0
+1
+2
+0
+1
+select ORA_HASH(c3,3) from t1;
+ORA_HASH(C3,3)
+3
+1
+1
+2
+2
+# Cleanup
+DROP DATABASE gdbtest;

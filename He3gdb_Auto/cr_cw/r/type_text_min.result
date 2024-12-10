@@ -1,0 +1,42 @@
+#--source connect.inc
+#
+# data_type_test#text
+#
+# Setup
+drop database if exists gdbtest;
+create database gdbtest;
+use gdbtest;
+# Test
+drop table if exists t1;
+# CASE 1
+CREATE TABLE t1 (
+id char(100)  NOT NULL,
+c1 text,
+c2 text,
+PRIMARY KEY (id)
+)distributed by hash(id)(g1,g2);
+# CASE 2
+insert into t1 values('aaa','','');
+# CASE 3
+select * from t1;
+ID	C1	C2
+aaa	NULL	NULL
+select * from t1 where c1 = '';
+ID	C1	C2
+select * from t1 storagedb g1;
+ID	C1	C2
+select * from t1 storagedb g2;
+ID	C1	C2
+aaa	NULL	NULL
+# CASE 4
+update t1 set c2 = 'l2erjl' where c1 = '';
+select * from t1;
+ID	C1	C2
+aaa	NULL	NULL
+# CASE 5
+delete from t1 where c1 = '';
+select * from t1;
+ID	C1	C2
+aaa	NULL	NULL
+# Cleanup
+DROP DATABASE gdbtest;
