@@ -1,5 +1,5 @@
 -- @testpoint: 删除所有者为属主的同义词
--- @modify at: 2020-11-26
+
 --建表
 drop table if exists SYN_TAB_071_001 cascade;
 create table SYN_TAB_071_001 (a int,b clob);

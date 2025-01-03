@@ -1,5 +1,3 @@
--- @owner: @peilinqian
--- @date: 2023/2/18
 -- @testpoint: 创建包名同义词，不同包体存储过程引用同义词包内函数(含重载场景)正常
 
 --step1：创建pkg_syn_0080_1同义词syn_syn_0080；expect：成功

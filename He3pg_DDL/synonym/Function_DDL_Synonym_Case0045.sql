@@ -1,5 +1,4 @@
 -- @testpoint: 自定义函数同义词作为入参与length函数结合使用
--- @modify at: 2020-11-25
 --创建函数
 drop FUNCTION if exists SYN_FUN_002(a varchar);
 create or replace function SYN_FUN_002 (a varchar) return varchar

@@ -1,5 +1,5 @@
 -- @testpoint: 删除同义词+CASCADE选项：成功
--- @modify at: 2020-11-26
+
 --建表
 drop table if exists SYN_TAB_074_001 cascade;
 create table SYN_TAB_074_001 (a int,b clob);

@@ -1,5 +1,4 @@
--- @owner: @songjing20
--- @date: 2022/7/4
+
 -- @testpoint: 创建表，使用同义词数据类型
 
 --step1:创建模式;expect:成功

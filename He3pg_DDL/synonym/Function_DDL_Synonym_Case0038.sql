@@ -1,7 +1,4 @@
--- @owner: @peilinqian
--- @date: 2023/2/18
 -- @testpoint: 创建包名同义词，不同包体创建存储过程中引用同义词包内存储过程(包括重载场景)正常，引用变量合理报错
--- @modified by @kyeleze at 2023/05/04 代码变更优化用例期望值
 
 --step1：创建pkg_syn_0079_1同义词syn_syn_0079；expect：成功
 create or replace synonym syn_syn_0079 for pkg_syn_0079_1;

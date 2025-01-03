@@ -1,5 +1,4 @@
 -- @testpoint: 在同义词上创建视图,依赖对象删除后，查询同义词，合理报错
--- @modify at: 2020-11-25
 --创建表
 drop table if exists test_SYN_054;
 create table test_SYN_054 (a int);

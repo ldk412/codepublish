@@ -1,5 +1,4 @@
 -- @testpoint: 在同义词上创建同义词成功，但是查询时，合理报错
--- @modify at: 2020-11-25
 --建表
 drop table if exists test_SYN_055;
 create table test_SYN_055 (a int);

@@ -1,5 +1,4 @@
 -- @testpoint: 通过表创建同义词；通过同义词创建视图；再通过视图创建同义词；通过同义词创建视图
--- @modify at: 2020-11-25
 --创建表
 drop table if exists test_SYN_057 cascade;
 create table test_SYN_057(a int);
