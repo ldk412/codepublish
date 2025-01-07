@@ -1,11 +1,10 @@
-
 -- @testpoint: 两表联合查询,左连接的表中包含distinct字段
 
 --step1:创建表并在表内插入数据;expect:成功
 drop table if exists t_select_0008_01;
 drop table if exists t_select_0008_02;
 create table t_select_0008_01(id varchar);
-create table t_select_0008_02(id varchar)
+create table t_select_0008_02(id varchar);
 insert into  t_select_0008_01 values(1),(2),(3),(4),(5),(6);
 insert into t_select_0008_02 values(1),(1),(2),(2),(3),(3),(4),(4),(5),(5),(6),(6);
 
