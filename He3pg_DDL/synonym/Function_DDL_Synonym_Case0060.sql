@@ -1,5 +1,4 @@
--- @owner: @kyleze
--- @date: 2024-8-12
+
 -- @testpoint: 创建的同义词存在相同的视图名或者表名,合理报错
 --创建表
 drop table if exists test_SYN_060 cascade;

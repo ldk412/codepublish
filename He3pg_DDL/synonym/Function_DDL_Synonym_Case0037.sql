@@ -1,5 +1,4 @@
 -- @testpoint: with语句查询中，使用同义词
--- @modify at: 2020-11-25
 --建表
 drop table if exists syn_table_0037 cascade;
 create table syn_table_0037(id int, pid int,name varchar(10));

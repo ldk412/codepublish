@@ -1,5 +1,5 @@
 -- @testpoint: 删除同义词+RESTRICT选项,有依赖对象，合理报错
--- @modify at: 2020-11-26
+
 --建表
 drop table if exists SYN_TAB_075_001 cascade;
 create table SYN_TAB_075_001 (a int,b clob);

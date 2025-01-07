@@ -1,5 +1,4 @@
 -- @testpoint: 创建表时，使用函数同义词设置默认值
--- @modify at: 2020-11-25
 --创建函数
 drop function if exists SYN_FUN_002(a varchar) cascade;
 create or replace function SYN_FUN_002 (a varchar) return varchar

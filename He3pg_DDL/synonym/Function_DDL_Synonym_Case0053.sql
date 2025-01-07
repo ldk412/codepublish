@@ -1,7 +1,4 @@
--- @owner: @kyleze
--- @date: 2024-8-12
 -- @testpoint: 创建的同义词与表名相同,合理报错
--- @modify at: 2020-11-25
 --建表
 drop table if exists test_SYN_053 cascade;
 create table test_SYN_053 (a int);

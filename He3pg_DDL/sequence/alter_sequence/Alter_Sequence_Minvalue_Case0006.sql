@@ -1,0 +1,18 @@
+
+-- @testpoint:6.异常测试:修改最小值大于最大值，部分测试点合理报错
+
+--step1:创建普通序列，最小值为-1,起始值为1，步长为-2，最大值为3，其他属性默认;expect:成功
+drop sequence if exists seqopengauss_alter_sequence_minvalue_case0006_1;
+create sequence seqopengauss_alter_sequence_minvalue_case0006_1 minvalue 1 increment -2 start 3 maxvalue 5;
+
+--step2:查看序列当前最小值;expect:成功(1 row)
+select min_value from seqopengauss_alter_sequence_minvalue_case0006_1;
+
+--step3:修改最小值为6;expect:报错:ERROR
+alter sequence seqopengauss_alter_sequence_minvalue_case0006_1 minvalue 6;
+
+--step4:查看序列当前最小值;expect:成功(1 row)
+select min_value from seqopengauss_alter_sequence_minvalue_case0006_1;
+
+--step5:清理环境;expect:成功
+drop sequence seqopengauss_alter_sequence_minvalue_case0006_1;

@@ -1,5 +1,5 @@
 -- @testpoint: 创建表的同义词，修改同义词属主（属主为存在+不存在+存在无create权限）,不存在+存在无create权限,合理报错
--- @modify at: 2020-11-26
+
 --建表
 drop table if EXISTS test_synonym cascade;
 create table test_synonym(a int,b varchar);

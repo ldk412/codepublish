@@ -1,5 +1,5 @@
 -- @testpoint: 使用explain语句，查询同义词
--- @modify at: 2020-11-26
+
 --建表
 drop table if EXISTS test_SYN_064 cascade;
 create table test_SYN_064(a int,b varchar);

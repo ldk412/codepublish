@@ -1,5 +1,4 @@
 -- @testpoint: 自定义函数的同义词作为入参与SUBSTR函数结合使用
--- @modify at: 2020-11-25
 --创建函数
 drop FUNCTION if exists SYN_FUN_046(a varchar);
 create or replace function SYN_FUN_046 (a varchar) return varchar

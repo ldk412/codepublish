@@ -1,5 +1,4 @@
 -- @testpoint: 删除同义词，同义词不存在，省略if exists 选项，合理报错
--- @modify at: 2020-11-26
 --建表
 drop table if exists test_SYN_056;
 create table test_SYN_056(a int);

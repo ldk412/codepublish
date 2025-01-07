@@ -1,7 +1,5 @@
--- @owner: @peilinqian
--- @date: 2023/2/20
 -- @testpoint: 创建包名同义词分别属于不同schema，进行同义词包的存储过程、函数引用正常，变量引用合理报错
--- @modified by @kyeleze at 2023/05/04 代码变更优化用例期望值
+
 
 --step1：创建不同用户；expect：创建成功
 create user u_syn_082_1 sysadmin password 'abc@123456';

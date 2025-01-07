@@ -1,5 +1,4 @@
 -- @testpoint: 创建临时表同义词：创建不会报错，查询时，合理报错
--- @modify at: 2020-11-25
 --建表
 drop table if exists test_tempsyn;
 CREATE TEMPORARY table test_tempsyn(id int);

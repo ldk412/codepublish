@@ -1,5 +1,5 @@
 -- @testpoint: 创建临时表的同义词，修改同义词属主（属主为存在+不存在+存在无create权限）,不存在+存在无create权限,合理报错
--- @modify at: 2020-11-26
+
 --建表
 CREATE TEMPORARY table test_tempsyn(id int);
 insert into test_tempsyn values(1);

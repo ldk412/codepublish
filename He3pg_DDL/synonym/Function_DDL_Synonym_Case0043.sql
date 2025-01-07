@@ -1,5 +1,4 @@
 -- @testpoint: 创建表时，使用自定义函数的同义词设置检查约束
--- @modify at: 2020-11-25
 --创建函数
 drop function if exists SYN_FUN_001(a varchar) cascade;
 create or replace function SYN_FUN_001 (a varchar) return int
