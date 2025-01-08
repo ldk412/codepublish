@@ -8,7 +8,7 @@ create table tbl_008
                 col_binary_int       binary_integer,
                 col_bigint                   bigint,
                 col_money            varchar(30),
-                col_numeric                  numeric,
+                col_numeric1                  numeric,
 				col_number           number,
                 col_smallserial      varchar(30),
 				col_float            float(3),

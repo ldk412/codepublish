@@ -8,7 +8,7 @@ create table tbl_008
                 col_binary_int       binary_integer,
                 col_bigint                   bigint,
                 col_money            varchar(30),
-                col_numeric                  numeric,
+                col_numeric1                  numeric,
 				col_number           number,
                 col_smallserial      varchar(30),
 				col_float            float(3),
@@ -24,7 +24,7 @@ alter table tbl_008 rename column col_money to 金錢money;
 alter table tbl_008 rename column col_tinyint to 【rint】;
 alter table tbl_008 rename column col_binary_int to “”’‘colbinary ;
 alter table tbl_008 rename column col_bigint to 、rbigint、;
-alter table tbl_008 rename column col_numeric to ，《num。》;
+alter table tbl_008 rename column col_numeric1 to ，《num。》;
 alter table tbl_008 rename column col_number to num？ber？ ;
 alter table tbl_008 rename column col_smallserial to ·smaserial·;
 alter table tbl_008 rename column col_float to ——_colfloat ;
