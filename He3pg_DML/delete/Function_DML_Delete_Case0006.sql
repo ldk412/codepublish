@@ -1,4 +1,3 @@
-
 --  @testpoint:delete..returning子句测试
 --建表
 drop table if exists t_delete03;

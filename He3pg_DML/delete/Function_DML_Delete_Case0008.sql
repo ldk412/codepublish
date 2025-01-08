@@ -1,4 +1,3 @@
-
 --  @testpoint:事务中，使用delete子句
 --建表
 drop table if exists t_delete03;

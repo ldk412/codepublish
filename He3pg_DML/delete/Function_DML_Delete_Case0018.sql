@@ -1,5 +1,3 @@
-
-
 --  @testpoint:删除临时表数据
 --创建临时表
 create temp table tmp_test1 (id int,name varchar(20));

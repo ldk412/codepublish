@@ -1,4 +1,3 @@
-
 --  @testpoint:delete语法中，WHERE condition使用逻辑操作符
 drop table if exists t_delete05;
 create table t_delete05(age int,salary numeric);

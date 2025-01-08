@@ -1,4 +1,3 @@
-
 --  @testpoint:delete语法，alias选项结合where条件测试，符合标识符命名规范，删除成功
 --建表
 drop table if exists t_delete01;

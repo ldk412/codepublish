@@ -1,4 +1,3 @@
-
 --  @testpoint:delete语法中，使用using子句
 --建表
 drop table if exists t_delete02;
