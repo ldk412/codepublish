@@ -1,6 +1,6 @@
 
 -- @testpoint: 删除函数，添加模式名删除（模式名已存在）
--- @modified: by opentestcase018 at 2021/7/16 增加环境清理
+
 drop FUNCTION if EXISTS u_testfun89(c_int int);
 CREATE FUNCTION u_testfun89 ( INOUT c_int int) RETURNS int  AS $$
         BEGIN
