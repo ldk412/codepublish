@@ -1,5 +1,3 @@
-
-
 -- @testpoint: 插入数据，指定default选项
 --建表
 drop table if exists t_insert001;

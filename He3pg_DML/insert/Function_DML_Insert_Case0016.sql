@@ -1,5 +1,3 @@
-
-
 -- @testpoint: 插入数据,使用insert..returning子句
 --建表
 drop table if exists t_insert02;

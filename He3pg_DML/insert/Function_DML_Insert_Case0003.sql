@@ -1,6 +1,4 @@
-
 -- @testpoint: insert组合数据类型,字符，二进制，布尔型，违法唯一约束，合理报错
-
 
 --建表，包含基本数据类型
 drop table if exists tbl_hash;
@@ -12,9 +10,9 @@ col_bigint bigint not null default '3',
 col_real real,
 col_float float,
 col_decimal decimal,
-col_numeric numeric,
-col_number2 numeric(38),
-col_number5 numeric(38,7),
+col_numeric1 numeric,
+col_numeric2 numeric(38),
+col_numeric5 numeric(38,7),
 col_char1 char(100),
 col_char2 char(8000),
 col_varchar_1 varchar(100),

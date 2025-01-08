@@ -10,9 +10,9 @@ col_bigint bigint not null default '3',
 col_real real,
 col_float float,
 col_decimal decimal,
-col_numeric numeric,
-col_number2 numeric(38),
-col_number5 numeric(38,7),
+col_numeric1 numeric,
+col_numeric2 numeric(38),
+col_numeric5 numeric(38,7),
 col_char1 char(100),
 col_char2 char(8000),
 col_varchar_1 varchar(100),
@@ -29,10 +29,10 @@ col_interval2 INTERVAL DAY TO SECOND
 );
 --给字段创建唯一索引
 drop index if exists idx_tbl_hash_1;
-create unique index idx_tbl_hash_1 on tbl_hash(col_int,col_smallint,col_number5,col_char1,col_varchar_1);
+create unique index idx_tbl_hash_1 on tbl_hash(col_int,col_smallint,col_numeric5,col_char1,col_varchar_1);
 --给唯一索引字段插入数据
-insert into tbl_hash(col_int,col_smallint,col_number5,col_char1,col_varchar_1)values(100,100,100,'中国西安',100);
+insert into tbl_hash(col_int,col_smallint,col_numeric5,col_char1,col_varchar_1)values(100,100,100,'中国西安',100);
 --再次插入同样数据，合理报错
-insert into tbl_hash(col_int,col_smallint,col_number5,col_char1,col_varchar_1)values(100,100,100,'中国西安',100);
+insert into tbl_hash(col_int,col_smallint,col_numeric5,col_char1,col_varchar_1)values(100,100,100,'中国西安',100);
 --删除表
 drop table if exists tbl_hash cascade;

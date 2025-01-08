@@ -1,5 +1,3 @@
-
-
 -- @testpoint: 插入数据，数据类型不符，合理报错
 --建表
 drop table if exists COMPANY;

@@ -1,5 +1,3 @@
-
-
 -- @testpoint: 插入数据类型系统无法进行转换，合理报错
 --建表
 drop table if exists t_insert;

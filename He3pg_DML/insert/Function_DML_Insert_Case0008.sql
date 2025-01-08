@@ -1,7 +1,4 @@
-
-
 -- @testpoint: 插入数值类型，唯一约束列数据重复，合理报错
-
 
 --建表
 DROP TABLE if exists t_uint32;

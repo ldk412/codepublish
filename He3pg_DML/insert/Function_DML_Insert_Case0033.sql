@@ -1,5 +1,3 @@
-
-
 -- @testpoint: 插入数据，字段值包含单引号，使用单引号转义,插入成功
 --建表
 drop table if exists COMPANY;
