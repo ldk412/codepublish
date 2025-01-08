@@ -1,4 +1,3 @@
-
 -- @testpoint: update语句中，使用子查询与union结合，合理报错
 
 --建表1
