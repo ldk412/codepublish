@@ -1,4 +1,3 @@
-
 -- @testpoint: 修改模式后回滚事务
 
 --step1：开始事务；expect：成功
@@ -10,7 +9,7 @@ select s.nspname,u.usename as nspowner from pg_namespace s, pg_user u where nspn
 --step3：创建模式；expect：成功
 create user u_abort_test PASSWORD 'Bigdata@123';
 create schema ds AUTHORIZATION u_abort_test;
-select s.nspname,u.usename as nspowner from pg_namespace s, pg_user u where nspname='ds' and s.nspowner = u.usesysid;
+select s.nspname,u.usename as nspowner from pg_namespace s, pg_user u where s.nspname='ds' and s.nspowner = u.usesysid;
 
 --step4：修改模式名称；expect：成功
 alter schema ds RENAME to ds_new;

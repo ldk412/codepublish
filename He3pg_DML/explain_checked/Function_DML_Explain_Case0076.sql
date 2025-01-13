@@ -1,7 +1,4 @@
-
-
 -- @testpoint: 验证范围分区表explain显示的分区索引和创建表时的索引一致
-
 
 --step1:创建范围分区表;expect:创建成功
 drop table if exists t_dml_explain_0076;

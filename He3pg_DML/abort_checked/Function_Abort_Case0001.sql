@@ -1,14 +1,13 @@
-
-
 -- @testpoint: 创建模式后回滚事务
 
---step1：创建一个角色；expect：成功
-drop user if exists  u_abort_01 cascade;
-create role u_abort_01 identified by 'Bigdata@123';
+--step1：创建一个用户；expect：成功
+drop user if exists  u_abort_01;
+create user u_abort_01 with password 'password';
+select * from pg_user;
 
 --step2：开始事务；expect：成功
 start transaction;
-
+select * from pg_namespace;
 --step3：查看数据；expect：成功
 select nspname from pg_namespace where nspname = 'u_abort_01';
 
@@ -24,4 +23,4 @@ select nspname from pg_namespace where nspname = 'u_abort_01';
 
 --step7：清理环境；expect：成功
 drop schema if exists u_abort_01 cascade;
-drop user if exists u_abort_01 cascade;
+drop user if exists u_abort_01;

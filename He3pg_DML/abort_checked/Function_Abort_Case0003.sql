@@ -1,4 +1,3 @@
-
 -- @testpoint: 删除模式后回滚事务
 
 --step1：创建模式；expect：成功
