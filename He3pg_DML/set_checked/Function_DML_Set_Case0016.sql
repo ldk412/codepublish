@@ -9,7 +9,7 @@ set  time zone default;
 show time zone;
 
 --设置时区为local,default，合理报错
- set time zone local,default;
+ set time zone local, default;
 
  --设置时区是defaults，合理报错
  set time zone defaults;
