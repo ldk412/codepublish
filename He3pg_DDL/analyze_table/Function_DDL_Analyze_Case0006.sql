@@ -1,5 +1,3 @@
-
-
 -- @testpoint: 收集分区表的统计信息。
 drop table if exists customer_par;
 create table customer_par
