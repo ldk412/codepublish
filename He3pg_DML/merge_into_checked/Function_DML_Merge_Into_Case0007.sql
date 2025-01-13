@@ -47,7 +47,7 @@ WHEN MATCHED AND t1.product_name != 'play gym' THEN
     SET t1.product_name = t2.product_name,
         t1.category     = t2.category
 WHEN NOT MATCHED AND t2.category = 'books' THEN
-    INSERT (product_id, product_name, category)
+    INSERT
     VALUES (t2.product_id, t2.product_name, t2.category);
 
 --step3: 查询更新后的结果; expect: 成功
