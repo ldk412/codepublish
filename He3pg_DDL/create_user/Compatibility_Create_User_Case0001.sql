@@ -1,4 +1,4 @@
--- @testpoint: create user if not exists创建不存在用户
+-- @testpoint: 创建不存在用户
 
 --step1:create user if not exists创建不存在用户;expect:成功
 drop user if exists u_create_user_0001;

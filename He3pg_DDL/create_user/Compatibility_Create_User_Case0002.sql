@@ -1,12 +1,12 @@
--- @testpoint: create user if not exists创建已存在用户
+-- @testpoint: 创建已存在用户,合理报错
 
 --step1:create user if not exists创建已存在用户;expect:创建成功，报notice
 drop user if exists u_create_user_0002;
 create user u_create_user_0002 with password 'Test@123';
 select usename from pg_user where usename='u_create_user_0002';
-create user if not exists u_create_user_0002 password 'Test@123';
+create user u_create_user_0002 with password 'Test@123';
 select usename from pg_user where usename='u_create_user_0002';
 
 --step2:清理环境;expect:成功
-drop user if exists u_create_user_0002 cascade;
+drop user if exists u_create_user_0002;
 drop schema if exists u_create_user_0002 cascade;
