@@ -3,12 +3,15 @@
 drop table if exists test_index_schema_01 cascade;
 create table test_index_schema_01(id int);
 --插入数据
-BEGIN
-  for i in 1..10000 LOOP
-    insert into test_index_schema_01 values(i);
-  end LOOP;
-end;
+DO $$
+    BEGIN
+        FOR i IN 1..10000 LOOP
+                INSERT INTO test_index_schema_01 VALUES(i);
+            END LOOP;
+    END;
+$$;
 /
+
 explain select * from test_index_schema_01 where id = 1;
 --建索引
 drop index if exists schema_index_01;
