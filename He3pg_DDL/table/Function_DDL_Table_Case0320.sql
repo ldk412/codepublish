@@ -1,5 +1,5 @@
 -- @owner: @haomeng802
--- @date: 2023/1/16
+
 -- @testpoint: 列存表外层having引用子链接中的目标列
 
 

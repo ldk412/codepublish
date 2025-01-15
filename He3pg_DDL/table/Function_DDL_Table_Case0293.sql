@@ -1,5 +1,5 @@
 -- @owner: @qumin20145
--- @date: 2023/4/17
+
 -- @testpoint: 目标表栏位匹配父表的栏位但多于父表栏位
 --step1:建父表和目标表; expect:成功
 drop table if exists t_table_case0293_1 cascade;

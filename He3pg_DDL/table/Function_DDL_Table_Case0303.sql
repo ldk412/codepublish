@@ -1,5 +1,5 @@
 -- @owner: @qumin20145
--- @date: 2023/4/17
+
 -- @testpoint: 设置一个字段设置存储模式为plain
 
 --step1:建表; expect:成功

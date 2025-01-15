@@ -1,4 +1,4 @@
--- @owner: opentestcase023
+
 -- @date: 2022/11/1
 -- @testpoint: create user if not exists创用户同时指定createdb
 

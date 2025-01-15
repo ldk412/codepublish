@@ -1,5 +1,5 @@
 -- @owner: @qumin20145
--- @date: 2023/4/17
+
 -- @testpoint: 设置字段是否允许null值或者拒绝null值,当插入的数据违反约束时合理报错
 
 --step1:建表; expect:成功

@@ -1,5 +1,5 @@
--- @owner: haomeng802
--- @date: 2023/4/21
+
+
 -- @testpoint: 未开启TDE功能，修改表透明数据加密密钥轮转，合理报错
 
 --step1：查看tde； expect：未开启为off

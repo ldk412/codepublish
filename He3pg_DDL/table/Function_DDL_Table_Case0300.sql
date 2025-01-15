@@ -1,5 +1,5 @@
 -- @owner: @qumin20145
--- @date: 2023/4/17
+
 -- @testpoint: 设置replica identity值为nothing不记录有关旧行的信息
 
 --step1:建表; expect:成功

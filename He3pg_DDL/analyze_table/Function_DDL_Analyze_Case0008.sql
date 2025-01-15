@@ -1,7 +1,7 @@
 
 
 -- @testpoint: ANALYZE TABLE (收集分区表的多列统计信息)
--- @modified: modified by opentestcase018 at 2021/08/03:增加order by 约束result
+
 
 drop table if exists customer_par;
 create table customer_par

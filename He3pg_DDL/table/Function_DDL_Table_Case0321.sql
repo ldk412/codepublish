@@ -1,4 +1,4 @@
--- @owner: cr13
+
 -- @date: 2023-02-16
 -- @testpoint: 创建列存表,分别以字段约束和表级约束给主键/唯一约束指定deferrable/not deferrable,合理报错
 

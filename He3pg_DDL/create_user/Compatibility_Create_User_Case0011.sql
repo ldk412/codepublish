@@ -1,4 +1,4 @@
--- @owner: opentestcase023
+
 -- @date: 2022/11/1
 -- @testpoint: create user if not exists创建用户使用identified by设置密码
 

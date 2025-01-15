@@ -1,4 +1,4 @@
--- @owner: cr13
+
 -- @date: 2023-02-15
 -- @testpoint: 不同schema创建相同名称的表
 

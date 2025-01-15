@@ -1,4 +1,4 @@
--- @owner: zou_jialiang050
+
 -- @date: 2024-08-06
 -- @testpoint: 表清理后，oid文件也清理
 

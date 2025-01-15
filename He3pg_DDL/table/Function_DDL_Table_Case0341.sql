@@ -1,5 +1,5 @@
--- @owner: peilinqian
--- @date: 2024/7/9
+
+
 -- @testpoint: 使用“table of type”作为表中的列，合理报错
 
 --step1:创建类型; expect:成功

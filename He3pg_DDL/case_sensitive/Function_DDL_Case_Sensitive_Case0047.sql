@@ -1,7 +1,7 @@
 
 
 -- @testpoint: megre语句验证表名，字段名大小写
--- @modified: by opentestcase018 at 2021/7/15 增加环境清理
+
 DROP TABLE IF EXISTS bonuses_depa1;
 DROP TABLE IF EXISTS new_bonuses_depa1;
 CREATE TABLE bonuses_depa1(staff_id INT NOT NULL, staff_name CHAR(50), job VARCHAR(30), bonus NUMBER);

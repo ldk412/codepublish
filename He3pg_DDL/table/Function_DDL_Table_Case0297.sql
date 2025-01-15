@@ -1,5 +1,5 @@
 -- @owner: @qumin20145
--- @date: 2023/4/17
+
 -- @testpoint: 设置replica identity值为default记录主键的列的旧值
 
 --step1:建表; expect:成功

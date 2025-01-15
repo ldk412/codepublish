@@ -1,4 +1,4 @@
--- @owner: cr13
+
 -- @date: 2023-02-18
 -- @testpoint: 在list分区表上创建local索引后,使用order by查询
 

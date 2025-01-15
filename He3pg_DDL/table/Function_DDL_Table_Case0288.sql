@@ -1,4 +1,4 @@
--- @owner: zou_jialiang050
+
 -- @date: 2024-08-06
 -- @testpoint: 验证使用like..including建表时，复制压缩类型的值
 

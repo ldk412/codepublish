@@ -1,4 +1,4 @@
--- @owner: zou_jialiang050
+
 -- @date: 2024-08-06
 -- @testpoint: 同一事务中同时操作不同存储方式的对象
 

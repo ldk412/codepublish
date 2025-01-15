@@ -1,5 +1,5 @@
 -- @owner: @qumin20145
--- @date: 2023/4/17
+
 -- @testpoint: 给表修改表空间
 --step1:建表; expect:成功
 drop table if exists t_table_case0290 cascade;

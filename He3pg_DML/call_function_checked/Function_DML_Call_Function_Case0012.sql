@@ -1,5 +1,5 @@
--- @owner: opentestcase005
--- @date: 2020/8/13
+
+
 -- @testpoint: 调用函数，使用:!=分隔符，将参数名和参数值隔开，按顺序传递，合理报错
 drop FUNCTION if EXISTS func_add_sql013;
 CREATE FUNCTION func_add_sql013(num1 integer, num2 integer) RETURN integer

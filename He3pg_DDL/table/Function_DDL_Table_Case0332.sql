@@ -1,4 +1,4 @@
--- @owner: cr13
+
 -- @date: 2023-04-14
 -- @testpoint: 创建ASTORE表时指定INIT_TD参数,合理报错
 

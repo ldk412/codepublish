@@ -1,4 +1,4 @@
--- @owner: cr13
+
 -- @date: 2023-02-18
 -- @testpoint: local temp table 不支持serial column,合理报错
 

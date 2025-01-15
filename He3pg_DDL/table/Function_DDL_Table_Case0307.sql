@@ -1,4 +1,4 @@
--- @owner: zou_jialiang050
+
 -- @date: 2024-08-06
 -- @testpoint: 给表创建或者删除聚簇索引
 
