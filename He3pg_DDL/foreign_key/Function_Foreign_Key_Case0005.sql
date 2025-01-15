@@ -1,6 +1,6 @@
 
 -- @testpoint: 测试外键约束检查延迟生效，合理报错
--- @modified: by opentestcase018 at 2021/7/16 增加环境清理
+
 --建立外键表，加入推迟检查约束
 drop table if exists student;
 drop table if exists teacher;

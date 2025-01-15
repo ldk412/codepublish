@@ -1,5 +1,5 @@
--- @owner: opentestcase024
--- @date: 2021/8/3
+
+
 -- @testpoint: upsert子查询表权限验证，没有权限，合理报错
 
 --创建子查询表，插入数据

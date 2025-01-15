@@ -1,5 +1,5 @@
--- @owner: opentestcase016
--- @date: 2023/2/1
+
+
 -- @testpoint: list分区表upsert分区键,分区之间修改转移成功
 
 --step01:创建表 expect:成功

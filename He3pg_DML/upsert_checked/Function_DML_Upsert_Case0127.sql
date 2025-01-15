@@ -1,5 +1,5 @@
--- @owner: opentestcase024
--- @date: 2021/8/5
+
+
 -- @testpoint: upsert子查询select基础语法覆盖，不符合语法要求，合理报错
 -- @modified by opentestcase001 at 2022/1/6: 优化用例expect适配版本内核代码变更
 

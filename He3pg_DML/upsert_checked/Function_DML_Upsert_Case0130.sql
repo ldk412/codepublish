@@ -1,5 +1,5 @@
--- @owner: opentestcase024
--- @date: 2021/8/9
+
+
 -- @testpoint: upsert子查询是否支持PBE/BYPASS/SMP验证，不符合语法要求，合理报错
 
 --创建upeset及子查询表，插入数据

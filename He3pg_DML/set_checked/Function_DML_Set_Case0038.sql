@@ -1,4 +1,4 @@
--- @owner: opentestcase005
+
 -- @date: 2020/11/3
 -- @testpoint: set session命令设置配置参数allocate_mem_cost值超范围，合理报错（user类型）
 --set session to 命令设置配置参数

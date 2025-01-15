@@ -1,5 +1,5 @@
--- @owner: opentestcase005
--- @date: 2020/8/19
+
+
 -- @testpoint: 创建表时加命名constraint定义主键约束,使用insert..update语句插入一条数据,合理报错
 -- @modified by opentestcase036 2022/09/27:报错信息变更同步修改用例格式
 

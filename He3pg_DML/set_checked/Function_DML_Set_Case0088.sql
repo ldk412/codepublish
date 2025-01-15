@@ -1,5 +1,5 @@
--- @owner: opentestcase005
--- @date: 2020/9/9
+
+
 -- @testpoint: 约束建成deferable，使用SET CONSTRAINTS all语句设置当前事务检查行为的约束条件（主键约束和唯一约束）,违反约束，合理报错
 --建表
 drop table if exists t4;

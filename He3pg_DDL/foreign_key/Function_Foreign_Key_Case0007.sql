@@ -1,6 +1,6 @@
 
 -- @testpoint: 测试外键表对临时表的支持情况，合理报错
--- @modified: by opentestcase018 at 2021/7/15 增加环境清理
+
 
 --测试点1：父表为临时表（会话级本地临时表），子表为行存表
 drop table if exists student;

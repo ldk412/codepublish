@@ -1,4 +1,4 @@
--- @owner: opentestcase002
+
 -- @date: 2020-06-18
 -- @testpoint: 添加字段，指定数据类型为非blob,clob 类型，并且定义约束为unique，执行成功
 

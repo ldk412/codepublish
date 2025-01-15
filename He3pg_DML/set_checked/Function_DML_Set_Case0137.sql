@@ -1,5 +1,5 @@
--- @owner: opentestcase005
--- @date: 2020/9/11
+
+
 -- @testpoint: 参数default_statistics_target测试,无效取值，合理报错
 --查看默认值（100）
 show default_statistics_target;

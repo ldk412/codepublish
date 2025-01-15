@@ -1,5 +1,5 @@
--- @owner: opentestcase005
--- @date: 2020/9/9
+
+
 -- @testpoint: 使用SET CONSTRAINTS语句，设置多个约束名,部分step合理报错
 --建表同时定义检查约束和主键约束
 drop table if exists t4;

@@ -1,7 +1,7 @@
 
 -- @testpoint: 测试外键表对列存表的支持情况，合理报错
--- @modified: by opentestcase018 at 2021/7/6 列存支持主键 修正期望结果
--- @modified: by opentestcase018 at 2021/7/15 增加环境清理
+
+
 
 --测试点1：父表为列存表，子表为行存表
 drop table if exists student;

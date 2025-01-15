@@ -1,5 +1,5 @@
--- @owner: opentestcase005
--- @date: 2020/9/4
+
+
 -- @testpoint: 事务中，使用set..local命令，设置current_schema为已存在的模式,事务中生效
 -- @modified by: opentestcase001 at 2021/7/16,增加清理环境语句
 --创建schema

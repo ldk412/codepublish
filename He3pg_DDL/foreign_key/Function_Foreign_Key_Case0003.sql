@@ -1,6 +1,6 @@
 
 -- @testpoint: 测试外键的基本操作（建立、更新、删除）
--- @modified: modified by opentestcase018 at 2021/07/21:增加order by约束执行结果顺序
+
 
 --测试点1：外键的建立
 drop table if exists student;

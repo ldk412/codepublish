@@ -1,4 +1,4 @@
--- @owner: opentestcase002
+
 -- @date: 2020-06-18
 -- @testpoint: 在有unique约束的前提下，创建主键约束
 

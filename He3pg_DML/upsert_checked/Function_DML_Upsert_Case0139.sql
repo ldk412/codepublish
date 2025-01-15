@@ -1,5 +1,5 @@
--- @owner: opentestcase016
--- @date: 2023/2/7
+
+
 -- @testpoint: range分区表基于分区唯一索引进行upsert数据
 
 --step01:创建表 expect:成功

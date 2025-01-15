@@ -1,5 +1,5 @@
--- @owner: opentestcase024
--- @date: 2021/8/3
+
+
 -- @testpoint: upsert子查询列与目标更新列数据类型及非空约束校验，不符合要求，合理报错
 
 --创建upeset及子查询表，插入数据

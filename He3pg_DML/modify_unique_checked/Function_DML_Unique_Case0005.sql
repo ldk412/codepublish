@@ -1,4 +1,4 @@
--- @owner: opentestcase002
+
 -- @date: 2020-06-18
 -- @testpoint: 存在约束为unique的列再一次被修改为约束unique，合理报错
 

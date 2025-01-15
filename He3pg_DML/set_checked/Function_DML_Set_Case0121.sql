@@ -1,5 +1,5 @@
--- @owner: opentestcase005
--- @date: 2020/9/10
+
+
 -- @testpoint: 参数vacuum_defer_cleanup_age无效值测试,合理报错
 --设置参数为小数，合理报错，ERROR:  parameter "vacuum_defer_cleanup_age" requires a numeric value
 ALTER SYSTEM SET vacuum_defer_cleanup_age TO 10.5;

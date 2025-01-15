@@ -1,5 +1,5 @@
--- @owner: opentestcase005
--- @date: 2020/8/17
+
+
 -- @testpoint: 使用insert...update语句，添加where条件选择性更新
 -- @modified by opentestcase012 at 2022/3/4: 优化except
 --预置条件enable_upsert_to_merge为off
