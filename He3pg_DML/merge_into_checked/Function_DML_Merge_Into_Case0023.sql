@@ -1,4 +1,4 @@
--- @owner: opentestcase031
+
 -- @date: 2022-01-19
 -- @testpoint: 目标表和源表的数据类型使用别名进行merge into操作
 --step1:创建目标表，源表并插入数据; expect:成功

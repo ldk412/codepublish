@@ -1,4 +1,4 @@
--- @owner: opentestcase031
+
 -- @date: 2022-01-17
 -- @testpoint: on子句，目标表和源表共有列字段(类型不相同)，进行merge into操作,合理报错
 --step1: 创建目标表和源表并插入数据; expect: 成功

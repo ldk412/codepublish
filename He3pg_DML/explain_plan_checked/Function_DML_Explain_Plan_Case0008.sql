@@ -1,4 +1,4 @@
--- @owner: opentestcase002
+
 -- @date: 2020-06-19
 -- @testpoint: where条件子查询与其他运算结合使用
 -- @modifier: opentestcase005

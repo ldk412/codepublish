@@ -1,4 +1,4 @@
--- @owner: opentestcase002
+
 -- @date: 2020-06-17
 -- @testpoint: join...on语句，条件为between和not in，查询成功
 -- @modifier: opentestcase005

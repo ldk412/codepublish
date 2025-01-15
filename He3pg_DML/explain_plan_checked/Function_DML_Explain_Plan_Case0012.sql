@@ -1,4 +1,4 @@
--- @owner: opentestcase002
+
 -- @date: 2020-06-19
 -- @testpoint: explain plan语句结合where条件的子查询减法运算
 -- @modifier: opentestcase005

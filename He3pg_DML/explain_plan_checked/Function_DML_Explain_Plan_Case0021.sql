@@ -1,4 +1,4 @@
--- @owner: opentestcase002
+
 -- @date: 2020-06-19
 -- @testpoint: explain plan语句结合merge语句和when match,not match中update语句使用,合理报错
 -- @modifier: opentestcase005

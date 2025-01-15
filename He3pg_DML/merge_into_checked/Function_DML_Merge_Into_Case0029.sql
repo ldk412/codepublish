@@ -1,4 +1,4 @@
--- @owner: opentestcase031
+
 -- @date: 2022-01-18
 -- @testpoint: 缺少when matched和when not matched ，进行merge into操作,合理报错
 --step1: 创建目标表和源表并插入数据; expect: 成功

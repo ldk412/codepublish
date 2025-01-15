@@ -1,4 +1,4 @@
--- @owner: opentestcase002
+
 -- @date: 2020-06-19
 -- @testpoint: explain plan语句结合update语句中的子查询使用
 -- @modifier: opentestcase005

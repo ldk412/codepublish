@@ -1,4 +1,4 @@
--- @owner: opentestcase031
+
 -- @date: 2022-01-26
 -- @testpoint: 目标表为闪回表，进行merge into操作
 --step1: 查询enable_recyclebin默认值; expect:显示默认值off

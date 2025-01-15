@@ -1,4 +1,4 @@
--- @owner: opentestcase031
+
 -- @date: 2022-01-14
 -- @testpoint: 目标表和源表都为临时表，进行merge into操作
 --step1: 创建目标表和源表以及各自的临时表并插入数据 ;expect: 成功

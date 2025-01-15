@@ -1,4 +1,4 @@
--- @owner: opentestcase002
+
 -- @date: 2020-06-17
 -- @testpoint: 同一张表使用full join查询，与case when ..then结合，条件为between and
 -- @modifier: opentestcase005

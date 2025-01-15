@@ -1,5 +1,5 @@
--- @owner: opentestcase005
--- @date: 2020/8/13
+
+
 -- @testpoint: 参数列表中仅出现参数值,参数值的排列顺序和函数定义时不一致，合理报错
 drop FUNCTION if EXISTS func_add_sql018;
 CREATE FUNCTION func_add_sql018(num1 integer, num2 char) RETURN INTEGER

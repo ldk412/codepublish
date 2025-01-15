@@ -1,5 +1,5 @@
--- @owner: opentestcase005
--- @date: 2020/8/13
+
+
 -- @testpoint: 调用函数，对于非重载的函数，参数列表不包含出参，合理报错
 drop FUNCTION if EXISTS func_increment_sql002(num1 IN integer, num2 IN integer, res OUT integer);
 --创建带出参的函数

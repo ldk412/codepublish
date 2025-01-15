@@ -1,4 +1,4 @@
--- @owner: opentestcase005
+
 -- @date: 2020/11/13
 -- @testpoint: 两张表使用CROSS JOIN查询,使用on条件连接,合理报错
 -- @modified by opentestcase036 2022/09/27 报错信息变更同步修改用例格式

@@ -1,4 +1,4 @@
--- @owner: opentestcase031
+
 -- @date: 2022-01-14
 -- @testpoint: 目标表为系统表，进行merge into操作,合理报错
 --step1: 创建源表并插入数据;expect: 成功

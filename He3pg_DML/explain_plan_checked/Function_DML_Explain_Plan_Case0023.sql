@@ -1,4 +1,4 @@
--- @owner: opentestcase005
+
 -- @date: 2020/11/12
 -- @testpoint: PLAN_TABLE进行insert操作，合理报错
 --建表
