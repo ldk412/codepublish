@@ -14,7 +14,7 @@ begin
     return seconds;
 end;
 $$ language plpgsql;
--- /
+/
 
 --step2:创建赋值模式下隐式转换关系;expect:创建转换关系成功
 drop cast if exists (time with time zone as integer) cascade;
