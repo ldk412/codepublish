@@ -9,7 +9,10 @@ create schema test_schema;
 drop SEQUENCE if exists test_schema.serial1;
 CREATE SEQUENCE test_schema.serial1;
 --查看序列信息
-select sequence_name from test_schema.serial1 where sequence_name = 'serial1';
+-- select sequence_name from test_schema.serial1 where sequence_name = 'serial1';
+
+SELECT * FROM information_schema.sequences WHERE sequence_schema = 'test_schema';
+
 --删除序列
 drop SEQUENCE serial;
 drop SEQUENCE test_schema.serial1;
