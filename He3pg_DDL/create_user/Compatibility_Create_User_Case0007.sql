@@ -1,5 +1,5 @@
 
--- @date: 2022/11/1
+
 -- @testpoint: create user if not exists创建带有createrole权限用户
 
 --step1:create user if not exists创建带有createrole权限用户;expect成功

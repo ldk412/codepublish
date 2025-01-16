@@ -1,5 +1,5 @@
 
--- @date: 2022-01-17
+
 -- @testpoint: on子句，目标表和源表共有列字段(类型相同)，进行merge into操作
 --step1: 创建目标表和源表并插入数据; expect: 成功
 drop table if exists t_mergeinto_20_01;

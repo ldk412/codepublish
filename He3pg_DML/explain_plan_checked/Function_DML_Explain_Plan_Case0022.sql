@@ -1,5 +1,5 @@
 
--- @date: 2020-06-19
+
 -- @testpoint: EXPLAIN PLAN语句中参数STATEMENT_ID测试，STATEMENT_ID超过30字节，合理报错
 --建表
 drop table if exists explain_t22;

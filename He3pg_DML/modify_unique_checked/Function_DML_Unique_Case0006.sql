@@ -1,5 +1,5 @@
 
--- @date: 2020-06-18
+
 -- @testpoint: 改变列的数据类型为blob和clob型，并添加unique约束，合理报错
 
 

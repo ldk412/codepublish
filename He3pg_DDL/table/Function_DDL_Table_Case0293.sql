@@ -1,4 +1,4 @@
--- @owner: @qumin20145
+
 
 -- @testpoint: 目标表栏位匹配父表的栏位但多于父表栏位
 --step1:建父表和目标表; expect:成功

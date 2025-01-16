@@ -1,4 +1,4 @@
--- @owner: @qumin20145
+
 
 -- @testpoint: 设置一个字段设置存储模式为main，部分字段合理报错
 

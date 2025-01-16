@@ -1,5 +1,5 @@
 
--- @date: 2023-04-14
+
 -- @testpoint: 数值类型（numeric、decimal、largeserial）,字符类型,时间类型（time with time zone、interval）指定compress_mode为DELTA,创建列存表,合理报错
 
 --step1:创建列存表,使用不支持数据类型指定delta expect:合理报错

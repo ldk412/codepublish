@@ -1,4 +1,4 @@
--- @owner: @qumin20145
+
 
 -- @testpoint: 设置一个字段设置存储模式为plain
 

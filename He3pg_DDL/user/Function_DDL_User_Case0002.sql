@@ -1,3 +1,6 @@
+
+
+-- @testpoint: 创建用户,用户名长度测试，用户名已存在，合理报错
 --创建用户，用户名等于63字节
 drop user if exists test_user002gkhbvkgbkjtg87tgugrfuygnnkljlrfffgfcvgviuyhhmgvbvjh cascade;
 create user test_user002gkhbvkgbkjtg87tgugrfuygnnkljlrfffgfcvgviuyhhmgvbvjh identified by 'Tt@123456';

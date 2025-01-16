@@ -1,5 +1,5 @@
 
--- @date: 2022-01-18
+
 -- @testpoint: 同时指定两个when matched语句 ，进行merge into操作,合理报错
 --step1: 创建目标表和源表并插入数据; expect: 成功
 drop table if exists t_mergeinto_30_01;

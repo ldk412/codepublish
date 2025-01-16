@@ -1,5 +1,5 @@
 
--- @date: 2020/11/17
+
 -- @testpoint: analyze收集表33列数据,合理报错
 --设置参数default_statistics_target为负数
 set default_statistics_target to -100;

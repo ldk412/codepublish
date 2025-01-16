@@ -1,5 +1,5 @@
 
--- @date: 2020/11/12
+
 -- @testpoint: 清理PLAN_TABLE表中的数据
 --建表
 drop table if exists explain_t26;

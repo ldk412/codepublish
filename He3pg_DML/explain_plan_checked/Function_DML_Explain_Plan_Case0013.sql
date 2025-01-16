@@ -1,5 +1,5 @@
 
--- @date: 2020-06-19
+
 -- @testpoint: explain plan语句结合select语句中where条件的子查询嵌套和子查询运算
 -- @modifier: opentestcase005
 -- @modify at: 2020-11-12

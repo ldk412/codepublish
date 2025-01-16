@@ -1,5 +1,5 @@
 
--- @date: 2022/11/1
+
 -- @testpoint: create user if not exists创建用户指定不符合默认密码规范密码，合理报错
 
 --step1:create user if not exists创建用户指定不符合默认密码规范密码;expect合理报错

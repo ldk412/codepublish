@@ -1,5 +1,5 @@
 
--- @date: 2023-02-18
+
 -- @testpoint: local temp table 不支持serial column,合理报错
 
 --step1:创建local temp表,使用serial列 expect:合理报错

@@ -1,5 +1,5 @@
--- @owner:opentestcase002
--- @date: 2020-06-17
+
+
 -- @testpoint:两张表使用inner join查询，返回的结果为两个表的交集行
 --建表1
 drop table if exists person;

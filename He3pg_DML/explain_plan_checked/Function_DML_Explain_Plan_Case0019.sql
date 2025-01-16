@@ -1,5 +1,5 @@
 
--- @date: 2020-06-19
+
 -- @testpoint: explain plan语句结合merge语句和when matched中using子句使用
 -- @modifier: opentestcase005
 -- @modify at: 2020-11-12

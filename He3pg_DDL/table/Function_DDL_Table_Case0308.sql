@@ -1,5 +1,5 @@
 
--- @date: 2024-08-06
+
 -- @testpoint: 给表修改表空间
 
 --step1:建表; expect:成功

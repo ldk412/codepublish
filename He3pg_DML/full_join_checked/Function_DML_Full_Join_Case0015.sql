@@ -1,5 +1,5 @@
--- @owner:opentestcase002
--- @date: 2020-06-17
+
+
 -- @testpoint: 使用left join语句，查询成功
 -- @modifier: opentestcase005
 -- @modify at: 2020-11-13

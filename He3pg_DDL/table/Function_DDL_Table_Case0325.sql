@@ -1,5 +1,5 @@
 
--- @date: 2023-02-18
+
 -- @testpoint: 使用rownum查询分区表数据
 
 --step1:创建分区表 expect:成功

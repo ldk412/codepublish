@@ -1,5 +1,5 @@
 
--- @date: 2020/11/12
+
 -- @testpoint: PLAN_TABLE进行update操作
 -- @modified by opentestcase036 2022/12/22 修改预期结果以适配最新代码
 

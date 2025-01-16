@@ -1,5 +1,5 @@
 
--- @date: 2022-01-20
+
 -- @testpoint: on子句中数据类型存在隐式转换进行merge into操作
 --step1:创建目标表，源表并插入数据; expect:成功
 drop table if exists t_mergeinto_35_01;

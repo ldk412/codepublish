@@ -1,5 +1,5 @@
 
--- @date: 2023-02-18
+
 -- @testpoint: 在list分区表上创建local索引后,使用order by查询
 
 --step1:创建分区表 expect:成功

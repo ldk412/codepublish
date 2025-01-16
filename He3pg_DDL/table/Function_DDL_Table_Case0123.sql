@@ -1,4 +1,4 @@
--- @owner: @kyleze
+
 
 -- @testpoint: 创建列为浮点类型decimal的表，精度p超过1000或s非正整数时合理报错
 drop table if exists table_1;

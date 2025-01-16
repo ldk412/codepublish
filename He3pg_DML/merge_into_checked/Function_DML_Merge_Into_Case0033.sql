@@ -1,5 +1,5 @@
 
--- @date: 2022-01-19
+
 -- @testpoint: default参数,用对应字段的缺省值填充该字段，如果没有缺省值，则为NULL，进行merge into操作
 --step1: 创建目标表和源表并插入数据; expect: 成功
 drop table if exists t_mergeinto_33_01;

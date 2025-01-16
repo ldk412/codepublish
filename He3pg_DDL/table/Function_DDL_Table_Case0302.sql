@@ -1,4 +1,4 @@
--- @owner: @qumin20145
+
 
 -- @testpoint: 从表中删除一个字段且该字段有外部依赖使用cascade删除
 

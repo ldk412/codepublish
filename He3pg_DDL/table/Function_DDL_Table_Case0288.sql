@@ -1,5 +1,5 @@
 
--- @date: 2024-08-06
+
 -- @testpoint: 验证使用like..including建表时，复制压缩类型的值
 
 --step1:创建表;expect:成功

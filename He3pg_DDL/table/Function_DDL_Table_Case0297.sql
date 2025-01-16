@@ -1,4 +1,4 @@
--- @owner: @qumin20145
+
 
 -- @testpoint: 设置replica identity值为default记录主键的列的旧值
 

@@ -1,5 +1,5 @@
 
--- @date: 2024-08-06
+
 -- @testpoint: 枚举类型列删
 
 --step1:建表; expect:成功

@@ -1,5 +1,5 @@
 
--- @date: 2020-06-17
+
 -- @testpoint: 同一张表使用full join查询，与case when ..then结合，条件为条件为in
 -- @modifier: opentestcase005
 -- @modify at: 2020-11-13

@@ -1,4 +1,4 @@
--- @owner: @qumin20145
+
 
 -- @testpoint: 设置replica identity值为using index记录命名索引覆盖的列的旧值
 

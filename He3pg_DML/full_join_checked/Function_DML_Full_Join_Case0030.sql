@@ -1,5 +1,5 @@
--- @owner:opentestcase002
--- @date: 2020-06-17
+
+
 -- @testpoint:同一张表使用full join查询，on条件为CASE表达式，合理报错
 -- @modifier: opentestcase005
 -- @modify at: 2020-11-13

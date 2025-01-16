@@ -1,5 +1,5 @@
 
--- @date: 2020-06-19
+
 -- @testpoint: explain plan语句结合exists子查询嵌套case when的使用
 -- @modifier: opentestcase005
 -- @modify at: 2020-11-12

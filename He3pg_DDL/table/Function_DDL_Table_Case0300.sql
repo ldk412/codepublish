@@ -1,4 +1,4 @@
--- @owner: @qumin20145
+
 
 -- @testpoint: 设置replica identity值为nothing不记录有关旧行的信息
 

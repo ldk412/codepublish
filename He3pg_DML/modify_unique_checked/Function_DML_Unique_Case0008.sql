@@ -1,5 +1,5 @@
 
--- @date: 2020-06-18
+
 -- @testpoint: 插入不同的数据，然后修改约束为 unique ，执行成功
 
 drop table if exists t1;

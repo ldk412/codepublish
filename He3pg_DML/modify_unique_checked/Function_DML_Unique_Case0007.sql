@@ -1,5 +1,5 @@
 
--- @date: 2020-06-18
+
 -- @testpoint: 在表中插入相同的数据，然后修改约束为unique，合理报错
 
 drop table if exists t1;

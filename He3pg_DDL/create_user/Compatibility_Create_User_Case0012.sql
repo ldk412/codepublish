@@ -1,5 +1,5 @@
 
--- @date: 2022/11/1
+
 -- @testpoint: create user if not exists创建密码失效账户，首次登陆合理报错，修改密码后正常
 
 --step1:create user if not exists创建密码失效账户;expect首次登陆合理报错，修改密码后正常

@@ -1,5 +1,5 @@
 
--- @date: 2022-01-14
+
 -- @testpoint: 源表为子查询，进行merge into操作
 --step1: 创建目标表和源表并插入数据; expect: 成功
 drop table if exists t_mergeinto_16_01;

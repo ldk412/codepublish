@@ -1,5 +1,5 @@
--- @owner:opentestcase002
--- @date: 2020-06-17
+
+
 -- @testpoint:使用join...on语句，on后面的条件数据类型不匹配，合理报错
 -- @modifier: opentestcase005
 -- @modify at: 2020-11-13

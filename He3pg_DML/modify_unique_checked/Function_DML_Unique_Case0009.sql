@@ -1,5 +1,5 @@
 
--- @date: 2020-06-18
+
 -- @testpoint: 修改约束之后，添加not null 约束执行成功
 
 drop table if exists t1;

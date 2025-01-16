@@ -1,5 +1,5 @@
 
--- @date: 2020-06-17
+
 -- @testpoint: join...on语句，条件为between和not in，查询成功
 -- @modifier: opentestcase005
 -- @modify at: 2020-11-13

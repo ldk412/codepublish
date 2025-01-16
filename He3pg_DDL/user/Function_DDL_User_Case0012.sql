@@ -1,3 +1,6 @@
+
+
+-- @testpoint: 创建用户，参数REPLICATION | NOREPLICATION
 --创建用户
 drop user if exists test_user012 cascade;
 create user test_user012 with REPLICATION identified by 'Test@123';

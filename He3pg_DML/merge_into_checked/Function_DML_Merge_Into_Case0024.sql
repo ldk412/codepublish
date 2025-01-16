@@ -1,5 +1,5 @@
 
--- @date: 2022-01-20
+
 -- @testpoint: 目标表的数据类型存在主键进行merge into操作，合理报错
 --step1:创建目标表和源表并插入数据; expect:成功
 drop table if exists t_mergeinto_24_01;

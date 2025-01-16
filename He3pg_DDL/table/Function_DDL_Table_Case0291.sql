@@ -1,4 +1,4 @@
--- @owner: @qumin20145
+
 
 -- @testpoint: 在表中增加或者删除了一个OID系统栏位，当前不支持，合理报错
 --step1:建表; expect:成功

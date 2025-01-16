@@ -1,4 +1,4 @@
--- @owner: @qumin20145
+
 
 -- @testpoint: 设置replica identity值为full记录该行中所有列的旧值
 

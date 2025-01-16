@@ -1,5 +1,5 @@
 
--- @date: 2020-06-18
+
 -- @testpoint: 添加字段，不指定数据类型，定义约束为unique，合理报错
 
 drop table if exists t1;

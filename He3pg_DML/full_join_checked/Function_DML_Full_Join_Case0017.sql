@@ -1,5 +1,5 @@
--- @owner:opentestcase002
--- @date: 2020-06-17
+
+
 -- @testpoint: join...on语句中的条件中含有数学表达式，查询成功
 -- @modifier: opentestcase005
 -- @modify at: 2020-11-13

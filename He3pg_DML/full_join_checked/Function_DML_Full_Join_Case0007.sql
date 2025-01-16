@@ -1,5 +1,5 @@
--- @owner:opentestcase002
--- @date: 2020-06-17
+
+
 -- @testpoint:right join/left join/inner join/full join/union join混合使用查询
 -- @modifier: opentestcase005
 -- @modify at: 2020-11-13
