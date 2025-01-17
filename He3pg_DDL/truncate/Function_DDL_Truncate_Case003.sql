@@ -1,4 +1,3 @@
-
 -- @testpoint: truncate table加schema约束
 
 --step1:创建schema expect:成功

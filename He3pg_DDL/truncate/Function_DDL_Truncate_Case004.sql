@@ -1,4 +1,3 @@
-
 -- @testpoint: truncate table不加schema约束
 
 --step1:建表并插入数据 expect:成功

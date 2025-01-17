@@ -1,4 +1,3 @@
-
 -- @testpoint: truncate only 表名
 
 --step1:创建表并插入数据 expect:成功
