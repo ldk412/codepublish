@@ -1,4 +1,4 @@
--- @owner: opentestcase018
+
 -- @date: 2021/04/20
 -- @testpoint: 不支持在事务、函数和存储过程中使用 合理报错
 -- @modified: by opentestcase018 at 2021/7/15 增加环境清理

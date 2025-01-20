@@ -6,6 +6,7 @@ BEGIN
 RETURN num1 + num2;
 END;
 $$;
-
+/
+--schema不存在，合理报错
 select hs.func_add_sql003(1, 3);
 drop FUNCTION func_add_sql003;

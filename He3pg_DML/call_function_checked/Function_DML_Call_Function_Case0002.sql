@@ -11,6 +11,7 @@ BEGIN
 END;
 $$;
 /
+
 SELECT hs.func_add_sql002(5, 3);
 drop FUNCTION hs.func_add_sql002;
 drop schema hs;
