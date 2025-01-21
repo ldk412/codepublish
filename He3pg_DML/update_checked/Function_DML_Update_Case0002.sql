@@ -9,5 +9,3 @@ update all_datatype_tbl t1 set (c_integer,c_varchar) = (select distinct c1,c2 fr
 
 --删表
 drop table all_datatype_tbl;
-
-

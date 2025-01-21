@@ -6,13 +6,13 @@ create function func_increment_sql001(num1 in integer, num2 in integer, res out 
 $$
 begin
     res := num1 + num2;
-    return res;
 end;
 $$;
 /
 --查询func_increment_sql001为非重载的函数
 select proname from pg_proc where proname = 'func_increment_sql001';
+
 --出参传入常量
-select func_increment_sql001(1, 2, 1);
+SELECT * FROM func_increment_sql001(5, 3) AS result;
 
 drop function func_increment_sql001;

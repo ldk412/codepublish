@@ -1,4 +1,3 @@
-
 -- @testpoint: 同时更新表的多个字段，字段数量与更新值数量不符，合理报错
 
 --建表
@@ -10,5 +9,3 @@ insert into all_datatype_tbl values(1,'aaaaa'),(2,'bbbbb'),(3,'ccccccccc'),(4,'d
 update all_datatype_tbl set (c_varchar,c_integer) = ('abc');
 --删表
 drop table all_datatype_tbl;
-
-
