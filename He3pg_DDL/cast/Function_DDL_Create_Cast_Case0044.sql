@@ -1,5 +1,3 @@
-
-
 -- @testpoint: 建立已存在的implicit二进制转换关系，合理报错
 
 --step1:建立二进制强转关系;expect:合理报错
