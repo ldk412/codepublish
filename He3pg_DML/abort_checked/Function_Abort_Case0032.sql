@@ -1,4 +1,3 @@
-
 -- @testpoint: 删除索引后回滚
 
 --step1：创建表;expect成功

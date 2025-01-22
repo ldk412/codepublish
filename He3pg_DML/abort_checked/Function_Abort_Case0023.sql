@@ -1,4 +1,3 @@
-
 -- @testpoint: 删除表数据后回滚
 
 --step1：创建表；expect：成功

@@ -1,4 +1,3 @@
-
 -- @testpoint: 创建视图后回滚,合理报错
 
 --step1：开始事务     expect：成功

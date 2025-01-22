@@ -1,4 +1,3 @@
-
 -- @testpoint: 删除视图后回滚，合理报错
 
 --step1：创建视图;expect：成功

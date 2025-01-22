@@ -3,8 +3,10 @@
 
 --step1：创建表空间;expect：成功
 drop role if exists u_abort1;
-create ROLE u_abort1 IDENTIFIED BY 'Bigdata@123';
-create tablespace ts_abort_006 owner u_abort1 relative location 'tablespace/tablespace_6';
+create ROLE u_abort1 with password 'Bigdata@123';
+
+--he3pg is not support user define tablespace yet,合理报错
+create tablespace ts_abort_006 owner u_abort1 location 'tablespace/tablespace_6';
 
 --step2：开始事务;expect：成功
 start transaction;

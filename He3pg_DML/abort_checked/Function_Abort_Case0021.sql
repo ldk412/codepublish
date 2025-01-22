@@ -1,4 +1,3 @@
-
 -- @testpoint: 删除ustore表后回滚
 
 --step1：创建ustore表     expect：成功
@@ -7,7 +6,7 @@ CREATE  TABLE T_ABORT_021
 (
     id int ,
     name varchar(10)
-)with (storage_type = ustore);
+);
 --step2：开始事务；expect：成功
 START TRANSACTION;
 --step3：删除表；expect：成功
