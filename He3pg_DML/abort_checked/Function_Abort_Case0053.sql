@@ -1,0 +1,30 @@
+
+
+-- @testpoint: 存储过程加入异常处理，异常场合(插入已存在数据,主键约束列)
+
+--step1:建表;expect:成功
+DROP TABLE IF EXISTS T_ABORT_053;
+CREATE TABLE T_ABORT_053(ID INT PRIMARY KEY);
+
+--step2:存储过程加入异常处理，异常场合;expect:抛出异常信息
+CREATE OR REPLACE PROCEDURE PROC_ABORT_053
+AS
+BEGIN
+    INSERT INTO T_ABORT_053 VALUES(5);
+    COMMIT;
+    INSERT INTO T_ABORT_053 VALUES(5);
+    ABORT;
+EXCEPTION WHEN OTHERS THEN
+     RAISE INFO 'error state:%',SQLSTATE;
+    RAISE INFO 'error msg:%',SQLERRM;
+END;
+/
+CALL PROC_ABORT_053();
+SELECT * FROM T_ABORT_053;
+
+--step3:环境清理;expect:成功
+DROP PROCEDURE PROC_ABORT_053();
+DROP TABLE T_ABORT_053;
+
+
+
