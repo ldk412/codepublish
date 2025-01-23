@@ -1,0 +1,15 @@
+--  @owner: liangxiaohai
+--  @testpoint:cursor声明游标，使用value子句，子句类型为数值类型；
+
+
+START TRANSACTION;
+DECLARE cursor18 CURSOR FOR VALUES 
+(0, 1),
+(-32768, 32767),
+(-2147483648, 2147483647),
+(-2147483648, 2147483647),
+(-9223372036854775808, 9223372036854775807);
+
+FETCH FORWARD 3 FROM cursor18;
+CLOSE cursor18;
+COMMIT;
