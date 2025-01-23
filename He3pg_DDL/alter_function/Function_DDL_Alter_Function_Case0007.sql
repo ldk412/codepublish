@@ -1,6 +1,8 @@
+-- @owner chenyingrui
 --  @testpoint:修改函数的模式
+
 drop FUNCTION if EXISTS u_testfun55(c_int int);
-CREATE FUNCTION u_testfun55 ( INOUT c_int int) RETURNS int  AS $$
+CREATE FUNCTION u_testfun55 (c_int int) RETURNS int  AS $$
         BEGIN
                 RETURN (c_int);
         END;

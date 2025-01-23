@@ -1,4 +1,4 @@
--- @owner：chenyingrui
+-- @owner chenyingrui
 -- @testpoint: create user 创建用户设置失效日期
 
 --step1:create user 创建用户设置失效日期;expect成功

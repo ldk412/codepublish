@@ -1,4 +1,4 @@
--- @owner：chenyingrui
+-- @owner chenyingrui
 -- @testpoint: 创建已存在用户,合理报错
 
 --step1:create user 创建已存在用户;expect:第一个create成功，第二个报错role "u_create_user_0002" already exists

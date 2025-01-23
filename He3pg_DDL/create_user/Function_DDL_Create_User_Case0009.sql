@@ -1,4 +1,4 @@
--- @owner：chenyingrui
+-- @owner chenyingrui
 -- @testpoint: create user 创建用户使用password设置密码
 
 --step1:create user 创建用户使用password设置密码;expect成功
