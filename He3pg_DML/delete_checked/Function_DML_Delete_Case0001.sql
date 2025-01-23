@@ -1,4 +1,5 @@
 --  @testpoint:使用delete删除表，表名分别使用table_name和table_name*
+-- @owner: fanfada
 --建表
 drop table if exists test_1t cascade;
 create table test_1t (id int,name varchar(20));
@@ -26,4 +27,3 @@ drop table test_1t;
 drop table test_2t;
 --删除不存在的表，合理报错
 delete from test_1t;
-

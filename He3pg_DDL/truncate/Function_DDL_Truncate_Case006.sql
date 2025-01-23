@@ -1,4 +1,5 @@
 -- @testpoint: 清空分区表数据
+-- @owner: fanfada
 
 --step1:创建表并插入数据 expect:成功
 drop table if exists t_ddl_truncate_006_01,t_ddl_truncate_006_02;

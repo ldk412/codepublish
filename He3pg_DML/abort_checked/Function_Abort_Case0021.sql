@@ -1,5 +1,5 @@
-
 -- @testpoint: 删除ustore表后回滚
+-- @owner: fanfada
 
 --step1：创建ustore表     expect：成功
 DROP TABLE if exists T_ABORT_021 CASCADE;
@@ -7,7 +7,7 @@ CREATE  TABLE T_ABORT_021
 (
     id int ,
     name varchar(10)
-)with (storage_type = ustore);
+);
 --step2：开始事务；expect：成功
 START TRANSACTION;
 --step3：删除表；expect：成功

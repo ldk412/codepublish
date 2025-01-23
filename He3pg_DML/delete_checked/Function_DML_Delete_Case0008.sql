@@ -1,4 +1,5 @@
 --  @testpoint:事务中，使用delete子句
+-- @owner: fanfada
 --建表
 drop table if exists t_delete03;
 create table t_delete03(id int,name varchar(10));

@@ -4,7 +4,7 @@
         name        text,
         salary      numeric,
         age         integer
-    ) with (segment=on) ;
+    );
 drop function if exists double_salary();
  CREATE FUNCTION double_salary() RETURNS void  AS $$
        insert into emp values('lily',8504.5,25);

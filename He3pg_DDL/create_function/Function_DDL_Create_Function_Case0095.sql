@@ -1,4 +1,4 @@
---  @testpoint:创建函数加NOT SHIPPABLE参数
+--  @testpoint:创建函数加NOT SHIPPABLE参数，报错
 drop FUNCTION if exists func_add_sql009;
 CREATE FUNCTION func_add_sql009(integer, integer) RETURNS integer
     AS 'select $1 + $2;'

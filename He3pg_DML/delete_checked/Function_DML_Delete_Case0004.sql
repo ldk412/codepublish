@@ -1,4 +1,5 @@
 --  @testpoint:多表之间，使用using子句
+-- @owner: fanfada
 --创建表1
 drop table if exists t_delete03;
 create table t_delete03(id int,name varchar(10));

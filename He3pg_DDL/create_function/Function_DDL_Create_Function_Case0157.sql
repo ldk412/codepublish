@@ -1,5 +1,3 @@
-
-
 -- @testpoint: 含有inout类型参数的函数,在另一个函数中调用该函数,不调用inout参数,合理报错
 
 --step01:创建一个函数inout的函数,调用该函数 expect:成功

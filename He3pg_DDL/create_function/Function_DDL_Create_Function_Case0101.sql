@@ -8,5 +8,5 @@ $$ LANGUAGE plpgsql
 STRICT;
 /
 
-call v_testfun3(null);
+SELECT v_testfun3(null);
 drop FUNCTION v_testfun3;

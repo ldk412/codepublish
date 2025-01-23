@@ -9,7 +9,7 @@ CREATE FUNCTION x_testfun7 (c_time1 time without time zone ) RETURNS time  AS $$
 $$ LANGUAGE plpgsql;
 /
 
-call x_testfun7( '21:21:21');
+SELECT x_testfun7( '21:21:21');
 
 drop FUNCTION x_testfun7;
 
@@ -22,6 +22,6 @@ CREATE FUNCTION x_testfun8 (c_time1 time with time zone ) RETURNS time  AS $$
 $$ LANGUAGE plpgsql;
 /
 
-call x_testfun8( '21:21:21');
+SELECT x_testfun8( '21:21:21');
 
 drop FUNCTION x_testfun8;

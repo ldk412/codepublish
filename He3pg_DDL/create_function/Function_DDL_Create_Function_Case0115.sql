@@ -9,5 +9,5 @@ STRICT
 COST 100;
 /
 
-call u_testfun5(999);
+SELECT u_testfun5(999);
 drop FUNCTION u_testfun5;

@@ -1,4 +1,5 @@
 --  @testpoint:delete..returning子句测试
+-- @owner: fanfada
 --建表
 drop table if exists t_delete03;
 create table t_delete03(id int,name varchar(10));

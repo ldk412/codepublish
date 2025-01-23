@@ -11,8 +11,7 @@ drop FUNCTION if EXISTS func_add_sql(integer, integer);
    as 'select $1 + $2;'
     LANGUAGE SQL
     IMMUTABLE
-    RETURNS NULL ON NULL INPUT
-    set current_schema=sc;
+    RETURNS NULL ON NULL INPUT;
     /
 --查询current_schema不变
 select current_schema;

@@ -1,4 +1,5 @@
 -- @testpoint: 调用自定义类型转换关系，隐含调用插入数据到哈希分区表成功
+-- @owner: fanfada
 
 --step1:建立自定义类型转换函数;expect:创建函数成功
 create or replace function timezone_to_secondsinteger(
@@ -51,4 +52,3 @@ from t_create_cast_0072;
 drop cast if exists (time with time zone as integer) cascade;
 drop function if exists timezone_to_secondsinteger(time with time zone) cascade;
 drop table if exists t_create_cast_0072 cascade;
-

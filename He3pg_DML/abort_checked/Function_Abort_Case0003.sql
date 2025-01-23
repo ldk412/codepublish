@@ -1,4 +1,5 @@
 -- @testpoint: 删除模式后回滚事务
+-- @owner: fanfada
 
 --step1：创建模式；expect：成功
 create schema ds_d;

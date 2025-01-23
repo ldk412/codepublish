@@ -8,5 +8,5 @@ CREATE FUNCTION e_func5(abcdefghijklmnopqrstuvwxyz123456789123456789123456789123
     RETURNS NULL ON NULL INPUT;
 /
 select proargnames from pg_proc where proname='e_func5';
-call e_func5 (999,0);
+SELECT e_func5 (999,0);
 drop function e_func5;

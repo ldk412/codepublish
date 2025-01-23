@@ -1,4 +1,5 @@
 -- @testpoint: 插入日期类型数据，违法唯一约束，合理报错
+-- @owner: fanfada
 
 --建表
 drop table if exists t_date5;

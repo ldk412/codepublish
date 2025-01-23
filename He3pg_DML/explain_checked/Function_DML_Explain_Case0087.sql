@@ -1,6 +1,5 @@
-
-
 -- @testpoint: 验证hash-list二级分区表explain显示的分区索引和创建表时的索引一致
+-- @owner: fanfada
 
 --step1:创建hash-list二级分区表;expect:创建成功
 drop table if exists t_dml_explain_0087;
@@ -8,21 +7,34 @@ create table t_dml_explain_0087
 (
     c1_date date not null,
     c2_int int not null,
-    c3_varchar2 varchar2(30)
+    c3_varchar2 varchar(30)
 )
-partition by hash(c1_date) subpartition by list(c2_int)
-(
-  partition p1
-  (
-    subpartition p1_a values (100),
-    subpartition p1_b values (200)
-  ),
-  partition p2
-  (
-    subpartition p2_a values (100),
-    subpartition p2_b values (200)
-  )
-);
+partition by hash(c1_date);
+
+-- 创建主分区 p1，分区依据 c2_date
+create table t_dml_explain_0087_p1 partition of t_dml_explain_0087
+    for values with (MODULUS 2, REMAINDER 0)
+    partition by list (c2_int);
+
+-- 创建 p1 的哈希子分区
+CREATE TABLE t_dml_explain_0087_p1_a PARTITION OF t_dml_explain_0087_p1
+    FOR VALUES in (100);
+
+CREATE TABLE t_dml_explain_0087_p1_b PARTITION OF t_dml_explain_0087_p1
+    FOR VALUES in (200);
+
+-- 创建主分区 p2，分区依据 c2_date
+create table t_dml_explain_0087_p2 partition of t_dml_explain_0087
+    for values with (MODULUS 2, REMAINDER 1)
+    partition by list (c2_int);
+
+-- 创建 p1 的哈希子分区
+CREATE TABLE t_dml_explain_0087_p2_a PARTITION OF t_dml_explain_0087_p2
+    FOR VALUES in (100);
+
+CREATE TABLE t_dml_explain_0087_p2_b PARTITION OF t_dml_explain_0087_p2
+    FOR VALUES in (200);
+
 
 --step2:explain显示的分区索引和查询pg_partition系统表;expect:索引一致
 explain (verbose true,costs false) select * from t_dml_explain_0087 where c1_date = '2022-11-02';
@@ -33,7 +45,6 @@ explain (verbose true,costs false) select * from t_dml_explain_0087 where c1_dat
 explain (verbose true,costs false) select * from t_dml_explain_0087 where c1_date = '2022-11-02' and c2_int = 200;
 explain (verbose true,costs false) select * from t_dml_explain_0087 where c1_date = '2022-11-04' and c2_int = 100;
 explain (verbose true,costs false) select * from t_dml_explain_0087 where c1_date = '2022-11-04' and c2_int = 200;
-select relname, boundaries from pg_partition order by relname;;
 explain (verbose true,costs false) select * from t_dml_explain_0087 partition (p1);
 explain (verbose true,costs false) select * from t_dml_explain_0087 partition (p2);
 explain (verbose true,costs false) select * from t_dml_explain_0087 subpartition (p1_a);

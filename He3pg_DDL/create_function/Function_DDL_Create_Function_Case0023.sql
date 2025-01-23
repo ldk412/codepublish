@@ -6,5 +6,5 @@
 $$ LANGUAGE plpgsql;
 /
 select proargnames from pg_proc where proname='func_increment1';
-call func_increment1(2);
+SELECT func_increment1(2);
 drop FUNCTION func_increment1;

@@ -5,5 +5,5 @@ CREATE FUNCTION func_add_sqlf(INOUT integer, IN integer) RETURNS integer
     LANGUAGE sql
     RETURNS NULL ON NULL INPUT;
     /
-    call func_add_sqlf(999,1);
+    SELECT func_add_sqlf(999,1);
     drop FUNCTION func_add_sqlf;

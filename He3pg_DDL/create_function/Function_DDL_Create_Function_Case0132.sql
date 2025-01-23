@@ -2,7 +2,8 @@
 drop FUNCTION if EXISTS w_testfunb;
 CREATE FUNCTION w_testfunb (c_int INOUT int )  RETURNS int  AS $$
         BEGIN
-                RETURN (c_int);
+                 c_int := c_int;
+                 RETURN;
         END;
 $$ LANGUAGE plpgsql;
 /

@@ -9,5 +9,5 @@ RETURNS NULL ON NULL INPUT;
 /
 
 
-call v_testfun2(null);
+SELECT v_testfun2(null);
 drop FUNCTION v_testfun2;

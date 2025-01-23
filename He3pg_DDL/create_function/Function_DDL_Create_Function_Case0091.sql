@@ -8,5 +8,5 @@ CREATE FUNCTION func_add_sql005(integer, integer) RETURNS integer
     /
 
 
-call func_add_sql005(999,1);
+SELECT func_add_sql005(999,1);
 drop FUNCTION func_add_sql005;

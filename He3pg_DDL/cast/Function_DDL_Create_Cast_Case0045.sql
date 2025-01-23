@@ -1,4 +1,5 @@
 -- @testpoint: 建立assignment下的二进制强转关系，insert into隐含调用
+-- @owner: fanfada
 
 --step1:二进制强转关系;expect:建立成功
 drop cast if exists (abstime as reltime) cascade;

@@ -1,4 +1,5 @@
 -- @testpoint: 建立assignment的i/o转换关系，非赋值模式隐含调用则查询不到对应数据
+-- @owner: fanfada
 
 --step1:建立assignment的i/o转换关系;expect:创建成功
 drop cast if exists (int4 as time without time zone) cascade;

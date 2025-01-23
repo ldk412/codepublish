@@ -1,5 +1,5 @@
-
 -- @testpoint: 修改视图后回滚
+-- @owner: fanfada
 
 --step1：创建数据;expect：成功
 drop table if exists t_abort_027 cascade;

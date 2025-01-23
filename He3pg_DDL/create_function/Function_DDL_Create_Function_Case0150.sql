@@ -1,4 +1,4 @@
---  @testpoint:设置数据库的会话参数值为off，使用TO
+--  @testpoint:设置数据库的会话参数值为off，使用TO，合理报错
 drop FUNCTION if EXISTS func_add_sql(integer, integer);
 --创建函数
     CREATE FUNCTION func_add_sql(integer, integer) RETURNS integer

@@ -2,7 +2,8 @@
 DROP FUNCTION if EXISTS k_testfun6 (arg1 OUT integer,arg2 VARIADIC int[]);
 CREATE  FUNCTION k_testfun6 (arg1 OUT integer,arg2 VARIADIC int[]) RETURNS integer AS $$
         BEGIN
-                RETURN arg1 + 1;
+                arg1 := arg1 + 1;
+                RETURN;
         END;
 $$ LANGUAGE plpgsql;
 /

@@ -1,4 +1,5 @@
 -- @testpoint: insert组合数据类型，整型和浮点型，索引顺序和插入数据的顺序不一样
+-- @owner: fanfada
 --建表，包含基本数据类型
 drop table if exists tbl_hash;
 create table tbl_hash(

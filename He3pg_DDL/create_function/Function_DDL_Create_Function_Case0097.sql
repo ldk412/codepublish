@@ -4,11 +4,10 @@ CREATE FUNCTION func_add_sql101(integer, integer) RETURNS integer
     AS 'select $1 + $2;'
     LANGUAGE SQL
     VOLATILE
-    not SHIPPABLE
     NOT LEAKPROOF
     RETURNS NULL ON NULL INPUT;
 /
 
 
-call func_add_sql101(999,1);
+SELECT func_add_sql101(999,1);
 drop FUNCTION func_add_sql101;

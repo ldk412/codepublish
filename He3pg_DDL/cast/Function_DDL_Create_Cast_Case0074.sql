@@ -1,4 +1,5 @@
 -- @testpoint: 调用自定义类型强转关系，隐含调用插入数据到范围分区表成功
+-- @owner: fanfada
 
 --step1:建立自定义类型转换函数;expect:创建函数成功
 create or replace function timezone_to_secondsinteger(
@@ -45,7 +46,3 @@ select * from t_create_cast_0074;
 drop cast if exists (time with time zone as integer) cascade;
 drop function if exists timezone_to_secondsinteger(time with time zone) cascade;
 drop table if exists t_create_cast_0074 cascade;
-
-
-
-

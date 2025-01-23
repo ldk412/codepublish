@@ -1,4 +1,5 @@
 -- @testpoint: 自定义assignment转换关系存在，再次创建;合理报错
+-- @owner: fanfada
 
 --step1:建立自定义类型转换函数;expect:创建函数成功
 create

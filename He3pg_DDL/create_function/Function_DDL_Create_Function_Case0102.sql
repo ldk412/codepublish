@@ -9,5 +9,5 @@ STRICT
 EXTERNAL SECURITY INVOKER;
 /
 
-call v_testfun4(999);
+SELECT v_testfun4(999);
 drop FUNCTION v_testfun4;

@@ -8,6 +8,6 @@ CREATE FUNCTION dup(int) RETURNS dup_result
     LANGUAGE SQL;
 /
 --调用函数
- call dup(42);
+ SELECT dup(42);
  drop FUNCTION dup(int);
  drop type dup_result cascade;

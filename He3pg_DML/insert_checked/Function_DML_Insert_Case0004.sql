@@ -1,4 +1,5 @@
 -- @testpoint: insert组合数据类型，float,real,smallint类型
+-- @owner: fanfada
 
 --建表，包含基本数据类型
 drop table if exists tbl_hash;

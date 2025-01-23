@@ -1,4 +1,5 @@
 -- @testpoint: 插入基本数据类型，包括数值型，字符型等，违法唯一约束，合理报错
+-- @owner: fanfada
 
 --建表，包含基本数据类型
 drop table if exists tbl_hash;

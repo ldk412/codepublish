@@ -1,4 +1,5 @@
 -- @testpoint: implicit转换i/o关系存在，系统表pg_cast中查看其转换关系属性与系统表相符
+-- @owner: fanfada
 
 --step1:建立implicit的i/o转换关系;expect:创建成功
 drop cast if exists (text as time with time zone) cascade;

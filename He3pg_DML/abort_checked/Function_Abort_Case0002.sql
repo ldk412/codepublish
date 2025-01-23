@@ -1,4 +1,5 @@
 -- @testpoint: 修改模式后回滚事务
+-- @owner: fanfada
 
 --step1：开始事务；expect：成功
 start transaction ;

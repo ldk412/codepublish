@@ -2,11 +2,8 @@
 drop FUNCTION if EXISTS test1();
 CREATE or REPLACE FUNCTION test1()returns date AS $$
 BEGIN
-return now();
+  return now();
 end;
-$$
-LANGUAGE plpgsql;
+$$ LANGUAGE plpgsql;
 /
-select test1();
-
 drop FUNCTION test1;
