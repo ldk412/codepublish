@@ -1,4 +1,5 @@
 -- @testpoint: 参数列表中仅出现参数值,参数值的排列顺序和函数定义时不一致，合理报错
+-- @owner: fanfada
 drop function if exists func_add_sql018;
 create function func_add_sql018(num1 integer, num2 char) returns INTEGER
     language plpgsql as

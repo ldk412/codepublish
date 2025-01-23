@@ -4,8 +4,8 @@ import java.util.regex.*;
 
 public class FileModifier {
     public static void main(String[] args) {
-        String folderPath = "D:/AWorkProjects/TestCommitFile/he3db_pg_public/He3pg_DML/abort_checked";
-        Pattern pattern = Pattern.compile("-- @testpoint: .*");
+        String folderPath = "D:/AWorkProjects/TestCommitFile/he3db_pg_public/He3pg_DML/call_function_checked";
+        Pattern pattern = Pattern.compile("--\\s*@testpoint.*");
         File folder = new File(folderPath);
         File[] files = folder.listFiles();
 
