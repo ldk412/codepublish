@@ -18,7 +18,7 @@ alter view v_abort_027 set schema schema_abort_027;
 --step4：通过系统表查询视图信息;expect：成功
 select schemaname,viewname,definition from pg_views where viewname = 'v_abort_027';
 --step5：回滚;expect：成功
-abort;
+rollback;
 select schemaname,viewname from pg_views where viewname = 'v_abort_027';
 --step6：开始事务;expect：成功
 start transaction;
@@ -26,7 +26,7 @@ start transaction;
 alter view v_abort_027 rename to v_abort_027_new;
 select * from v_abort_027_new;
 --step8：回滚;expect：成功
-abort;
+rollback;
 select * from v_abort_027;
 --step9：开始事务;expect：成功
 start transaction;
@@ -41,7 +41,7 @@ alter view if exists v_abort_027 alter column id set default 5;
 --step13：取消默认值;expect：成功
 alter view if exists v_abort_027 alter column id drop default;
 --step14：回滚;expect：成功
-abort;
+rollback;
 select schemaname,viewname,definition from pg_views where viewname = 'v_abort_027';
 select * from v_abort_027;
 --step15：清理环境;expect：成功

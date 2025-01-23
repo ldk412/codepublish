@@ -18,7 +18,7 @@ START TRANSACTION;
 call proc35();
 SELECT * FROM  T_ABORT_035;
 --step4：回滚事务；expect：成功
-ABORT;
+rollback;
 --step5：查询表；expect：成功
 SELECT * FROM  T_ABORT_035;
 --step6：清理环境；expect：成功

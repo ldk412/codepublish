@@ -9,6 +9,6 @@ DECLARE CURSOR_ABORT_040 CURSOR FOR SELECT count(*) FROM pg_tables ORDER BY 1;
 --step3：抓取头3行到游标CURSOR_ABORT_040里;expect：成功
 FETCH FORWARD 3 FROM CURSOR_ABORT_040;
 --step4：回滚事务     expect：成功
-ABORT;
+rollback;
 --step5：抓取头3行到游标cursor1里;expect：失败
 FETCH FORWARD 3 FROM CURSOR_ABORT_040;

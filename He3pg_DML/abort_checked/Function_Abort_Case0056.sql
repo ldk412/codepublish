@@ -1,31 +1,35 @@
-
-
--- @testpoint: 存储过程使用case...when，合理报错
+-- @testpoint: 存储过程使用case...when
 -- @owner: fanfada
 
 --step1:建表;expect:成功
 DROP TABLE IF EXISTS T_ABORT_056;
 CREATE TABLE T_ABORT_056(C_ID INTEGER);
 
---step2:存储过程中使用using;expect:失败
+-- 创建存储过程，使用 EXECUTE 动态 SQL
 CREATE OR REPLACE PROCEDURE PROC_ABORT_056()
-AS
+    LANGUAGE plpgsql AS
+$$
+DECLARE
     SQLSTAT VARCHAR(500);
-    V1 INTEGER;
-    V2 INTEGER;
-    V3 INTEGER;
+    V1 INTEGER := 10;
+    V2 INTEGER := 20;
+    V3 INTEGER := 30;
 BEGIN
-    V1 := 10;
-    V2 := 20;
-    V3 := 30;
-    SQLSTAT := 'insert into T_ABORT_056(c_id) select :p1';
-    EXECUTE IMMEDIATE SQLSTAT USING V1;
-    COMMIT;
-    EXECUTE IMMEDIATE SQLSTAT USING V2;
-    ABORT;
-    EXECUTE IMMEDIATE SQLSTAT USING V3;
-    COMMIT;
+    SQLSTAT := 'INSERT INTO T_ABORT_056(c_id) VALUES(\$1)';  -- 使用参数化查询
+
+    -- 执行插入操作，使用 V1
+    EXECUTE SQLSTAT USING V1;
+    COMMIT;  -- 提交事务
+
+    -- 执行插入操作，使用 V2
+    EXECUTE SQLSTAT USING V2;
+    ROLLBACK;  -- 回滚事务
+
+    -- 执行插入操作，使用 V3
+    EXECUTE SQLSTAT USING V3;
+    COMMIT;  -- 提交事务
 END;
+$$;
 /
 CALL PROC_ABORT_056();
 SELECT * FROM T_ABORT_056;

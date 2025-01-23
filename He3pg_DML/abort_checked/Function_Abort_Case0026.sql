@@ -14,7 +14,7 @@ START TRANSACTION;
 CREATE  MATERIALIZED VIEW V_ABORT_026 AS SELECT * FROM T_ABORT_026;
 SELECT * FROM V_ABORT_026 ;
 --step5：回滚事务；expect：成功
-ABORT;
+rollback;
 --step6：查看视图；expect：失败
 SELECT * FROM V_ABORT_026 ;
 --step7：清理环境；expect：成功

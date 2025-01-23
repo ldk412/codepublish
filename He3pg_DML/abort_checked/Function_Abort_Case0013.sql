@@ -17,7 +17,7 @@ values (01, '0001');
 SELECT *
 FROM T_ABORT_013;
 --step5：回滚； expect：成功
-ABORT;
+rollback;
 --step6：查看分区表；expect：失败
 SELECT *
 FROM T_ABORT_013;

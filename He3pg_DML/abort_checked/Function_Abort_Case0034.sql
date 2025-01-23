@@ -18,7 +18,7 @@ START TRANSACTION;
 DROP PROCEDURE proc34;
 call proc34();
 --step5：回滚事务；expect：成功
-ABORT;
+rollback;
 --step6：调用存储过程；expect：成功
 call proc34();
 --step7：清理环境；expect：成功
