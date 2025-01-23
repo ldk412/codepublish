@@ -7,7 +7,7 @@ CREATE FUNCTION v_testfun9 (c_int int) RETURNS int  AS $$
         END;
 $$ LANGUAGE plpgsql
 STRICT
-AUTHID DEFINER;
+SECURITY DEFINER;
 /
- call  v_testfun9(20);
+ SELECT  v_testfun9(20);
  drop FUNCTION v_testfun9;

@@ -1,4 +1,5 @@
 -- @testpoint: 自定义转换关系,指定assignment模式,创建成功
+-- @owner: fanfada
 
 --step1:建立自定义类型转换函数;expect:创建函数成功
 create or replace function timezone_to_secondsinteger(

@@ -6,7 +6,7 @@ CREATE FUNCTION y_testfun1 (c_VARCHAR VARCHAR,c_CHARACTER_VARYING CHARACTER VARY
         END;
 $$ LANGUAGE plpgsql;
 /
-call y_testfun1 ('you','are');
+SELECT y_testfun1 ('you','are');
 drop FUNCTION  y_testfun1;
 
 --创建函数指定参数数据类型是字符类型，带精度(根据开发者指南描述不进行精度检测)
@@ -18,5 +18,5 @@ CREATE FUNCTION y_testfun2 (c_VARCHAR VARCHAR(10),c_CHARACTER_VARYING CHARACTER 
 $$ LANGUAGE plpgsql;
 /
 
-call y_testfun2 ('you','are');
+SELECT y_testfun2 ('you','are');
 drop FUNCTION  y_testfun2;

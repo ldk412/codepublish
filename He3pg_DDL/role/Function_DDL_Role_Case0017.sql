@@ -1,5 +1,5 @@
 
-
+-- @owner:ruanxiaodong
 -- @testpoint: 创建角色，CONNECTION LIMIT选项测试，修改角色r_role_0017的连接数<-1时合理报错
 
 --step1:创建角色，指定连接数;expect:成功

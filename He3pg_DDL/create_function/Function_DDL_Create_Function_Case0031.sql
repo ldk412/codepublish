@@ -7,5 +7,5 @@ CREATE FUNCTION b_test1(func_test1$ integer, func_test2$ integer) RETURNS intege
     RETURNS NULL ON NULL INPUT;
 /
 select proargnames from pg_proc where proname='b_test1';
-call b_test1(1,999);
+SELECT b_test1(1,999);
 drop FUNCTION b_test1;

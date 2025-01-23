@@ -1,10 +1,17 @@
-drop FUNCTION if exists func_add_sqld;
-CREATE FUNCTION func_add_sqld(integer, integer) RETURNS integer DETERMINISTIC
+-- @testpoint: 创建函数指定参数 STABLE 或 IMMUTABLE
+-- 先删除可能存在的同名函数
+DROP FUNCTION IF EXISTS func_add_sqld;
+-- 创建函数，使用 STABLE 关键字
+CREATE FUNCTION func_add_sqld(integer, integer) RETURNS integer
     AS 'select $1 + $2;'
     LANGUAGE SQL
     STABLE
     RETURNS NULL ON NULL INPUT;
-/
 
-call func_add_sqld(999,1);
-drop FUNCTION func_add_sqld;
+
+-- 调用函数
+SELECT func_add_sqld(999, 1);
+
+
+-- 删除函数
+DROP FUNCTION func_add_sqld;

@@ -1,0 +1,30 @@
+
+
+-- @testpoint: 存储过程加入异常处理，异常场合加入abort(异常处理后插入数据回滚),合理报错
+-- @owner: fanfada
+
+--step1:建表;expect:成功
+DROP TABLE IF EXISTS T_ABORT_052;
+CREATE TABLE T_ABORT_052(ID INT PRIMARY KEY);
+
+--step2:存储过程加入异常处理，异常场合加入rollback;expect:失败
+CREATE OR REPLACE PROCEDURE PROC_ABORT_052
+AS
+BEGIN
+    INSERT INTO T_ABORT_052 VALUES(5);
+    COMMIT;
+    INSERT INTO T_ABORT_052 VALUES(5);
+    COMMIT;
+EXCEPTION WHEN OTHERS THEN
+    RAISE INFO 'error state:%',SQLSTATE;
+    RAISE INFO 'error msg:%',SQLERRM;
+    INSERT INTO T_ABORT_052 VALUES(6);
+    ABORT;
+END;
+/
+CALL PROC_ABORT_052();
+SELECT * FROM T_ABORT_052;
+
+--step3:环境清理;expect:成功
+DROP PROCEDURE PROC_ABORT_052();
+DROP TABLE T_ABORT_052;

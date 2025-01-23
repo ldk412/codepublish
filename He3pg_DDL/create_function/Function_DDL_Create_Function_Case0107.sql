@@ -1,14 +1,19 @@
---  @testpoint:创建函数，指定参数AUTHID DEFINER
-drop FUNCTION if EXISTS v_testfun8(c_int int);
-CREATE FUNCTION v_testfun8 (c_int int) RETURNS int  AS $$
-        BEGIN
-                RETURN (c_int);
-        END;
+--  @testpoint:创建函数，指定参数 AUTHID DEFINER
+-- 先删除可能存在的同名函数
+DROP FUNCTION IF EXISTS v_testfun8(c_int int);
+-- 创建函数，使用 SECURITY DEFINER
+CREATE FUNCTION v_testfun8 (c_int int) RETURNS int AS $$
+BEGIN
+    -- 将参数 c_int 的值返回
+    RETURN (c_int);
+END;
 $$ LANGUAGE plpgsql
 STRICT
-AUTHID DEFINER ;
+SECURITY DEFINER;
 /
+-- 调用函数
+SELECT v_testfun8(999);
 
-call v_testfun8(999);
-drop FUNCTION v_testfun8;
 
+-- 删除函数
+DROP FUNCTION v_testfun8;

@@ -1,4 +1,4 @@
---  @testpoint:创建函数，指定函数的执行模式是not fenced
+--  @testpoint:创建函数，指定函数的执行模式是not fenced,报错
 drop FUNCTION if EXISTS u_testfun0(c_int int);
 CREATE FUNCTION u_testfun0 (c_int int) RETURNS int  AS $$
         BEGIN
@@ -9,5 +9,5 @@ STRICT
 not fenced ;
 /
 
-call u_testfun0(999);
+SELECT u_testfun0(999);
 drop FUNCTION u_testfun0;

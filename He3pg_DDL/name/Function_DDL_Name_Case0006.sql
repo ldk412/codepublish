@@ -1,5 +1,9 @@
--- @testpoint: 序列名为65位（opengauss中没有明确长度限制，所以现在超出长度会截断并不会报错）
+-- @owner: huangwei
+-- @testpoint: 序列名为65位（pg中没有明确长度限制，所以现在超出长度会截断并不会报错）
 
+--step1:创建序列校验名称;expect:成功
 drop  SEQUENCE if exists SAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABBBB65A;
 CREATE SEQUENCE  SAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABBBB65A START WITH 10;
+
+--step2:清理环境;expect:成功
 drop  SEQUENCE if exists SAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABBBB65A;

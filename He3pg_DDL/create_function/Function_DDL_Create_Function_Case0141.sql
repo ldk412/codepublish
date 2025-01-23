@@ -6,5 +6,5 @@ CREATE FUNCTION x_testfun2 (c_int INOUT int,c_int1 INOUT int  ) returns setof re
         END;
 $$ LANGUAGE plpgsql;
 /
-call x_testfun2(999,9909);
+SELECT x_testfun2(999,9909);
 drop FUNCTION x_testfun2;

@@ -1,4 +1,5 @@
 -- @testpoint: 使用query子句插入来自查询里的数据行
+-- @owner: fanfada
 --建表1且插入数据
 drop table if exists t_insert02;
 create table t_insert02(id int primary key,name varchar(10));

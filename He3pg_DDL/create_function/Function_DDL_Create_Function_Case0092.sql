@@ -7,5 +7,5 @@ CREATE FUNCTION func_add_sql006(integer, integer) RETURNS integer
     RETURNS NULL ON NULL INPUT;
 /
 
-call func_add_sql006(999,1);
+SELECT func_add_sql006(999,1);
 drop FUNCTION func_add_sql006;

@@ -1,4 +1,5 @@
 -- @testpoint: 自定义转换函数，加入第二个非必填参数。自定义implicit模式转换关系，非赋值模式隐含调用;操作成功
+-- @owner: fanfada
 
 --step1:建立自定义类型转换函数;expect:创建函数成功
 create or replace function timezone_to_secondsinteger(

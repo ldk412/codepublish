@@ -1,4 +1,4 @@
---  @testpoint:设置数据库的会话参数值为DEFAULT,使用TO
+--  @testpoint:设置数据库的会话参数值为DEFAULT,使用TO，合理报错
 drop FUNCTION if EXISTS func_add_sql(integer, integer);
 --创建函数
     CREATE FUNCTION func_add_sql(integer, integer) RETURNS integer
@@ -8,6 +8,6 @@ drop FUNCTION if EXISTS func_add_sql(integer, integer);
     RETURNS NULL ON NULL INPUT
     set current_schema TO default;
     /
-    call func_add_sql(99,0);
+    SELECT func_add_sql(99,0);
 
     drop function func_add_sql(integer, integer);

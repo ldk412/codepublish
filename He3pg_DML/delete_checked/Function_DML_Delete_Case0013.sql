@@ -1,4 +1,5 @@
 --  @testpoint:delete语句中，添加with_query语句,子查询是SELECT
+-- @owner: fanfada
 --建表
 drop table if exists t_delete03;
 create table t_delete03(id int,name varchar(10));

@@ -1,4 +1,5 @@
 --  @testpoint:delete语法中，WHERE condition使用子查询
+-- @owner: fanfada
 drop table if exists t_delete05;
 create table t_delete05(age int,salary numeric);
 --插入数据

@@ -1,8 +1,9 @@
 --  @testpoint:函数参数有三个，全部指定参数模式为OUT
 DROP FUNCTION if EXISTS j_testfun1 (i OUT integer,j OUT integer,k OUT integer);
-    CREATE  FUNCTION j_testfun1 (i OUT integer,j OUT integer,k OUT integer) RETURNS integer AS $$
+    CREATE  FUNCTION j_testfun1 (i OUT integer,j OUT integer,k OUT integer) RETURNS record AS $$
         BEGIN
-                RETURN i + j+k;
+                 i := i + j + k;
+                 RETURN;
         END;
 $$ LANGUAGE plpgsql;
 /

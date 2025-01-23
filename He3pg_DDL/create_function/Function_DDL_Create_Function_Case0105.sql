@@ -9,5 +9,5 @@ STRICT
 SECURITY DEFINER;
 /
 
-call v_testfun7(999);
+SELECT v_testfun7(999);
 drop FUNCTION v_testfun7;

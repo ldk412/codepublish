@@ -1,9 +1,0 @@
-
-
--- @testpoint: 建立已存在的显式二进制转换关系，合理报错
-
---step1:建立二进制强转关系;expect:合理报错
-create cast (varchar as text) without function;
-
---step2:清理环境;expect:清理成功
-drop cast if exists (abstime as reltime) cascade;

@@ -1,0 +1,35 @@
+
+
+-- @testpoint: 存储过程使用case...when，合理报错
+-- @owner: fanfada
+
+--step1:建表;expect:成功
+DROP TABLE IF EXISTS T_ABORT_056;
+CREATE TABLE T_ABORT_056(C_ID INTEGER);
+
+--step2:存储过程中使用using;expect:失败
+CREATE OR REPLACE PROCEDURE PROC_ABORT_056()
+AS
+    SQLSTAT VARCHAR(500);
+    V1 INTEGER;
+    V2 INTEGER;
+    V3 INTEGER;
+BEGIN
+    V1 := 10;
+    V2 := 20;
+    V3 := 30;
+    SQLSTAT := 'insert into T_ABORT_056(c_id) select :p1';
+    EXECUTE IMMEDIATE SQLSTAT USING V1;
+    COMMIT;
+    EXECUTE IMMEDIATE SQLSTAT USING V2;
+    ABORT;
+    EXECUTE IMMEDIATE SQLSTAT USING V3;
+    COMMIT;
+END;
+/
+CALL PROC_ABORT_056();
+SELECT * FROM T_ABORT_056;
+
+--step3:环境清理;expect:成功
+DROP PROCEDURE PROC_ABORT_056();
+DROP TABLE T_ABORT_056;

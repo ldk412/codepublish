@@ -9,5 +9,5 @@ STRICT;
 /
 
 
-call v_testfun6(999);
+SELECT v_testfun6(999);
 drop FUNCTION v_testfun6;

@@ -1,4 +1,5 @@
 -- @testpoint: 对子查询和多表联合查询结合的复杂查询语句执行explain
+-- @owner: fanfada
 
 --step1:创建表;expect:成功
 drop table if exists t_dml_explain_0074_1,t_dml_explain_0074_2,t_dml_explain_0074_3;

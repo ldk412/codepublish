@@ -1,4 +1,5 @@
 -- @testpoint: 转换函数第二个参数非integer，建立implicit模式下转换关系;合理报错
+-- @owner: fanfada
 
 --step1:建立自定义类型转换函数;expect:创建函数成功
 create or replace function timezone_to_secondsinteger(

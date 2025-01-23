@@ -1,4 +1,5 @@
 -- @testpoint: 创建模式后回滚事务
+-- @owner: fanfada
 
 --step1：创建一个用户；expect：成功
 drop user if exists  u_abort_01;

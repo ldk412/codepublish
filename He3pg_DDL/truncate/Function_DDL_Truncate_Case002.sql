@@ -1,4 +1,5 @@
 -- @testpoint: truncate only 表名
+-- @owner: fanfada
 
 --step1:创建表并插入数据 expect:成功
 drop table if exists t_ddl_truncate_002_01,t_ddl_truncate_002_02;

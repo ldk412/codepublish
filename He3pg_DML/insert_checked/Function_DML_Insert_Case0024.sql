@@ -1,4 +1,5 @@
 -- @testpoint: td_compatible_truncation参数值为off，目标表中char和varchar类型超过限定字符长度不会截断，合理报错
+-- @owner: fanfada
 --查看参数默认值
 --建表
 drop table if exists table1;

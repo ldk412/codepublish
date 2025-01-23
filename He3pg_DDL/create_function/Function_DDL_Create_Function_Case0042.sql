@@ -1,4 +1,4 @@
---  @testpoint:只有一个参数，指定参数模式为VARIADIC且参数类型是数组类型，定义成功
+-- @testpoint: 只有一个参数，指定参数模式为VARIADIC且参数类型是数组类型，定义成功
 DROP FUNCTION if EXISTS k_testfun2 (arg1 VARIADIC int[]);
 CREATE  FUNCTION k_testfun2 (arg1 VARIADIC int[]) RETURNS int[] AS $$
         BEGIN
@@ -6,5 +6,6 @@ CREATE  FUNCTION k_testfun2 (arg1 VARIADIC int[]) RETURNS int[] AS $$
         END;
 $$ LANGUAGE plpgsql;
 /
+--查询pg_proc表proargmodes字段为v，即表示参数arg1是VARIADIC函数模式
 select proargmodes from pg_proc where proname='k_testfun2';
 drop function  k_testfun2;

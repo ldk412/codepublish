@@ -1,4 +1,5 @@
 -- @testpoint: 插入数据，数据类型不符，合理报错
+-- @owner: fanfada
 --建表
 drop table if exists COMPANY;
 CREATE TABLE COMPANY(

@@ -1,4 +1,5 @@
 -- @testpoint: 插入数据，使用insert..returning子句，指定字段的输出名称，名称不符合标识符规范，合理报错
+-- @owner: fanfada
 --建表
 drop table if exists t_insert02;
 create table t_insert02(id int,name varchar(10));

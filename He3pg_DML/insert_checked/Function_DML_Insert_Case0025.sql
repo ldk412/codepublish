@@ -1,4 +1,5 @@
 -- @testpoint: 插入目标表的数据长度满足char和varchar类型长度
+-- @owner: fanfada
 
 --建表
 drop table if exists table1;

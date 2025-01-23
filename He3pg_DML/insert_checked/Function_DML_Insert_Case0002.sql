@@ -1,4 +1,5 @@
 -- @testpoint: insert组合数据类型,二进制，布尔，日期型等数据，违法唯一约束，合理报错
+-- @owner: fanfada
 
 --建表，包含基本数据类型
 drop table if exists tbl_hash;
@@ -36,4 +37,3 @@ insert into tbl_hash(col_raw1, col_timestamp1, col_timestamp2, col_bool, col_int
 insert into tbl_hash(col_raw1, col_timestamp1, col_timestamp2, col_bool, col_interval1, col_interval2) values ('1001111111111111111111111111111', '2018-01-07 08:08:08', '2018-01-07 08:08:08', true, '1-1', '1 2:2:2');
 --删除表
 drop table if exists tbl_hash cascade;
-

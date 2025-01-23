@@ -9,5 +9,5 @@ STRICT
 EXTERNAL SECURITY DEFINER;
 /
 
-call v_testfun8(999);
+SELECT v_testfun8(999);
 drop FUNCTION v_testfun8;

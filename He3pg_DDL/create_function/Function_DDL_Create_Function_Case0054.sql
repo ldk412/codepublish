@@ -1,7 +1,7 @@
 --  @testpoint:INOUT模式的参数用在RETURNS TABLE的函数定义中，合理报错
 --建表
 DROP TABLE IF EXISTS sales1;
-create table sales1(itemno integer,quantity integer,price numeric) with (segment=on) ;
+create table sales1(itemno integer,quantity integer,price numeric);
 insert into sales1 values (100,15,11.2),(101,22,12.3);
 
 --创建函数，定义参数模式是INOUT

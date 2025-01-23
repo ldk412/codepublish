@@ -7,5 +7,5 @@ CREATE FUNCTION w_testfun1 (c_int VARIADIC int[] = array[1,2,3,4])  RETURNS int[
 $$ LANGUAGE plpgsql;
 /
 --调用函数，给参数不传值，使用默认值
-call w_testfun1 ();
+SELECT w_testfun1 ();
 drop FUNCTION w_testfun1;

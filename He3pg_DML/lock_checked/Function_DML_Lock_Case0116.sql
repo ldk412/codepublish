@@ -1,4 +1,5 @@
 -- @testpoint: 验证单独SQL for update
+-- @owner: fanfada
 
 --step1:建表 插入数据;expect:成功
 drop table if exists t_lock_0116 cascade;

@@ -1,4 +1,5 @@
 -- @testpoint: 带schema，按参数值传递,调用函数（schema已存在）
+-- @owner: fanfada
 drop SCHEMA if EXISTS hs;
 CREATE SCHEMA hs;
 drop FUNCTION if EXISTS hs.func_add_sql002;

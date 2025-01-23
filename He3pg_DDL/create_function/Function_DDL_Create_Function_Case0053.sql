@@ -1,7 +1,7 @@
 --  @testpoint:OUT模式的参数用在RETURNS TABLE的函数定义中，合理报错
 --创建表
 DROP TABLE IF EXISTS sales;
-create table sales(itemno integer,quantity integer,price numeric) with (segment=on) ;
+create table sales(itemno integer,quantity integer,price numeric);
 insert into sales values (100,15,11.2),(101,22,12.3);
 
 --创建函数，指定OUT参数模式

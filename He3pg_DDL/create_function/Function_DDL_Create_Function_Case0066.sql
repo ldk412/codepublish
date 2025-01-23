@@ -7,5 +7,5 @@ CREATE FUNCTION y_testfun5 (c_name name,c_char "char") RETURNS name  AS $$
 $$ LANGUAGE plpgsql;
 /
 --"char"只存储1字节
-call y_testfun5('abc','helloworld');
+SELECT y_testfun5('abc','helloworld');
 drop FUNCTION y_testfun5;

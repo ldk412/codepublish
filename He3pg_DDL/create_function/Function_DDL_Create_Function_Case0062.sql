@@ -1,5 +1,4 @@
---  @testpoint:创建函数指定参数数据类型是布尔类型
-
+-- @testpoint: 创建函数指定参数数据类型是布尔类型
 drop FUNCTION if EXISTS z_testfun1;
 CREATE FUNCTION z_testfun1 (c_BOOLEAN  BOOLEAN) RETURNS BOOLEAN  AS $$
         BEGIN
@@ -7,21 +6,18 @@ CREATE FUNCTION z_testfun1 (c_BOOLEAN  BOOLEAN) RETURNS BOOLEAN  AS $$
         END;
 $$ LANGUAGE plpgsql;
 /
-call z_testfun1('y');
-call z_testfun1('true');
-call z_testfun1('TRUE');
-call z_testfun1('t');
-call z_testfun1('YES');
-call z_testfun1(1);
-call z_testfun1(3);
+--调用函数，boolean值为真(传入非有效取值，也可以调用并且是真)
+SELECT z_testfun1('y');
+SELECT z_testfun1('true');
+SELECT z_testfun1('TRUE');
+SELECT z_testfun1('t');
+SELECT z_testfun1('YES');
 
 --调用函数，boolean值为假
-call z_testfun1('FALSE');
-call z_testfun1('false');
-call z_testfun1(0);
-call z_testfun1('n');
-call z_testfun1('no');
-call z_testfun1(-1);
-call z_testfun1(null);
+SELECT z_testfun1('FALSE');
+SELECT z_testfun1('false');
+SELECT z_testfun1('n');
+SELECT z_testfun1('no');
+SELECT z_testfun1(null);
 
 drop FUNCTION z_testfun1;

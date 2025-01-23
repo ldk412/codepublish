@@ -1,4 +1,5 @@
 --  @testpoint:delete语法，alias选项结合where条件测试，符合标识符命名规范，删除成功
+-- @owner: fanfada
 --建表
 drop table if exists t_delete01;
 create table t_delete01(id int,name varchar(10));

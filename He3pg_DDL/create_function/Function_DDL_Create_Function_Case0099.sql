@@ -8,5 +8,5 @@ $$ LANGUAGE plpgsql;
 /
 
 --调用函数，指定参数值null，可以按照正常的方式调用
-call v_testfun1(null);
+SELECT v_testfun1(null);
 drop FUNCTION v_testfun1;

@@ -7,7 +7,7 @@ CREATE FUNCTION w_testfun8 (c_int int = 2)  RETURNS int  AS $$
 $$ LANGUAGE plpgsql;
 /
 --调用函数，给参数不传值，使用默认值
-call  w_testfun8();
+SELECT  w_testfun8();
 --调用函数，给参数传值，使用新值
-call  w_testfun8(999);
+SELECT  w_testfun8(999);
 drop FUNCTION w_testfun8;

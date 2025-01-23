@@ -9,9 +9,9 @@ $$ LANGUAGE plpgsql;
 --proallargtypes字段为空
 select proname,proallargtypes from pg_proc where proname='z_testfun0';
 --传入精度是1的字符
-call z_testfun0('a','b','c');
+SELECT z_testfun0('a','b','c');
 --传入精度大于1的字符（依然可以调用成功，根据开发者指南描述不进行精度检测）
-call z_testfun0('abc','bvd','cde');
+SELECT z_testfun0('abc','bvd','cde');
 drop FUNCTION z_testfun0;
 
 --创建函数指定参数数据类型是字符类型，带精度（根据开发者指南描述不进行精度检测）
@@ -23,5 +23,5 @@ CREATE FUNCTION y_testfun0 (c_CHAR CHAR(10),c_CHARACTER CHARACTER(10),c_NCHAR NC
 $$ LANGUAGE plpgsql;
 /
 
-call y_testfun0 ('you','are','who');
+SELECT y_testfun0 ('you','are','who');
 drop FUNCTION y_testfun0;
