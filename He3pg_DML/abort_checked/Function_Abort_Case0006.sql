@@ -1,5 +1,6 @@
 
 -- @testpoint: 删除表空间后回滚，合理报错
+-- @owner: fanfada
 
 --step1：创建表空间;expect：成功
 drop role if exists u_abort1;

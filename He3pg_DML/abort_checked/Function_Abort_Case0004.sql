@@ -1,4 +1,5 @@
 -- @testpoint: 创建表空间后回滚，合理报错
+-- @owner: fanfada
 
 --step1：删除表空间；expect：成功
 drop tablespace if exists ts_abort_004;

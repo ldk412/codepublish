@@ -1,6 +1,7 @@
 
 
 -- @testpoint: 存储过程加入异常处理，异常场合加入abort(异常处理后插入数据回滚),合理报错
+-- @owner: fanfada
 
 --step1:建表;expect:成功
 DROP TABLE IF EXISTS T_ABORT_052;
@@ -27,6 +28,3 @@ SELECT * FROM T_ABORT_052;
 --step3:环境清理;expect:成功
 DROP PROCEDURE PROC_ABORT_052();
 DROP TABLE T_ABORT_052;
-
-
-

@@ -1,4 +1,5 @@
 -- @testpoint: 删除列存表后回滚
+-- @owner: fanfada
 
 --step1：创建列存表     expect：成功
 DROP TABLE if exists T_ABORT_019 CASCADE;

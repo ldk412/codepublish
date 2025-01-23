@@ -1,4 +1,5 @@
 -- @testpoint: 调用存储过程后回滚
+-- @owner: fanfada
 
 --step1：创建表；expect：成功
 DROP TABLE IF EXISTS T_ABORT_035 CASCADE;

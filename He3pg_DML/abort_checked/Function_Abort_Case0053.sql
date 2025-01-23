@@ -1,6 +1,7 @@
 
 
 -- @testpoint: 存储过程加入异常处理，异常场合(插入已存在数据,主键约束列)
+-- @owner: fanfada
 
 --step1:建表;expect:成功
 DROP TABLE IF EXISTS T_ABORT_053;
@@ -25,6 +26,3 @@ SELECT * FROM T_ABORT_053;
 --step3:环境清理;expect:成功
 DROP PROCEDURE PROC_ABORT_053();
 DROP TABLE T_ABORT_053;
-
-
-

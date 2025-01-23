@@ -1,4 +1,5 @@
 -- @testpoint: 删除临时表后回滚
+-- @owner: fanfada
 
 --step1：创建临时表     expect：成功
 DROP TABLE if exists T_ABORT_018 CASCADE;

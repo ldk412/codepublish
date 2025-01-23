@@ -1,4 +1,5 @@
 -- @testpoint: 创建临时表后回滚，合理报错
+-- @owner: fanfada
 
 --step1：开始事务；expect：成功
 DROP TABLE if exists T_ABORT_010 CASCADE;
@@ -37,5 +38,3 @@ FROM T_ABORT_010;
 
 --step7：清理环境     expect：成功
 DROP TABLE if exists T_ABORT_010 CASCADE;
-
-

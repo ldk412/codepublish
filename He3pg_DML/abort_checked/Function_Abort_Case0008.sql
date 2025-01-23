@@ -1,4 +1,5 @@
 -- @testpoint: 创建分区表后回滚，合理报错
+-- @owner: fanfada
 
 --step1：开始事务；expect：成功
 DROP TABLE IF EXISTS T_ABORT_008_01 CASCADE;

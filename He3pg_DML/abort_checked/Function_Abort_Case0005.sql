@@ -1,4 +1,5 @@
 -- @testpoint: 修改表空间后回滚
+-- @owner: fanfada
 
 --step1：创建表空间与用户   expect：成功
 drop tablespace if exists ts_abort_005_01;

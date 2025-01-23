@@ -1,6 +1,7 @@
 
 
 -- @testpoint: 存储过程调用函数,合理报错
+-- @owner: fanfada
 
 --step1:建表;expect:成功
 drop table if exists t_abort_050;
@@ -38,5 +39,3 @@ drop table t_abort_050;
 drop function fun_abort_050();
 drop procedure proc_abort_050_01();
 drop procedure proc_abort_050_02();
-
-

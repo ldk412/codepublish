@@ -1,6 +1,7 @@
 
 
 -- @testpoint: 自定义函数中使用commit/abort，合理报错
+-- @owner: fanfada
 
 --step1:建表;expect:成功
 DROP TABLE IF EXISTS T_ABORT_061;

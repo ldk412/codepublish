@@ -1,6 +1,7 @@
 
 
 -- @testpoint: 存储过程使用case...when，合理报错
+-- @owner: fanfada
 
 --step1:建表;expect:成功
 DROP TABLE IF EXISTS T_ABORT_055;
@@ -24,6 +25,3 @@ SELECT * FROM  T_ABORT_055;
 --step3:环境清理;expect:成功
 DROP PROCEDURE PROC_ABORT_055(INT);
 DROP TABLE T_ABORT_055;
-
-
-

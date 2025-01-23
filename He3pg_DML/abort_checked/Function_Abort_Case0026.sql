@@ -1,4 +1,5 @@
 -- @testpoint: 创建增量物化视图后回滚，合理报错
+-- @owner: fanfada
 
 --step1：创建表；expect：成功
 DROP TABLE IF EXISTS T_ABORT_026 CASCADE;

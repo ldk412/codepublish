@@ -1,4 +1,5 @@
 -- @testpoint: 删除分区表后回滚
+-- @owner: fanfada
 
 --step1：创建分区表     expect：成功
 DROP TABLE if exists T_ABORT_016_01 CASCADE;

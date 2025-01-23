@@ -1,6 +1,7 @@
 
 
 -- @testpoint: 匿名块加入异常处理，异常场合(插入异常数据）后回滚
+-- @owner: fanfada
 
 --step1:建表;expect:成功
 drop table if exists t_abort_045;

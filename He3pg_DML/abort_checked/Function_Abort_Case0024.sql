@@ -1,4 +1,5 @@
 -- @testpoint: 创建视图后回滚,合理报错
+-- @owner: fanfada
 
 --step1：开始事务     expect：成功
 DROP VIEW IF EXISTS V_ABORT_024 CASCADE;

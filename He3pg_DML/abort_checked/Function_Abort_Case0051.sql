@@ -1,6 +1,7 @@
 
 
 -- @testpoint: 存储过程多层嵌套调用,合理报错
+-- @owner: fanfada
 
 --step1:建表;expect:成功
 DROP TABLE IF EXISTS T_ABORT_051;
@@ -38,6 +39,3 @@ DROP TABLE T_ABORT_051;
 DROP PROCEDURE PROC_ABORT_051_01();
 DROP PROCEDURE PROC_ABORT_051_02();
 DROP PROCEDURE PROC_ABORT_051_03();
-
-
-

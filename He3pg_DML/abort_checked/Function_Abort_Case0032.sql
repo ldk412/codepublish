@@ -1,4 +1,5 @@
 -- @testpoint: 删除索引后回滚
+-- @owner: fanfada
 
 --step1：创建表;expect成功
 DROP INDEX IF EXISTS I_ABORT_032_01 CASCADE;

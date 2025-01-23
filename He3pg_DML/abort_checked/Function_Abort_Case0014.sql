@@ -1,4 +1,5 @@
 -- @testpoint: 修改表后回滚
+-- @owner: fanfada
 
 --step1：创建表；expect：成功
 DROP TABLE IF EXISTS T_ABORT_014 CASCADE;
@@ -114,6 +115,3 @@ FROM T_ABORT_014;
 DROP SCHEMA IF EXISTS joe CASCADE;
 DROP TABLE T_ABORT_014;
 DROP TABLESPACE IF EXISTS TS_ABORT_014;
-
-
-

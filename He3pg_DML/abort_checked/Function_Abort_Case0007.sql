@@ -1,4 +1,5 @@
 -- @testpoint: 创建普通表后回滚，合理报错
+-- @owner: fanfada
 
 --step1：开始事务；expect：成功
 DROP TABLE if exists T_ABORT_007 CASCADE;

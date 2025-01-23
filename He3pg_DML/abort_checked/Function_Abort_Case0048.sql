@@ -1,6 +1,7 @@
 
 
 -- @testpoint: 匿名块中使用using子句abort回滚，合理报错
+-- @owner: fanfada
 
 --step1:建表;expect:成功
 drop table if exists t_abort_048;

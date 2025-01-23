@@ -1,4 +1,5 @@
 -- @testpoint: 修改索引后回滚
+-- @owner: fanfada
 
 --step1：创建表;expect：成功
 DROP INDEX IF EXISTS I_ABORT_030_01;

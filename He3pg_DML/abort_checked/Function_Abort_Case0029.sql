@@ -1,4 +1,5 @@
 -- @testpoint: 创建索引后回滚
+-- @owner: fanfada
 
 --step1：创建表;expect：成功
 DROP TABLE IF EXISTS T_ABORT_029_01 CASCADE;

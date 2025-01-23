@@ -1,4 +1,5 @@
 -- @testpoint: 删除视图后回滚，合理报错
+-- @owner: fanfada
 
 --step1：创建视图;expect：成功
 DROP VIEW IF EXISTS V_ABORT_028 CASCADE;

@@ -1,6 +1,7 @@
 
 
 -- @testpoint: 创建数据库后回滚,合理报错
+-- @owner: fanfada
 
 --step1：初始化环境；expect：成功
 DROP DATABASE IF EXISTS DB_ABORT_041;

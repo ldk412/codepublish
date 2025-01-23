@@ -1,4 +1,5 @@
 -- @testpoint: 调用函数后回滚
+-- @owner: fanfada
 
 --step1：创建函数    expect：成功
 CREATE FUNCTION func_add_abort_038(num1 integer, num2 integer) RETURNS integer

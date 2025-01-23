@@ -1,6 +1,7 @@
 
 
 -- @testpoint: 带有运行时配置变量的本地设置的存储过程不支持commit/abort,部分测试点合理报错
+-- @owner: fanfada
 
 --step1:建表;expect:成功
 DROP TABLE IF EXISTS T_ABORT_063;

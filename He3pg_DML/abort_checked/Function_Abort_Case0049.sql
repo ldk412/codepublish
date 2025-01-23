@@ -1,6 +1,7 @@
 
 
 -- @testpoint: 匿名块commit/abort加入异常处理，异常场合(插入已存在数据,主键约束列)
+-- @owner: fanfada
 
 --step1:建表;expect:成功
 drop table IF exists t_abort_049;
@@ -25,5 +26,3 @@ end;
 /
 --step3:环境清理;expect:成功
 drop table t_abort_049;
-
-

@@ -1,6 +1,7 @@
 
 
 -- @testpoint: 存储过程使用游标，合理报错
+-- @owner: fanfada
 
 --step1:建表;expect:成功
 DROP TABLE IF EXISTS T_ABORT_057;

@@ -1,4 +1,5 @@
 -- @testpoint: 删除表数据后回滚
+-- @owner: fanfada
 
 --step1：创建表；expect：成功
 DROP TABLE if exists T_ABORT_023 CASCADE;

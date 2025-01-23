@@ -1,4 +1,5 @@
 -- @testpoint: 创建unlogged表后回滚，合理报错
+-- @owner: fanfada
 
 --step1：开始事务；expect：成功
 DROP TABLE IF EXISTS T_ABORT_012 CASCADE;
@@ -40,5 +41,3 @@ FROM T_ABORT_012;
 
 --step7：清理环境     expect：成功
 DROP TABLE if exists T_ABORT_012 CASCADE;
-
-

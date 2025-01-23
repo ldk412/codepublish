@@ -1,6 +1,7 @@
 
 
 -- @testpoint: 事务保存点交互，回滚到savepoint，合理报错
+-- @owner: fanfada
 
 --step1:建表;expect:成功
 DROP TABLE IF EXISTS T_ABORT_065 CASCADE;
@@ -24,5 +25,3 @@ END;
 
 --step7:删除表；expect:成功
 DROP TABLE T_ABORT_065;
-
-

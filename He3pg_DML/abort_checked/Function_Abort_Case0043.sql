@@ -1,6 +1,7 @@
 
 
 -- @testpoint: 删除数据库后回滚，合理报错
+-- @owner: fanfada
 
 --step1：创建数据库;expect：成功
 DROP DATABASE IF EXISTS D_ABORT_043;

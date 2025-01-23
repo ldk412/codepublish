@@ -1,6 +1,7 @@
 
 
 -- @testpoint: 匿名块中for循环使用abort,合理报错
+-- @owner: fanfada
 
 --step1:建表;expect:成功
 drop table if exists t_abort_047;
