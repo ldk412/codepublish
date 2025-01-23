@@ -1,4 +1,5 @@
 -- @testpoint: 验证自定义类型转换函数名不符合命名规则,包含特殊字符; 合理报错
+-- @owner: fanfada
 
 --step1:建立自定义类型转换函数;expect:合理报错
 create or replace function _timezone_to_secondsinteger@(

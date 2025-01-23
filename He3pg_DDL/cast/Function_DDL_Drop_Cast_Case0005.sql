@@ -1,4 +1,5 @@
 -- @testpoint: drop cast必填项少参，合理报错
+-- @owner: fanfada
 
 --step1:建立自定义类型转换函数;expect:创建函数成功
 create or replace function timezone_to_secondsinteger(

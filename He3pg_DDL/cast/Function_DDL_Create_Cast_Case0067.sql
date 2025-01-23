@@ -1,4 +1,5 @@
 -- @testpoint: 建立显式的i/o转换关系，显式调用成功
+-- @owner: fanfada
 
 --step1:建立显式的i/o转换关系;expect:创建成功
 drop cast if exists (text as time with time zone) cascade;

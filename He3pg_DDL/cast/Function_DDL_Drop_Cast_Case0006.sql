@@ -1,4 +1,5 @@
 -- @testpoint: cascade\restrict参数增减，删除成功
+-- @owner: fanfada
 
 --step1:建立自定义类型转换函数;expect:创建函数成功
 create or replace function timezone_to_secondsinteger(

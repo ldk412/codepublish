@@ -1,4 +1,5 @@
 -- @testpoint: 建立二进制强制转换成功
+-- @owner: fanfada
 
 --step1:建立二进制强转关系;expect:创建成功
 drop cast if exists (abstime as reltime) cascade;

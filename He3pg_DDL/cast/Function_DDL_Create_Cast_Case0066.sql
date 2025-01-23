@@ -1,4 +1,5 @@
 -- @testpoint: 建立implicit的i/o转换关系，任何环境隐含调用成功
+-- @owner: fanfada
 
 --step1:建立implicit的i/o转换关系;expect:创建成功
 drop cast if exists (text as time without time zone) cascade;
@@ -31,4 +32,3 @@ where time = '192830';
 --step6:清理环境;expect:清理成功
 drop cast if exists (text as time without time zone) cascade;
 drop table if exists t_create_cast_0066;
-

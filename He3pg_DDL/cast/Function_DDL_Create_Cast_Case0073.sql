@@ -1,4 +1,5 @@
 -- @testpoint: 间隔分区表不支持整型时间戳，类型转换隐含调用插入数据成功
+-- @owner: fanfada
 
 --step1:建立自定义类型转换函数;expect:创建函数成功
 create or replace function timestampinteger_to_date(

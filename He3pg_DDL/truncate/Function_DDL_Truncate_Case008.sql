@@ -1,4 +1,5 @@
 -- @testpoint: truncate清空分区表,表名加schema
+-- @owner: fanfada
 
 --step1:创建schema expect:成功
 drop schema if exists s_ddl_truncate_008 cascade;

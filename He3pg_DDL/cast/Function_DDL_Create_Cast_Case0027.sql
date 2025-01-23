@@ -1,4 +1,5 @@
 -- @testpoint: 自定义转换函数，加入第二个非必填参数。自定义显式转换关系update操作，显式调用修改数据;修改数据成功
+-- @owner: fanfada
 
 --step1:建立自定义类型转换函数;expect:创建函数成功
 create or replace function timezone_to_secondsinteger(

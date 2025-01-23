@@ -1,4 +1,5 @@
 -- @testpoint: implicit模式下,自定义函数中argument_type的类型与cast的source_type类型不一致且不能二进制强转; 合理报错
+-- @owner: fanfada
 
 --step1:建立自定义类型转换函数;expect:创建函数成功
 create or replace function timezone_to_secondsinteger(

@@ -1,4 +1,5 @@
 -- @testpoint: truncate table加schema约束
+-- @owner: fanfada
 
 --step1:创建schema expect:成功
 drop schema if exists s_ddl_truncate_003 cascade;
