@@ -1,3 +1,4 @@
+-- @owner: jikang
 -- @testpoint: alter table 添加check约束，在有违背数据时合理报错
 drop table if exists alter_table_tb003;
 create table alter_table_tb003(c1 int,c2 bigint,c3 varchar(20));

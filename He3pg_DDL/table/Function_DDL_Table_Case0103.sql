@@ -1,3 +1,4 @@
+-- @owner: jikang
 -- @testpoint: 测试表名长度超过63字节时，实际表名为前63字节
 drop table if exists tableqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq;
 create table tableqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq(q int);

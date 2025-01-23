@@ -1,3 +1,4 @@
+-- @owner: jikang
 -- @testpoint: 一次修改多个列属性
 
 drop table if exists table_alter_002;

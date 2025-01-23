@@ -1,3 +1,4 @@
+-- @owner: jikang
 -- @testpoint: create 本地临时表
 
 drop table if exists tbl_05;

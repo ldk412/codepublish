@@ -1,10 +1,11 @@
+-- @owner: jikang
 -- @testpoint: 创建带空约束的表(列级)
 DROP TABLE IF EXISTS tab_12;
 CREATE TABLE tab_12
-(id                      NUMBER(7) ,
- use_filename              VARCHAR2(20),
- filename                  VARCHAR2(255) NULL,
- text                       VARCHAR2(2000)
+(id                      numeric(7) ,
+ use_filename              VARCHAR(20),
+ filename                  VARCHAR(255) NULL,
+ text                       VARCHAR(2000)
 );
 insert into tab_12 values(1,'李','小龙','截拳道大师');
 

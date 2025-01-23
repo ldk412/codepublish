@@ -1,3 +1,4 @@
+-- @owner: jikang
 -- @testpoint: create table与 with 子句（VERSION），非dfs表合理报错
 DROP TABLE IF EXISTS tab_17;
 CREATE TABLE tab_17

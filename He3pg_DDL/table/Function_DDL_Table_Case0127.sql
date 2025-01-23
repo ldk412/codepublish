@@ -1,3 +1,4 @@
+-- @owner: jikang
 -- @testpoint: 创建列类型为字符类型char、CHARACTER(n)、NCHAR(n)的表，插入数据超过n时合理报错
 drop table if exists table_1;
 create table table_1(a char(20));
