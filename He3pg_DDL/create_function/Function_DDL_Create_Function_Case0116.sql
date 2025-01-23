@@ -1,4 +1,5 @@
---  @testpoint:创建函数，移除错误的 ROWS 关键字
+-- @testpoint:创建函数，移除错误的 ROWS 关键字;合理报错
+-- @owner: lvweijie
 -- 先删除可能存在的同名函数
 DROP FUNCTION IF EXISTS compute;
 -- 创建函数

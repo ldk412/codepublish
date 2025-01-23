@@ -17,7 +17,7 @@ create schema authorization  u_abort_01 create table films (title text, release 
 select nspname from pg_namespace where nspname = 'u_abort_01';
 
 --step5：回滚事务；expect：成功
-abort;
+rollback;
 
 --step6：查看数据；expect：成功
 select nspname from pg_namespace where nspname = 'u_abort_01';

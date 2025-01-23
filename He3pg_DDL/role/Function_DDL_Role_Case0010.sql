@@ -1,5 +1,5 @@
 
-
+-- @owner:ruanxiaodong
 -- @testpoint: 角色名测试，创建新的角色时角色名不符合标识符，合理报错
 
 --step1:角色名符合标识符;expect:成功

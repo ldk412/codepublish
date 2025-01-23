@@ -1,6 +1,4 @@
-
-
--- @testpoint: 存储过程中有子查询,合理报错
+-- @testpoint: 存储过程中有子查询
 -- @owner: fanfada
 
 --step1:建表;expect:成功
@@ -12,17 +10,29 @@ INSERT INTO T_ABORT_059_01 VALUES(3,'ccc');
 
 --step2:存储过程中有子查询;expect:成功
 DROP TABLE IF EXISTS T_ABORT_059_02;
-CREATE TABLE T_ABORT_059_02(ID INT,NAME VARCHAR(20));
-INSERT INTO T_ABORT_059_02 VALUES(3,'ddd');
+CREATE TABLE T_ABORT_059_02(ID INT, NAME VARCHAR(20));
+INSERT INTO T_ABORT_059_02 VALUES(3, 'ddd');
 
-CREATE OR REPLACE PROCEDURE PROC_ABORT_059
+CREATE OR REPLACE PROCEDURE PROC_ABORT_059()
+    LANGUAGE plpgsql
 AS
+$$
 BEGIN
-    UPDATE T_ABORT_059_01 SET T_ABORT_059_01.NAME=(SELECT NAME FROM T_ABORT_059_02 WHERE T_ABORT_059_01.ID=T_ABORT_059_02.ID );
-    COMMIT;
-    INSERT INTO T_ABORT_059_02 SELECT * FROM T_ABORT_059_01;
-    ABORT;
+    -- 执行更新操作
+    UPDATE T_ABORT_059_01
+    SET NAME = (SELECT NAME FROM T_ABORT_059_02 WHERE T_ABORT_059_01.ID = T_ABORT_059_02.ID);
+
+    -- 提交事务
+    -- PostgreSQL 中不需要显式 COMMIT，存储过程会自动在事务结束时提交
+
+    -- 插入数据
+    INSERT INTO T_ABORT_059_02
+    SELECT * FROM T_ABORT_059_01;
+
+    -- 模拟事务回滚的场景
+    RAISE EXCEPTION 'Rolling back changes after the insert operation.';  -- 抛出异常，模拟回滚
 END;
+$$;
 /
 CALL PROC_ABORT_059();
 SELECT * FROM T_ABORT_059_01;

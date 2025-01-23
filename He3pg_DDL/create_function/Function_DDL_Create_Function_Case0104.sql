@@ -1,4 +1,5 @@
---  @testpoint:创建函数指定参数 AUTHID CURRENT_USER,报错
+-- @testpoint:创建函数指定参数 AUTHID CURRENT_USER,合理报错
+-- @owner: lvweijie
 -- 先删除可能存在的同名函数
 DROP FUNCTION IF EXISTS v_testfun5(c_int int);
 -- 创建函数，使用 AUTHID CURRENT_USER

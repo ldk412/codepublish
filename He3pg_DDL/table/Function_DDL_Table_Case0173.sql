@@ -1,3 +1,4 @@
+-- @owner: jikang
 -- @testpoint: 创建表与序列
 
 drop table if exists T1;

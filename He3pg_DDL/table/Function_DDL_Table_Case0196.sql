@@ -1,3 +1,4 @@
+-- @owner: jikang
 -- @testpoint: truncate table 与 RESTRICT删除
 drop table if exists alter_table_tb02;
 create table alter_table_tb02
@@ -7,7 +8,6 @@ c2 bigint,
 c3 varchar(20)
 );
 insert into alter_table_tb02 values('11',null,'sss');
-insert into alter_table_tb02 values('21','','sss');
 insert into alter_table_tb02 values('31',66,'');
 insert into alter_table_tb02 values('41',66,null);
 insert into alter_table_tb02 values('41',66,null);

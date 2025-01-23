@@ -21,7 +21,7 @@ SELECT * FROM T_ABORT_023;
 DELETE FROM T_ABORT_023 ;
 SELECT * FROM T_ABORT_023;
 --step5：回滚事务；expect：成功
-ABORT;
+rollback;
 SELECT * FROM T_ABORT_023;
 --step6：清理环境；expect：成功
 DROP TABLE T_ABORT_023 CASCADE;

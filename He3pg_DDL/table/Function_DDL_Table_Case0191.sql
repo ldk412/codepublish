@@ -1,3 +1,4 @@
+-- @owner: jikang
 -- @testpoint: delete 删除表中数据
 drop table if exists alter_table_tb06;
 create table alter_table_tb06

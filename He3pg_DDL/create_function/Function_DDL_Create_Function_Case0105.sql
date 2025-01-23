@@ -1,4 +1,5 @@
---  @testpoint:创建函数，指定参数SECURITY DEFINER
+-- @testpoint:创建函数，指定参数SECURITY DEFINER;成功创建
+-- @owner: lvweijie
 drop FUNCTION if EXISTS v_testfun7(c_int int);
 CREATE FUNCTION v_testfun7 (c_int int) RETURNS int  AS $$
         BEGIN

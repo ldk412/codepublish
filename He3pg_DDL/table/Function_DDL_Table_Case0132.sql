@@ -1,3 +1,4 @@
+-- @owner: jikang
 -- @testpoint: 创建列类型为字符类型text的表,
 drop table if exists table_2;
 create table table_2(a TEXT);

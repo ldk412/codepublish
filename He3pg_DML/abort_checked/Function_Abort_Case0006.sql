@@ -19,7 +19,7 @@ select s.spcname,u.rolname as owner from  pg_tablespace s, pg_roles u where s.sp
 drop tablespace  ts_abort_006;
 
 --step5：回滚事务;expect：成功
-abort;
+rollback;
 
 --step6：查看数据;expect：成功
 select s.spcname,u.rolname as owner from  pg_tablespace s, pg_roles u where s.spcowner = u.oid and spcname = 'ts_abort_006';

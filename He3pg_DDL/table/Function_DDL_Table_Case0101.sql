@@ -1,3 +1,4 @@
+-- @owner: jikang
 -- @testpoint: 测试列名长度最大支持63字节
 
 drop table if exists table_1;

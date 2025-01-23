@@ -1,4 +1,5 @@
--- @testpoint: 创建函数指定模式名（模式名已存在）
+-- @testpoint: 创建函数指定模式名（模式名已存在）;成功创建
+-- @owner: lvweijie
 drop schema if exists self cascade;
 CREATE schema self;
 drop FUNCTION if exists self.sum_two(integer, integer);

@@ -14,7 +14,7 @@ select spcname from pg_tablespace where spcname = 'ts_abort_004';
 create tablespace ts_abort_004 location 'tablespace/tablespace_1';
 
 --step5：回滚事务；expect：成功
-abort;
+rollback;
 
 --step6：查看表数据；expect：成功
 select spcname

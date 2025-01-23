@@ -1,4 +1,5 @@
---  @testpoint:创建函数时指定参数STRICT
+-- @testpoint:创建函数时指定参数STRICT;成功创建
+-- @owner: lvweijie
 drop FUNCTION if EXISTS v_testfun3(c_int int);
 CREATE FUNCTION v_testfun3 (c_int int) RETURNS int  AS $$
         BEGIN

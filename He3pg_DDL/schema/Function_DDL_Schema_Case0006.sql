@@ -1,4 +1,5 @@
 -- @testpoint: 修改模式后检查数据
+-- @owner:ruanxiaodong
 
 set enable_bitmapscan to off;
 set enable_seqscan to off;
@@ -13,7 +14,6 @@ create table schema_test_006.i_table(i int,x char(10));
 insert into schema_test_006.i_table values(generate_series(1,20000),'你tes');
 
 --4.create index
-create index schema_test_006.i_idx on schema_test_006.i_table(i);
 create index x_idx on schema_test_006.i_table(x);
 
 --5.create view

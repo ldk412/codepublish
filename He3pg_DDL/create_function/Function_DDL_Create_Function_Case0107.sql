@@ -1,4 +1,5 @@
---  @testpoint:创建函数，指定参数 AUTHID DEFINER
+-- @testpoint:创建函数，指定参数 AUTHID DEFINER;成功创建
+-- @owner: lvweijie
 -- 先删除可能存在的同名函数
 DROP FUNCTION IF EXISTS v_testfun8(c_int int);
 -- 创建函数，使用 SECURITY DEFINER

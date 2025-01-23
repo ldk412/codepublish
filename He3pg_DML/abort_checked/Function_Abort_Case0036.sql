@@ -16,7 +16,7 @@ $$;
 --step3：调用函数;expect：成功
 CALL func_add_abort_036(5,6);
 --step4：回滚事务;expect：成功
-ABORT;
+rollback;
 --step5：调用函数;expect：失败
 select func_add_abort_036(5, 6);
 --step6：清理环境;expect：成功

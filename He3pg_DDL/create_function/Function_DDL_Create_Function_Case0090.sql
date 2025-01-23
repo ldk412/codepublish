@@ -1,4 +1,5 @@
---  @testpoint:创建函数，指定函数的语言的名称是SQL,函数体内使用select语句
+-- @testpoint:创建函数，指定函数的语言的名称是SQL,函数体内使用select语句;成功创建
+-- @owner: lvweijie
 drop FUNCTION if EXISTS add_em(integer, integer);
 --声明基本类型作为函数的参数
 CREATE FUNCTION add_em(integer, integer) RETURNS integer AS $$

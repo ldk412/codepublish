@@ -21,7 +21,7 @@ DROP FUNCTION func_add_abort_037;
 --step5：调用函数；expect：失败
 select func_add_abort_037(6, 9);
 --step6：回滚事务；expect：成功
-ABORT;
+rollback;
 --step7：调用函数；expect：成功
 select func_add_abort_037(6, 9);
 --step8：清理环境；expect：成功

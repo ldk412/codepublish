@@ -1,3 +1,4 @@
+-- @owner: jikang
 -- @testpoint: 开启表的行访问控制开关(DISABLE ROW LEVEL SECURITY)
 
 drop table if exists alter_table_tb038;

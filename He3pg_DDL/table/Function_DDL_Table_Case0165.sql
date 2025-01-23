@@ -1,3 +1,4 @@
+-- @owner: jikang
 -- @testpoint: 创建行存表以及行存表Gist索引
 
 drop table if exists tablet4;

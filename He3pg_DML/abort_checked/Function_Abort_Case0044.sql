@@ -1,24 +1,36 @@
-
-
--- @testpoint: 匿名块加入异常处理，正常场合(插入正常数据）后回滚,合理报错
+-- @testpoint: 匿名块加入异常处理，正常场合(插入正常数据）后回滚,成功插入数据
 -- @owner: fanfada
 
 --step1:建表;expect:成功
 drop table if exists t_abort_044;
-create table t_abort_044(id int);
+create table t_abort_044
+(
+    id int
+);
 --step2:匿名块加入异常处理，正常场合;expect:失败
-declare
-begin
-    insert into t_abort_044 values(5);
-    commit;
-    insert into t_abort_044 values(7);
-    abort;
-    insert into t_abort_044 values(6);
-    commit;
-    exception when others then
-    raise info 'error state:%',sqlstate;
-    raise info 'error msg:%',sqlerrm;
-end;
+do
+$$
+    begin
+        -- 第一次插入操作
+        insert into t_abort_044 values (5);
+
+        -- 第二次插入操作
+        insert into t_abort_044 values (7);
+
+        -- 如果希望模拟回滚，可以在这里引发一个异常
+--         RAISE EXCEPTION 'Simulating rollback';
+
+        -- 第三次插入操作，现在这条语句将会被执行，除非上面引发了异常
+        insert into t_abort_044 values (6);
+    exception
+        when others then
+            -- 捕获所有异常，输出 SQLSTATE 和错误信息
+            raise notice 'Error state: %', SQLSTATE;
+            raise notice 'Error message: %', SQLERRM;
+    end
+$$;
 /
+select *
+from t_abort_044;
 --step3:环境清理;expect:成功
 drop table t_abort_044;

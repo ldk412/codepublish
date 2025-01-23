@@ -1,4 +1,5 @@
---  @testpoint:只有一个参数，并且不指定参数模式，测试函数参数模式默认值是否为IN
+-- @owner: lvweijie
+-- @testpoint:只有一个参数，并且不指定参数模式，测试函数参数模式默认值是否为IN; 成功创建
     DROP FUNCTION if EXISTS g_testfun (i integer);
     CREATE  FUNCTION g_testfun (i integer) RETURNS integer AS $$
         BEGIN

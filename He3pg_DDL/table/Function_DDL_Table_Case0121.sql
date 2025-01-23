@@ -1,3 +1,4 @@
+-- @owner: jikang
 -- @testpoint: 创建列类型是浮点类型FLOAT[(p)]的表，p为非正整数时合理报错
 --   如不指定精度，内部用DOUBLE PRECISION表示。）
 

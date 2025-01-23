@@ -1,3 +1,4 @@
+-- @owner: jikang
 -- @testpoint: 创建列名中含有中文字和特殊字符的表，合理报错
 drop table if exists tab24;
 drop table if exists tab23;
@@ -23,10 +24,10 @@ CREATE table tab20(七-三   NUMBER(7));
 CREATE table tab21(=四  NUMBER(7));
 CREATE table tab22(一+一   NUMBER(7));
 CREATE table tab24(所谓#   NUMBER(7));
-CREATE table tab13("创建表"   NUMBER(7));
-CREATE table tab23(a12$表   NUMBER(7));
-CREATE table tab26(圆周率Π    NUMBER(7));
-CREATE table tab27(创建表    NUMBER(7));
+CREATE table tab13("创建表"   numeric(7));
+CREATE table tab23(a12$表   numeric(7));
+CREATE table tab26(圆周率Π    numeric(7));
+CREATE table tab27(创建表    numeric(7));
 drop table if exists tab23;
 drop table if exists tab13;
 drop table if exists tab26;

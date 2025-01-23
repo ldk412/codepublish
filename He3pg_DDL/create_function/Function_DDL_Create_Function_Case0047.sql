@@ -1,4 +1,5 @@
---  @testpoint:定义两个参数模式都是VARIADIC模式，合理报错
+-- @testpoint:定义两个参数模式都是VARIADIC模式，合理报错
+-- @owner: lvweijie
 DROP FUNCTION if EXISTS k_testfun8 (arg1 VARIADIC int[] ,arg2 VARIADIC int[]);
 CREATE  FUNCTION k_testfun7 (arg1 VARIADIC int[],arg2 VARIADIC int[]) RETURNS integer AS $$
         BEGIN

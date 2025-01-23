@@ -26,7 +26,7 @@ DROP INDEX I_ABORT_032_01;
 DROP INDEX I_ABORT_032_02;
 SELECT RELNAME FROM PG_CLASS WHERE RELNAME IN('i_abort_032_01','i_abort_032_02') ORDER BY RELNAME ASC;
 --step6：回滚事务;expect：成功
-ABORT;
+rollback;
 --step7：查看索引名称;expect：成功
 SELECT RELNAME FROM PG_CLASS WHERE RELNAME IN('i_abort_032_01','i_abort_032_02') ORDER BY RELNAME ASC;
 --step8：清理环境;expect：成功

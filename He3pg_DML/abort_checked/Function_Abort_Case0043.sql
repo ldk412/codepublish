@@ -1,5 +1,3 @@
-
-
 -- @testpoint: 删除数据库后回滚，合理报错
 -- @owner: fanfada
 
@@ -13,7 +11,7 @@ SELECT DATNAME FROM PG_DATABASE WHERE DATNAME='db_abort_043';
 --step4：删除数据库;expect：失败
 DROP DATABASE IF EXISTS DB_ABORT_043;
 --step5：回滚事务;expect：成功
-ABORT;
+rollback;
 --step6:查看数据;expect：成功
 SELECT DATNAME FROM PG_DATABASE WHERE DATNAME='db_abort_043';
 --step7：清理环境;expect：成功

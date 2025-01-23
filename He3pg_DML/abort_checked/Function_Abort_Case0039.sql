@@ -20,7 +20,7 @@ START TRANSACTION;
 --step5：调用函数;expect：失败
 select func_add_abort_039(5, 6);
 --step6：回滚事务;expect：成功
-ABORT;
+rollback;
 --step7：调用函数;expect：成功
 select func_add_abort_039(5, 6);
 --step8：清理清理;expect：成功

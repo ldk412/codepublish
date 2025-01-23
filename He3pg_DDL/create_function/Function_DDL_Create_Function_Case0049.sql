@@ -1,4 +1,5 @@
---  @testpoint:只有一个参数，指定参数模式是小写in
+-- @testpoint:只有一个参数，指定参数模式是小写in;成功创建
+-- @owner: lvweijie
     DROP FUNCTION if EXISTS g_testfun2 (i in integer);
     CREATE  FUNCTION g_testfun2 (i in integer) RETURNS integer AS $$
         BEGIN

@@ -101,7 +101,7 @@ SELECT *
 FROM T_ABORT_008_04;
 
 --step4：回滚； expect：成功
-ABORT;
+rollback;
 
 --step5：查看分区表；expect：失败
 SELECT *

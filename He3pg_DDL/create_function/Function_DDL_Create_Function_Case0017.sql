@@ -1,3 +1,4 @@
+-- @owner: lvweijie
 -- @testpoint: 函数名由数字（非0-9），字母，下划线组成，函数创建成功
 drop function if exists func_15(integer, integer);
 CREATE FUNCTION func_15(integer, integer) RETURNS integer

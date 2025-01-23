@@ -1,6 +1,6 @@
 
-
--- @testpoint: 创建一个是系统管理员的角色
+-- @owner:ruanxiaodong
+-- @testpoint: 创建一个是超级用户的角色;expect:成功
 drop ROLE if exists sjk;
-create ROLE sjk with SYSADMIN IDENTIFIED BY 'Bigdata@123' ;
+CREATE ROLE sjk WITH LOGIN SUPERUSER PASSWORD 'Bigdata@123';
 drop ROLE if exists sjk;

@@ -1,3 +1,4 @@
+-- @owner: jikang
 -- @testpoint: 创建列类型是位串类型的表
 drop table if exists bit_type_t5;
 CREATE TABLE bit_type_t5(BT_COL1 INTEGER,BT_COL2 BIT(3),BT_COL3 BIT VARYING(5)) ;
