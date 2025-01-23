@@ -1,5 +1,6 @@
 
 -- @testpoint: 指定视图名查询数据
+-- @owner: yuchen
 
 --step1: 建表; expect: 成功
 drop table if exists t_select_into_0039_1;

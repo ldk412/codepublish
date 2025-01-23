@@ -1,5 +1,6 @@
 
 -- @testpoint: 指定system方法和种子值采样查询数据
+-- @owner: yuchen
 
 --test1: 指定system方法和种子值采样查询数据
 --step1: 建表; expect: 成功

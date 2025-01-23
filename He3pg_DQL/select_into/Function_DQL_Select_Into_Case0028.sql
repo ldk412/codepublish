@@ -1,5 +1,6 @@
 
 -- @testpoint: having条件筛选结果，过滤的字段不在group by中，合理报错
+-- @owner: yuchen
 
 --step1: 建表; expect: 成功
 drop table if exists t_select_into_0029_1;

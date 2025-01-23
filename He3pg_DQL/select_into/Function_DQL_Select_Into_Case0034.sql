@@ -1,5 +1,6 @@
 
 -- @testpoint: select into结合with子句
+-- @owner: yuchen
 
 --step1: 建表; expect: 成功
 drop table if exists t_select_into_0035_1;

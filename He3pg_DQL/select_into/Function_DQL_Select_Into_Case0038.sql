@@ -1,5 +1,6 @@
 
 -- @testpoint: 指定视图名结合partition查询数据
+-- @owner: yuchen
 
 --step1: 建分区表; expect: 成功
 drop table if exists t_select_into_0040_1;

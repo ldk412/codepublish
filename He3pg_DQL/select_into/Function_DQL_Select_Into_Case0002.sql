@@ -1,5 +1,6 @@
 
 -- @testpoint: select all，查询多个列，插入临时表，from表名 别名 多个列别名
+-- @owner: yuchen
 
 --test1: select all，查询多个列，插入临时表，from表名 别名 多个列别名
 --step1: 建表; expect: 成功

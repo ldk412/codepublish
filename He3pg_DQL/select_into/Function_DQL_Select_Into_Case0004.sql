@@ -1,5 +1,6 @@
 
 -- @testpoint: distinct on针对某一值去重查询表数据，多个列名起别名不省略as，插入数据到全局临时表
+-- @owner: yuchen
 
 --test1: distinct on针对某一字段去重查询表数据，多个列名起别名不省略as，插入数据到全局临时表
 --step1: 建表; expect: 成功

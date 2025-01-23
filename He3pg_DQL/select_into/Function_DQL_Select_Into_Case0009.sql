@@ -1,4 +1,7 @@
 
+-- @testpoint: 创建分区表并插入数据
+-- @owner: yuchen
+
 --step1: 建分区表; expect: 成功
 drop table if exists t_select_into_0009_1;
 create table t_select_into_0009_1(id int,num int) partition by hash (id);

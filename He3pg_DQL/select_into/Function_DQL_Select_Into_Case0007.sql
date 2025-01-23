@@ -1,7 +1,7 @@
 
--- @testpoint: 指定多个分区键的值查询分区表
+-- @testpoint: 创建分区区表
+-- @owner: yuchen
 
---test1: 指定多个分区键的值查询分区表
 --step1: 建分区表; expect: 成功
 drop table if exists t_select_into_0007_1;
 create table t_select_into_0007_1(id int,c_text text) partition by range (id);

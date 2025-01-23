@@ -1,5 +1,6 @@
 
 -- @testpoint: 检索结果没有group by分组的字段,合理报错
+-- @owner: yuchen
 
 --test1: 检索结果没有group by分组的字段,合理报错
 --step1: 建表; expect: 成功

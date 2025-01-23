@@ -1,5 +1,6 @@
 
 -- @testpoint: order by与distinct关键字一起使用，不查询order by的字段,合理报错
+-- @owner: yuchen
 
 --step1: 建表; expect: 成功
 drop table if exists t_select_into_0027_1;

@@ -1,5 +1,6 @@
 
-
+-- @testpoint: 创建分区表并插入数据
+-- @owner: yuchen
 
 drop table if exists t_select_into_0008_1;
 create table t_select_into_0008_1(id int,num int) partition by hash (id);

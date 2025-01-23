@@ -1,5 +1,6 @@
 
 -- @testpoint: order by,按照纯英文不区分大小写排序
+-- @owner: yuchen
 
 --step1: 建表; expect: 成功
 drop table if exists t_select_into_0026_1;

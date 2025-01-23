@@ -1,5 +1,6 @@
 
 -- @testpoint: order by与group by子句一起使用，group by子句没有order by的字段,合理报错
+-- @owner: yuchen
 
 --step1: 建表; expect: 成功
 drop table if exists t_select_into_0028_1;

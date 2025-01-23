@@ -1,5 +1,6 @@
 
 -- @testpoint: limit count,指定限制行数，默认从物理的第一行开始
+-- @owner: yuchen
 
 --step1: 建表; expect: 成功
 drop table if exists t_select_into_0031_1;

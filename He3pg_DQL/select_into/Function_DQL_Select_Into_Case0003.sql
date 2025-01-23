@@ -1,5 +1,6 @@
 
 -- @testpoint: select distinct，查询单个列，插入本地临时表，from表名 别名
+-- @owner: yuchen
 
 --test1: select distinct，查询单个列，插入本地临时表，from表名 别名
 --step1: 建表; expect: 成功

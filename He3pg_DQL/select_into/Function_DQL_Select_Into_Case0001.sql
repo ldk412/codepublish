@@ -1,5 +1,6 @@
 
 -- @testpoint: 查询普通表数据,并将查询结果插入新表
+-- @owner: yuchen
 
 --test1: 查询普通表数据,并将查询结果插入新表
 --step1: 建表; expect: 成功

@@ -1,5 +1,6 @@
 
 -- @testpoint: 指定分区名查询分区表，字段名起别名省略as
+-- @owner: yuchen
 
 --test1: 指定分区名查询分区表，字段名起别名省略as
 --step1: 建分区表; expect: 成功

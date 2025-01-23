@@ -1,5 +1,6 @@
 
 -- @testpoint: 没有group by分组，having条件筛选结果，合理报错
+-- @owner: yuchen
 
 --test1: 没有group by分组，having条件筛选结果，合理报错
 --step1: 建表; expect: 成功

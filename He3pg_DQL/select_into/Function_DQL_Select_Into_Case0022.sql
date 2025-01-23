@@ -1,5 +1,6 @@
 
 -- @testpoint: order by 列名 asc升序排列,nulls first null值在最前
+-- @owner: yuchen
 
 --step1: 建表; expect: 成功
 drop table if exists t_select_into_0022_1;

@@ -1,5 +1,6 @@
 
 -- @testpoint: order by 列名 desc降序排列,nulls last null值在最后
+-- @owner: yuchen
 
 --step1: 建表; expect: 成功
 drop table if exists t_select_into_0023_1;

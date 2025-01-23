@@ -1,5 +1,6 @@
 
 -- @testpoint: 指定分区键的值查询分区表，from子句 表名 as 别名（列别名）
+-- @owner: yuchen
 
 --test1: 指定分区键的值查询分区表，from子句 表名 as 别名（列别名）
 --step1: 建分区表; expect: 成功

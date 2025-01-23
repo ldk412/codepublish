@@ -1,5 +1,6 @@
 
 -- @testpoint: subpartition关键字查询
+-- @owner: yuchen
 
 --test1: subpartition关键字查询
 --step1: 建分区表; expect: 成功

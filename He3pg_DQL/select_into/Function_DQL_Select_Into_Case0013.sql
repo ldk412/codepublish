@@ -1,5 +1,6 @@
 
 -- @testpoint: group by按单个列分组
+-- @owner: yuchen
 
 --test1: group by按单个列分组
 --step1: 建表; expect: 成功

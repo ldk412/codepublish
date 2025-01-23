@@ -1,5 +1,6 @@
 
 -- @testpoint: order by 列名 using >,使用运算符降序排序
+-- @owner: yuchen
 
 --step1: 建表; expect: 成功
 drop table if exists t_select_into_0024_1;

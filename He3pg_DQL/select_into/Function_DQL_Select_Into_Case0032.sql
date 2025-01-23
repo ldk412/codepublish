@@ -1,5 +1,6 @@
 
 -- @testpoint: offset,指定开始返回结果前忽略的行数
+-- @owner: yuchen
 
 --step1: 建表; expect: 成功
 drop table if exists t_select_into_0033_1;
