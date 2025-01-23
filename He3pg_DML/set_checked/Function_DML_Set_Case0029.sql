@@ -32,7 +32,8 @@ start transaction;
 set CONSTRAINTS all DEFERRED;
 --给外键表插入数据,合理报错
 insert into orders values(2,3,100);
-end;
+ROLLBACK;
+COMMIT;
 --删表
 drop table products cascade;
 drop table orders cascade;
