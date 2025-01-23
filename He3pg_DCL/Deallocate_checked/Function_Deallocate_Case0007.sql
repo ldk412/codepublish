@@ -1,4 +1,6 @@
 
+-- @owner yuchen
+
 -- @testpoint: 打开query_dop后,执行含/*+ choose_adaptive_gplan */的pbe查询,查询语句为connect by
 
 
