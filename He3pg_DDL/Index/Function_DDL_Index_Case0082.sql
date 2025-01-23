@@ -1,9 +1,8 @@
---  @testpoint: expression：列存psort和btree不支持表达式索引
+-- @owner: linruichao
+-- @testpoint: expression：列存psort和btree不支持表达式索引
 
 DROP TABLE if EXISTS test_index_table_082 CASCADE;
-create table test_index_table_082(
-c_float1 float
-) WITH (ORIENTATION = column) ;
+create table test_index_table_082(c_float1 float);
 
 --建psort索引：合理报错
 drop index if exists index_082_01;

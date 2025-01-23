@@ -1,9 +1,8 @@
---  @testpoint:with：psort，btree，gist不支持FASTUPDATE
+-- @owner: linruichao
+-- @testpoint:with：psort，btree，gist不支持FASTUPDATE
 
 DROP TABLE if EXISTS test_index_table_095 CASCADE;
-create table test_index_table_095(
-c_float1 float
-) WITH (ORIENTATION = column) ;
+create table test_index_table_095(c_float1 float);
 
 --建psort+gist索引
 drop index if exists index_095_01;
@@ -12,10 +11,7 @@ create index index_095_01 on test_index_table_095 using gist(c_float1) with (FAS
 select relname from pg_class where relname like 'index_095_%' order by relname;
 
 DROP TABLE if EXISTS test_index_table_095 CASCADE;
-create table test_index_table_095(
-c_float1 float,
-c_point point
-) WITH (ORIENTATION = row) ;
+create table test_index_table_095(c_float1 float,c_point point);
 
 --建btree+gist索引
 drop index if exists index_095_01;

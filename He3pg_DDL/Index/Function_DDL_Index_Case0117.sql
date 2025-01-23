@@ -1,10 +1,9 @@
---  @testpoint: RENAME TO：修改索引名称为含非法字符
+-- @owner: linruichao
+-- @testpoint: RENAME TO：修改索引名称为含非法字符
 
 --创建表
 DROP TABLE if EXISTS test_index_table_117 CASCADE;
-create table test_index_table_117(
-c_int int
-) WITH (ORIENTATION = row) ;
+create table test_index_table_117(c_int int);
 
 --建索引
 drop index if exists index_117_01;

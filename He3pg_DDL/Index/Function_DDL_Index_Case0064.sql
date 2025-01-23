@@ -1,12 +1,13 @@
---
-
+-- @owner: linruichao
 -- @testpoint: column_name：行存分区表常用数据类型3列,合理报错
+
 DROP TABLE if EXISTS test_index_table_064 CASCADE;
 create table test_index_table_064(
-c_int INTEGER,
-c_float FLOAT,
-c_varchar VARCHAR
-) WITH (ORIENTATION = row) PARTITION BY RANGE(c_int)(PARTITION P1 VALUES LESS THAN(100));
+    c_int INTEGER,
+    c_float FLOAT,
+    c_varchar VARCHAR
+) PARTITION BY RANGE(c_int);
+CREATE TABLE test_index_table_064_P1 PARTITION OF test_index_table_064 FOR VALUES FROM (MINVALUE) TO (100);
 
 --建psort索引：合理报错
 drop index if exists index_064_01;

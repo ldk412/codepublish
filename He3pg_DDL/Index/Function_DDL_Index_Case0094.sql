@@ -1,9 +1,8 @@
---  @testpoint:with：psort，btree，gist不支持GIN_PENDING_LIST_LIMIT
+-- @owner: linruichao
+-- @testpoint:with：psort，btree，gist不支持GIN_PENDING_LIST_LIMIT
 
 DROP TABLE if EXISTS test_index_table_094 CASCADE;
-create table test_index_table_094(
-c_float1 float
-) WITH (ORIENTATION = column) ;
+create table test_index_table_094(c_float1 float);
 
 --建psort+gist索引
 drop index if exists index_094_01;
@@ -12,10 +11,7 @@ create index index_094_01 on test_index_table_094 using gist(c_float1) with (GIN
 select relname from pg_class where relname like 'index_094_%' order by relname;
 
 DROP TABLE if EXISTS test_index_table_094 CASCADE;
-create table test_index_table_094(
-c_float1 float,
-c_point point
-) WITH (ORIENTATION = row) ;
+create table test_index_table_094(c_float1 float,c_point point);
 
 --建btree+gist索引
 drop index if exists index_094_01;

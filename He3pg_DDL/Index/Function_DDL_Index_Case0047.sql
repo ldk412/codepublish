@@ -1,7 +1,10 @@
+-- @owner: linruichao
 -- @testpoint: 部分索引：列存表创建部分索引：（btree+psort+gin）：合理报错
+
 --删表
 drop table if exists test_index_table_047 cascade;
-create table test_index_table_047(id int, body text, title text, last_mod_date date) with (ORIENTATION = column);
+create table test_index_table_047(id int, body text, title text, last_mod_date date);
+
 --插入数据
 INSERT INTO test_index_table_047 VALUES(1, 'China, officially the People''s Republic of China (PRC), located in Asia, is the world''s most populous state.', 'China', '2010-1-1');
 INSERT INTO test_index_table_047 VALUES(2, 'America is a rock band, formed in England in 1970 by multi-instrumentalists Dewey Bunnell, Dan Peek, and Gerry Beckley.', 'America', '2010-1-1');
@@ -18,6 +21,7 @@ INSERT INTO test_index_table_047 VALUES(12, 'Canada is a country in the northern
 INSERT INTO test_index_table_047 VALUES(13, 'Mexico, officially the United Mexican States, is a federal republic in the southern part of North America.', 'Mexico', '2010-1-1');
 
 EXPLAIN SELECT id, body, title FROM test_index_table_047 WHERE to_tsvector('english', body) @@ to_tsquery('english', 'america');
+
 --查看参数，设置索引
 --GUC参数default_text_search_config指定了默认的文本搜索配置
 SHOW default_text_search_config;
@@ -25,9 +29,11 @@ SHOW default_text_search_config;
 --部分索引：gin索引
 DROP INDEX IF EXISTS index_047_1;
 CREATE  INDEX index_047_1 ON test_index_table_047 USING gin(to_tsvector('english', body),to_tsvector('english', title)) where id >5 ;
+
 --部分索引：btree索引
 DROP INDEX IF EXISTS index_047_2;
 CREATE INDEX index_047_2 ON test_index_table_047(id) where id >5 ;
+
 --部分索引：psrot索引
 DROP INDEX IF EXISTS index_047_3;
 CREATE INDEX index_047_3 ON test_index_table_047 using btree(id) where id >5 ;
@@ -37,6 +43,7 @@ explain SELECT id, body, title FROM test_index_table_047 WHERE to_tsvector('engl
 select relname from pg_class where relname='index_047_1';
 select relname from pg_class where relname='index_047_2';
 select relname from pg_class where relname='index_047_3';
+
 --清理数据
 drop index if exists index_047_1;
 drop index if exists index_047_2;

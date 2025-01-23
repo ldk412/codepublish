@@ -1,9 +1,8 @@
---  @testpoint: set：FILLFACTOR:无效值：合理报错
+-- @owner: linruichao
+-- @testpoint: set：FILLFACTOR:无效值：合理报错
 
 DROP TABLE if EXISTS test_index_table_124 CASCADE;
-create table test_index_table_124(
-c_float1 float
-) WITH (ORIENTATION = row) ;
+create table test_index_table_124(c_float1 float);
 
 
 --建btree索引

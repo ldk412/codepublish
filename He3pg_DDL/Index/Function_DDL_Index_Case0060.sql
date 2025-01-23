@@ -1,17 +1,19 @@
---  @testpoint: --column_name：列存临时表常用数据类型1列：successs
+-- @owner: linruichao
+-- @testpoint: --column_name：列存临时表常用数据类型1列：successs
+
 DROP TABLE if EXISTS test_index_table_060 CASCADE;
-create table test_index_table_060(
-c_int INTEGER,
-c_numeric NUMERIC,
-c_float FLOAT,
-c_money money,
-c_boolean BOOLEAN,
-c_char CHAR,
-c_varchar VARCHAR,
-c_clob CLOB,
-c_text TEXT,
-c_date DATE
-) WITH (ORIENTATION = column);
+CREATE TABLE test_index_table_060 (
+  c_int INTEGER,
+  c_numeric NUMERIC,
+  c_float FLOAT,
+  c_money MONEY,
+  c_boolean BOOLEAN,
+  c_char CHAR,
+  c_varchar VARCHAR,
+  c_clob TEXT,
+  c_text TEXT,
+  c_date DATE
+);
 
 --建psort索引
 drop index if exists index_060_01;

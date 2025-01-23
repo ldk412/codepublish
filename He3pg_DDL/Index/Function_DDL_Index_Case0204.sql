@@ -1,4 +1,5 @@
---  @testpoint: 事务外使用concurrently创建索引
+-- @owner: linruichao
+-- @testpoint: 事务外使用concurrently创建索引
 
 SET ENABLE_SEQSCAN=off;
 RESET ENABLE_INDEXSCAN;

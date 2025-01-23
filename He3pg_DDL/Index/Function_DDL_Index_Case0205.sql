@@ -1,4 +1,5 @@
---  @testpoint: 创建临时表使用concurrently创建索引
+-- @owner: linruichao
+-- @testpoint: 创建临时表使用concurrently创建索引
 
 
 SET ENABLE_SEQSCAN=off;

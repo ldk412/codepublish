@@ -1,14 +1,18 @@
---  @testpoint:varchar长度：3900+3901
+-- @owner: linruichao
+-- @testpoint:varchar长度：3900+3901
 
 --建普通表
 DROP TABLE if EXISTS test_index_table_180 CASCADE;
 create table test_index_table_180(c_varchar3900 varchar(3900),c_varchar3901 varchar(3901) );
 
-begin
-    for i in 0..1000 loop
+DO $$
+DECLARE
+    i INT;
+BEGIN
+    FOR i IN 0..1000 LOOP
         insert into test_index_table_180 values(i,i);
-    end loop;
-end;
+    END LOOP;
+END $$;
 /
 
 drop index if exists index_180_01;

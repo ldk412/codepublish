@@ -1,28 +1,59 @@
+-- @owner: linruichao
 -- @testpoint: 存储过程：索引的增删改
 
---建存储过程
-drop procedure if exists PEOC_165;
-create or replace procedure PEOC_165()
-as
-begin
-    DROP TABLE if EXISTS test_index_table_165 CASCADE;
-    create table test_index_table_165(
-    c_int int
-    ) WITH (ORIENTATION = row) partition by range(c_int)(
-    partition p1 values less than (100),
-    partition p2 values less than (1000),
-    partition p3 values less than (5000),
-    partition p4 values less than (10001)
-    );
+-- 删除存储过程（如果存在）
+DROP PROCEDURE IF EXISTS PEOC_165;
+CREATE OR REPLACE PROCEDURE PEOC_165()
+AS
+$$
+BEGIN
+    -- 删除表（如果存在）
+    DROP TABLE IF EXISTS test_index_table_165 CASCADE;
 
-    drop index if exists index_165_01;
-    create index index_165_01 on test_index_table_165(c_int) local (PARTITION p1,PARTITION p2,PARTITION p3,PARTITION p4);
-    alter index index_165_01 rename to index_165_02;
-    alter index index_165_02 MODIFY PARTITION p1 UNUSABLE;
-    REINDEX table test_index_table_165;
-    drop table test_index_table_165 cascade;
-end;
-/
+    -- 创建分区表
+    CREATE TABLE test_index_table_165 (c_int INT) PARTITION BY RANGE(c_int);
+    CREATE TABLE test_index_table_165_p1 PARTITION OF test_index_table_165 FOR VALUES FROM (MINVALUE) TO (100);
+    CREATE TABLE test_index_table_165_p2 PARTITION OF test_index_table_165 FOR VALUES FROM (100) TO (1000);
+    CREATE TABLE test_index_table_165_p3 PARTITION OF test_index_table_165 FOR VALUES FROM (1000) TO (5000);
+    CREATE TABLE test_index_table_165_p4 PARTITION OF test_index_table_165 FOR VALUES FROM (5000) TO (10001);
 
-call PEOC_165();
-drop procedure if exists PEOC_165;
+    -- 删除索引（如果存在）
+    DROP INDEX IF EXISTS index_165_01_p1;
+    DROP INDEX IF EXISTS index_165_01_p2;
+    DROP INDEX IF EXISTS index_165_01_p3;
+    DROP INDEX IF EXISTS index_165_01_p4;
+
+    -- 为每个分区单独创建索引
+    CREATE INDEX index_165_01_p1 ON test_index_table_165_p1 (c_int);
+    CREATE INDEX index_165_01_p2 ON test_index_table_165_p2 (c_int);
+    CREATE INDEX index_165_01_p3 ON test_index_table_165_p3 (c_int);
+    CREATE INDEX index_165_01_p4 ON test_index_table_165_p4 (c_int);
+
+    -- 重命名索引
+    ALTER INDEX index_165_01_p1 RENAME TO index_165_02_p1;
+    ALTER INDEX index_165_01_p2 RENAME TO index_165_02_p2;
+    ALTER INDEX index_165_01_p3 RENAME TO index_165_02_p3;
+    ALTER INDEX index_165_01_p4 RENAME TO index_165_02_p4;
+
+    -- 使分区索引不可用（通过删除索引）
+    DROP INDEX index_165_02_p1;
+    DROP INDEX index_165_02_p2;
+    DROP INDEX index_165_02_p3;
+    DROP INDEX index_165_02_p4;
+
+    -- 重新创建索引
+    CREATE INDEX index_165_02_p1 ON test_index_table_165_p1 (c_int);
+    CREATE INDEX index_165_02_p2 ON test_index_table_165_p2 (c_int);
+    CREATE INDEX index_165_02_p3 ON test_index_table_165_p3 (c_int);
+    CREATE INDEX index_165_02_p4 ON test_index_table_165_p4 (c_int);
+
+    -- 删除表
+    DROP TABLE test_index_table_165 CASCADE;
+END;
+$$ LANGUAGE plpgsql;
+
+-- 调用存储过程
+CALL PEOC_165();
+
+-- 删除存储过程
+DROP PROCEDURE IF EXISTS PEOC_165;

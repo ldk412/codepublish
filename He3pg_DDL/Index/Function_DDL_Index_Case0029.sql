@@ -1,14 +1,22 @@
+-- @owner: linruichao
 -- @testpoint: USING method：列存组合psort索引：单表多字段29:success
+
 --删表
 drop table if exists test_index_table_029 cascade;
-create table test_index_table_029(id int, name varchar) with (orientation=column);
+create table test_index_table_029(id int, name varchar);
+
 --插入数据
-BEGIN
-  for i in 1..10000 LOOP
-    insert into test_index_table_029 values(i,concat('zhangsan',i));
-  end LOOP;
-end;
+DO $$
+    DECLARE
+        i INT;
+    BEGIN
+        FOR i IN 1..10000 LOOP
+            insert into test_index_table_029 values(i,concat('zhangsan',i));
+        END LOOP;
+    END;
+$$;
 /
+
 --创建索引
 drop index if exists index_029;
 create index index_029 on test_index_table_029 using psort(id,name);

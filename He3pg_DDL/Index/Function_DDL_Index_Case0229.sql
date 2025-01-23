@@ -1,4 +1,5 @@
---  @testpoint:drop concurrently 临时表
+-- @owner: linruichao
+-- @testpoint:drop concurrently 临时表
 
 -- create global tmp table
 DROP TABLE IF EXISTS ddl_index_case0229;

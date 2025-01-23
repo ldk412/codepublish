@@ -1,5 +1,4 @@
---
-
+-- @owner: linruichao
 -- @testpoint: 创建gin索引，验证参数gin_fuzzy_search_limit是否生效
 
 --step1:建表并插入数据

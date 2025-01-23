@@ -1,24 +1,37 @@
---  @testpoint: USING method：行存组合索引：跨表建立索引：合理报错
+-- @owner: linruichao
+-- @testpoint: USING method：行存组合索引：跨表建立索引：合理报错
+
 --删表
 drop table if exists test_index_table1_027 cascade;
 drop table if exists test_index_table2_027 cascade;
-create table test_index_table1_027(id int, name varchar) ;
+create table test_index_table1_027(id int, name varchar);
+
 --插入数据
-BEGIN
-  for i in 1..10000 LOOP
-    insert into test_index_table1_027 values(i,concat('zhangsan',i));
-  end LOOP;
-end;
+DO $$
+    DECLARE
+        i INT;
+    BEGIN
+        FOR i IN 1..10000 LOOP
+            insert into test_index_table1_027 values(i,concat('zhangsan',i));
+        END LOOP;
+    END;
+$$;
 /
 drop table if exists test_index_table2_027 cascade;
 create table test_index_table2_027(id int, name varchar) ;
+
 --插入数据
-BEGIN
-  for i in 1..10000 LOOP
-    insert into test_index_table2_027 values(i,concat('zhangsan',i));
-  end LOOP;
-end;
+DO $$
+    DECLARE
+        i INT;
+    BEGIN
+        FOR i IN 1..10000 LOOP
+            insert into test_index_table2_027 values(i,concat('zhangsan',i));
+        END LOOP;
+    END;
+$$;
 /
+
 --创建索引
 drop index if exists index_027;
 create index index_027 on test_index_table1_027(id) and test_index_table2_027(name);

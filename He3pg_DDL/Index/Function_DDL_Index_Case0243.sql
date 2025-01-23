@@ -1,20 +1,30 @@
+-- @owner: linruichao
 -- @testpoint: 列分区表创建bree索引,合理报错
 
 --1. 创建表
-create table tb_btree_partition(id int,name varchar) WITH (ORIENTATION = column)
-PARTITION BY RANGE(id)(
-        PARTITION P1 VALUES LESS THAN(100),
-        PARTITION P2 VALUES LESS THAN(1000),
-        PARTITION P3 VALUES LESS THAN(MAXVALUE))
-;
+CREATE TABLE tb_btree_partition (
+    id INT,
+    name VARCHAR
+) PARTITION BY RANGE (id);
+CREATE TABLE tb_btree_partition_p1 PARTITION OF tb_btree_partition FOR VALUES FROM (MINVALUE) TO (100);
+CREATE TABLE tb_btree_partition_p2 PARTITION OF tb_btree_partition FOR VALUES FROM (100) TO (1000);
+CREATE TABLE tb_btree_partition_p3 PARTITION OF tb_btree_partition FOR VALUES FROM (1000) TO (MAXVALUE);
+
 --2. 插入数据
 insert into tb_btree_partition values (generate_series(1,20000), 'test');
+
 --3.创建索引
-create index part_idx on tb_btree_partition using btree(id) local (partition p1, partition p2, partition p3) where id>500;
-create index part_idx_global on tb_btree_partition using btree(id) global ;
-create index team_idx on tb_btree_partition using btree(id, name) local (partition p1, partition p2, partition p3);
-create index exp_idx on tb_btree_partition using btree((id+1))  local (partition p1, partition p2, partition p3);
-create index exp_idx on tb_btree_partition using btree((id+1))  global;
+CREATE INDEX part_idx_p1 ON tb_btree_partition_p1 USING BTREE (id) WHERE id > 500;
+CREATE INDEX part_idx_p2 ON tb_btree_partition_p2 USING BTREE (id) WHERE id > 500;
+CREATE INDEX part_idx_p3 ON tb_btree_partition_p3 USING BTREE (id) WHERE id > 500;
+CREATE INDEX team_idx_global ON tb_btree_partition USING BTREE (id, name);
+CREATE INDEX exp_idx_global ON tb_btree_partition USING BTREE ((id + 1));
+CREATE INDEX team_idx_p1 ON tb_btree_partition_p1 USING BTREE (id, name);
+CREATE INDEX team_idx_p2 ON tb_btree_partition_p2 USING BTREE (id, name);
+CREATE INDEX team_idx_p3 ON tb_btree_partition_p3 USING BTREE (id, name);
+CREATE INDEX exp_idx_p1 ON tb_btree_partition_p1 USING BTREE ((id + 1));
+CREATE INDEX exp_idx_p2 ON tb_btree_partition_p2 USING BTREE ((id + 1));
+CREATE INDEX exp_idx_p3 ON tb_btree_partition_p3 USING BTREE ((id + 1));
 
 --4.查询索引
 SET ENABLE_SEQSCAN=off;

@@ -1,10 +1,11 @@
+-- @owner: linruichao
 -- @testpoint: USING method：非tsvector类型行存索引23：success 合理报错
 --非tsvector类型行存索引
 --列存表对GIN索引支持仅限于对于tsvector类型的支持，即创建列存GIN索引入参需要为to_tsvector函数（的返回值）。此方法为GIN索引比较普遍的使用方式。
 
 --创建列存表
 DROP TABLE if EXISTS test_index_table_025 CASCADE;
-CREATE TABLE test_index_table_025(id int, body text, title text, last_mod_date date) ;
+CREATE TABLE test_index_table_025(id int, body text, title text, last_mod_date date);
 
 iNSERT INTO test_index_table_025 VALUES(1, 'China, officially the People''s Republic of China (PRC), located in Asia, is the world''s most populous state.', 'China', '2010-1-1');
 
@@ -35,6 +36,7 @@ INSERT INTO test_index_table_025 VALUES(13, 'Mexico, officially the United Mexic
 
 explain SELECT id, body, title FROM test_index_table_025 WHERE to_tsvector('english', body) @@ to_tsquery('english', 'america');
 select relname from pg_class where relname='gin_index_25';
+
 --建立gin索引
 SHOW default_text_search_config;
 drop index if exists gin_index_25;
