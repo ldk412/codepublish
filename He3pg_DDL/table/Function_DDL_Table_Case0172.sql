@@ -1,8 +1,9 @@
+-- @owner: jikang
 -- @testpoint: 创建表与触发器交互
 drop table if exists table_001;
 drop table if exists table_002;
-create table table_001(id int,name varchar2(10),sal number);
-create table table_002(id int,name varchar2(10),sal number);
+create table table_001(id int,name varchar(10),sal numeric);
+create table table_002(id int,name varchar(10),sal numeric);
 --创建触发器函数
 CREATE OR REPLACE FUNCTION tri_insert_func() RETURNS TRIGGER AS
            $$

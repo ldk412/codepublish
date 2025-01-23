@@ -1,4 +1,5 @@
--- @testpoint: drop table与if exists 结合
+-- @owner: jikang
+-- @testpoint: drop table与if exists 结合,预置数据不符合格式则报错
 drop table if exists alter_table_tb03;
 create table alter_table_tb03
 (
