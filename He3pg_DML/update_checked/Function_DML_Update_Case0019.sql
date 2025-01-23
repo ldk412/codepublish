@@ -1,5 +1,6 @@
 
 -- @testpoint: 测试update支持修改多个值，修改成功
+-- @owner: yuchen
 --建表1
 drop table if exists all_datatype_tbl;
 create table all_datatype_tbl(c1 integer,c2 integer,c3 integer,c4 integer,c5 integer,c6 integer,c7 integer,c8 integer,c9 integer,c10 integer,c11 integer,c12 integer,c13 integer,
@@ -20,4 +21,3 @@ select * from all_datatype_tbl;
 --删表
 drop table all_datatype_tbl;
 drop table all_datatype_tb2;
-

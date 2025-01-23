@@ -1,5 +1,6 @@
 
 -- @testpoint: 子查询中使用join,子查询返回值超过一行，合理报错
+-- @owner: yuchen
 
 --建表
 drop table if exists all_datatype_tbl;
@@ -19,8 +20,8 @@ select * from all_datatype_tbl;
 --修改数据
 update all_datatype_tbl t1 set (c_integer,c_varchar) = (select t4.c_integer c1,t5.c_varchar c2
 from all_datatype_tbl t2, all_datatype_tbl t3, all_datatype_tbl t4, all_datatype_tbl t5
-where t1.c_integer=t2.c_integer+1 and t1.c_integer=t3.c_integer);
+where t1.c_integer=t2.c_integer+2 and t1.c_integer=t3.c_integer
+limit 1);
 select * from all_datatype_tbl order by 1;
 --删表
 drop table if exists all_datatype_tbl;
-

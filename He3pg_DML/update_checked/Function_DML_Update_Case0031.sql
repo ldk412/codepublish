@@ -1,15 +1,31 @@
 
+-- @testpoint: update order by使用，报错
+-- @owner: yuchen
 
--- @testpoint: update表的数据，添加*，成功
---建表
-drop table if exists t_update01;
-create table t_update01(id int,name varchar(10));
---插入数据
-insert into t_update01 values(1,'hello'),(2,'world'),(3,'hello1');
---修改数据
-update t_update01 * set id = id + 1;
-update t_update01 * as t set t.name = upper(name);
---查询
-select * from t_update01;
---删表
-drop table t_update01;
+--step1:建表并插入数据;expect:成功
+drop table if exists t_update_0033_01;
+create table t_update_0033_01(a int primary key,b int);
+insert into t_update_0033_01 values(1,1);
+insert into t_update_0033_01 values(2,2);
+insert into t_update_0033_01 values(3,3);
+insert into t_update_0033_01 values(4,4);
+
+--step2:update order by结合使用;expect:报错
+update t_update_0033_01 set a = a+1 order by a desc;
+select * from t_update_0033_01;
+
+--step3:建表并插入数据;expect:成功
+drop table if exists t_update_0033_02;
+create table t_update_0033_02(a int primary key,b int);
+insert into t_update_0033_02 values(1,1);
+insert into t_update_0033_02 values(2,2);
+insert into t_update_0033_02 values(3,3);
+insert into t_update_0033_02 values(4,4);
+
+--step4:update order by结合limit使用，报错
+update t_update_0033_02 set a = a+1 order by a desc limit 10;
+select * from t_update_0033_02;
+
+--step5:清理环境;expect:成功
+drop table if exists t_update_0033_01;
+drop table if exists t_update_0033_02;

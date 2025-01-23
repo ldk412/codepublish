@@ -1,4 +1,5 @@
 -- @testpoint: update语句中子查询为嵌套查询，与union结合，成功
+-- @owner: yuchen
 
 --建表并插入数据
 drop table if exists all_datatype_tbl;

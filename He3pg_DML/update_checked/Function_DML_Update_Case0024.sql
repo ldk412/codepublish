@@ -1,17 +1,14 @@
 
 
--- @testpoint: 更新列存表数据后，使用vacuum full清理
+-- @testpoint: 修改的表名不存在，合理报错
+-- @owner: yuchen
 --建表
-drop table if exists all_datatype_tbl;
-create table all_datatype_tbl(c_integer integer, c_varchar varchar(50)) with(orientation = column);
+drop table if exists test_update002;
+create table test_update002(c_integer integer, c_varchar varchar(50));
 --插入数据
-insert into all_datatype_tbl values(1,'aaaaa');
-insert into all_datatype_tbl values(2,'bbbbb');
---查看表大小
-select pg_size_pretty(pg_relation_size('all_datatype_tbl'));
---修改数据
-update all_datatype_tbl set c_varchar = 'new_a' where c_integer = 1;
---使用vacuum
-vacuum full all_datatype_tbl;
+insert into test_update002 values(1,'aaaaa');
+insert into test_update002 values(2,'bbbbb');
+--修改数据,报错
+update test_update002_new set c_varchar = 'new_a' where c_integer = 1;
 --删表
-drop table all_datatype_tbl;
+drop table test_update002;

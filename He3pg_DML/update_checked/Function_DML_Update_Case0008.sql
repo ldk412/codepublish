@@ -1,5 +1,6 @@
 
 -- @testpoint: 修改字段值，字段与值的数据类型不匹配，合理报错
+-- @owner: yuchen
 
 --建表
 drop table if exists all_datatype_tbl;

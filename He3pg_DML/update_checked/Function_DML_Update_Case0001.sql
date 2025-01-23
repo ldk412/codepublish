@@ -1,4 +1,5 @@
 -- @testpoint: update语句中，使用子查询与union结合，合理报错
+-- @owner: yuchen
 
 --建表1
 drop table if exists all_datatype_tbl;

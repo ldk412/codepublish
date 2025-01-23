@@ -1,4 +1,5 @@
 -- @testpoint: 更新的列重复，合理报错
+-- @owner: yuchen
 
 --建表
 drop table if exists all_datatype_tbl;

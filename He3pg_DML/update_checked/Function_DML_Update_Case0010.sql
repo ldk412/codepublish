@@ -1,5 +1,6 @@
 
 -- @testpoint: update语句中的子查询中使用distinct参数
+-- @owner: yuchen
 
 --建表
 drop table if exists all_datatype_tbl;
@@ -21,9 +22,3 @@ update all_datatype_tbl t1 set (c_integer,c_varchar) = (select distinct c_intege
 select * from all_datatype_tbl order by 1;
 --删表
 drop table all_datatype_tbl;
-
-
-
-
-
-
