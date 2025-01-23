@@ -1,4 +1,5 @@
 -- @testpoint: 插入数据类型系统无法进行转换，合理报错
+-- @owner: fanfada
 --建表
 drop table if exists t_insert;
 create table t_insert(c_insert1 char(20),c_insert2 bit varying(10));

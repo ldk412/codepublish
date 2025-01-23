@@ -1,4 +1,5 @@
 -- @testpoint: 验证hash-range二级分区表explain显示的分区索引和创建表时的索引一致
+-- @owner: fanfada
 
 --step1:创建hash-range二级分区表;expect:创建成功
 drop table if exists t_dml_explain_0086;

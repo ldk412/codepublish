@@ -1,4 +1,5 @@
 -- @testpoint: 两表联合查询,左连接的表中包含distinct字段
+-- @owner: fanfada
 
 --step1:创建表并在表内插入数据;expect:成功
 drop table if exists t_select_0008_01;

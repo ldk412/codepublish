@@ -1,4 +1,5 @@
 -- @testpoint: 插入数据，列有重复的情况，合理报错
+-- @owner: fanfada
 
 --建表
 drop table if exists zsharding_tbl;

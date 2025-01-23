@@ -1,4 +1,5 @@
 --  @testpoint:delete语法中，使用using子句
+-- @owner: fanfada
 --建表
 drop table if exists t_delete02;
 create table t_delete02(id int,name varchar(10));

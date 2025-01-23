@@ -1,4 +1,5 @@
 -- @testpoint: 插入数据,使用insert..returning子句
+-- @owner: fanfada
 --建表
 drop table if exists t_insert02;
 create table t_insert02(id int,name varchar(10));
@@ -10,4 +11,3 @@ insert into t_insert02 values (3,'小明') returning id;
 insert into t_insert02 values (4,'小明') returning id,name;
 --删表
 drop table if exists t_insert02;
-

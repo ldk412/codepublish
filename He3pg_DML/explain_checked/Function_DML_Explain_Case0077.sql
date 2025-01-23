@@ -1,4 +1,5 @@
 -- @testpoint: 验证哈希分区表explain显示的分区索引和创建表时的索引一致
+-- @owner: fanfada
 
 
 --step1:创建哈希分区表;expect:创建成功

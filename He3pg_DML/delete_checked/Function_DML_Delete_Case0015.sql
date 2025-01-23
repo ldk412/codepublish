@@ -1,4 +1,5 @@
 -- @testpoint: 删除表数据，目标表名有模式修饰，部分测试点合理报错
+-- @owner: fanfada
 
 --创建schema
 drop schema if exists test_schema cascade;

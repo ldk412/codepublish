@@ -1,4 +1,5 @@
 -- @testpoint: 插入数据，数据类型不兼容，合理报错
+-- @owner: fanfada
 
 --建表
 drop table if exists zsharding_tbl;
@@ -36,4 +37,3 @@ insert into zsharding_tbl(c_id, c_integer) values (2, 123),  (3, 'abc');
 select * from zsharding_tbl order by 1;
 --删表
 drop table if exists zsharding_tbl;
-

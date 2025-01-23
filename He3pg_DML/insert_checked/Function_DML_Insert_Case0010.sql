@@ -1,4 +1,5 @@
 -- @testpoint: 指定列名，在一条insert语句中插入两列数据
+-- @owner: fanfada
 
 --建表
 drop table if exists zsharding_tbl;
@@ -38,5 +39,3 @@ select * from zsharding_tbl_p20240122 order by 1;
 
 --删表
 drop table if exists zsharding_tbl;
-
-

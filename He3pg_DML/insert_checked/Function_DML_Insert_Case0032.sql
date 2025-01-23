@@ -1,4 +1,5 @@
 -- @testpoint: 插入数据，字段值包含单引号，未转义，合理报错
+-- @owner: fanfada
 --建表
 drop table if exists COMPANY;
 CREATE TABLE COMPANY(

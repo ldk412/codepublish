@@ -1,4 +1,5 @@
 -- @testpoint: 插入数值类型，唯一约束列数据重复，合理报错
+-- @owner: fanfada
 
 --建表
 DROP TABLE if exists t_uint32;
@@ -12,4 +13,3 @@ insert into t_uint32 values(1, 10);
 insert  into t_uint32 values(2, 10);
 --删表
 DROP TABLE if exists t_uint32 cascade;
-

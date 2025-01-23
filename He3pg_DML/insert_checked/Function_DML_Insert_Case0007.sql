@@ -1,4 +1,5 @@
 -- @testpoint: 插入数据，数据类型为时间间隔类型,违法唯一约束，合理报错
+-- @owner: fanfada
 
 --建表，指定一列是时间间隔型
 DROP TABLE if exists PFA_dsitvl;
@@ -26,5 +27,3 @@ INSERT INTO PFA_dsitvl VALUES(3, '');
 INSERT INTO PFA_dsitvl VALUES(3, '');
 --删表
 DROP TABLE if exists PFA_dsitvl cascade;
-
-

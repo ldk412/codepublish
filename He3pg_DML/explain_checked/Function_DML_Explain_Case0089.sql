@@ -1,4 +1,5 @@
 -- @testpoint: 修改query_dop，explain performance prepare smp计划,执行成功,不发生core
+-- @owner: fanfada
 
 --step1:创建表并插入数据,插入数据 expect:成功
 create table t_explain_test_0089(col1 int, col2 int);

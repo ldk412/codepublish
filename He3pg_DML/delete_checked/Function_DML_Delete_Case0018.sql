@@ -1,4 +1,5 @@
 --  @testpoint:删除临时表数据
+-- @owner: fanfada
 --创建临时表
 create temp table tmp_test1 (id int,name varchar(20));
 insert into tmp_test1 values(1,'李丽'),(2,'李小丽');

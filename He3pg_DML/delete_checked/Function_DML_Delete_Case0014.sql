@@ -1,4 +1,5 @@
 --  @testpoint:删除表数据，where后子句不满足条件，删除0行
+-- @owner: fanfada
 drop table if exists t_delete03;
 create table t_delete03(id int,name varchar(10));
 --插入数据

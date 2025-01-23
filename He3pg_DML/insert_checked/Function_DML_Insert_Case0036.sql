@@ -1,4 +1,5 @@
 -- @testpoint: 插入数据，指定default选项
+-- @owner: fanfada
 --建表
 drop table if exists t_insert001;
 create table t_insert001(c_insert1 char(20),c_insert2 bit varying(10));
