@@ -33,7 +33,6 @@ DROP POLICY IF EXISTS all_data_rls ON all_data;
 CREATE POLICY all_data_rls ON all_data USING (role = CURRENT_USER);
 
 -- 同一个数据表上创建相同行访问控制策略名称，合理报错
--- PostgreSQL 会报错，因为不允许在同一个表上创建同名的策略
 CREATE POLICY all_data_rls ON all_data USING (role = CURRENT_USER);
 
 -- 删除行访问控制策略
