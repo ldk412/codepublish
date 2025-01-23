@@ -1,10 +1,14 @@
+-- @owner: linruichao
 -- @testpoint:  create index:模式名为63位：success
+
 --建模式63位
 drop schema if exists testschema01234567890123456789012345678901234567890123456789012 cascade;
 create schema testschema01234567890123456789012345678901234567890123456789012;
+
 --建表
 drop table if exists testschema01234567890123456789012345678901234567890123456789012.test_index_schema_02;
 create table testschema01234567890123456789012345678901234567890123456789012.test_index_schema_02(id int);
+
 --插数据
 DO $$
     BEGIN
@@ -15,11 +19,11 @@ DO $$
 $$;
 /
 explain select * from testschema01234567890123456789012345678901234567890123456789012.test_index_schema_02 where id = 1;
+
 --建索引
 drop index if exists testschema01234567890123456789012345678901234567890123456789012.schema_index_02;
 create index schema_index_02 on testschema01234567890123456789012345678901234567890123456789012.test_index_schema_02(id);
 explain select * from testschema01234567890123456789012345678901234567890123456789012.test_index_schema_02 where id = 999;
-
 SELECT indexname, indexdef FROM pg_indexes WHERE tablename = 'test_index_schema_02';
 
 --清理数据

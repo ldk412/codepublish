@@ -1,4 +1,5 @@
--- @testpoint: 函数参数名由数字，字母，特殊符号组成
+-- @owner: lvweijie
+-- @testpoint: 函数参数名由数字，字母，特殊符号组成; 成功创建
 drop function if exists d_test1("arg_test1*#" integer, "arg_test2*#" integer);
 CREATE FUNCTION d_test1("arg_test1*#" integer, "arg_test2*#" integer) RETURNS integer
     AS 'select $1 + $2;'

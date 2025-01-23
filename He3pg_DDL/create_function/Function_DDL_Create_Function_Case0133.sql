@@ -1,4 +1,5 @@
---  @testpoint:创建函数指定参数模式是IN，proargtypes字段显示参数的数据类型
+-- @testpoint:创建函数指定参数模式是IN，proargtypes字段显示参数的数据类型;成功创建
+-- @owner: lvweijie
 drop FUNCTION if EXISTS w_testfund;
 CREATE FUNCTION w_testfund (c_int IN int )  RETURNS int  AS $$
         BEGIN

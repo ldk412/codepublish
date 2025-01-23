@@ -1,4 +1,5 @@
---  @testpoint:创建函数，指定函数的执行模式是not fenced,报错
+-- @testpoint:创建函数，指定函数的执行模式是not fenced,合理报错
+-- @owner: lvweijie
 drop FUNCTION if EXISTS u_testfun0(c_int int);
 CREATE FUNCTION u_testfun0 (c_int int) RETURNS int  AS $$
         BEGIN

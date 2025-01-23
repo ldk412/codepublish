@@ -1,4 +1,4 @@
--- @owner：chenyingrui
+-- @owner chenyingrui
 -- @testpoint: 创建不存在用户
 
 --step1:create user 创建不存在用户;expect:成功

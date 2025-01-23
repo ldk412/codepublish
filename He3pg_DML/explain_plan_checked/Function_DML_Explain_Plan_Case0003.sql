@@ -1,4 +1,5 @@
 -- @testpoint: explain plan语句结合exist子查询使用
+-- @owner: fanfada
 --建表
 drop table if exists explain_t1;
 drop table if exists explain_t2;

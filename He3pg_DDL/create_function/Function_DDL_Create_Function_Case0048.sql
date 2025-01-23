@@ -1,4 +1,5 @@
---  @testpoint:只有一个参数，指定参数模式是IN
+-- @testpoint:只有一个参数，指定参数模式是IN;成功创建
+-- @owner: lvweijie
     DROP FUNCTION if EXISTS g_testfun1 (i  IN integer);
     CREATE  FUNCTION g_testfun1 (i IN integer) RETURNS integer AS $$
         BEGIN

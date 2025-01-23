@@ -1,11 +1,32 @@
+-- @owner: linruichao
 -- @testpoint: column_name：行存普通表各数据类型1列：合理报错
 DROP TABLE if EXISTS test_index_table_056 CASCADE;
-create table test_index_table_056(name1 TINYINT,name2 BIGINT,
-name3 NUMERIC,name4 SMALLSERIAL,name5 SERIAL,name6 BIGSERIAL,name7 FLOAT,
-name8 BINARY_DOUBLE,name9 DEC,name10 BOOLEAN,name12 CHAR,name13 CLOB,
-name14 TEXT,name15 BLOB,name16 RAW,name17 BYTEA,name18 DATE,name19 INTERVAL,
-name20 reltime,name21 cidr,name22 bit,name23 tsvector,name24 tsquery
+CREATE TABLE test_index_table_056 (
+  name1 SMALLINT,
+  name2 BIGINT,
+  name3 NUMERIC,
+  name4 SMALLSERIAL,
+  name5 SERIAL,
+  name6 BIGSERIAL,
+  name7 FLOAT,
+  name8 DOUBLE PRECISION,
+  name9 DEC,
+  name10 BOOLEAN,
+  name12 CHAR,
+  name13 TEXT,
+  name14 TEXT,
+  name15 BYTEA,
+  name16 BYTEA,
+  name17 BYTEA,
+  name18 DATE,
+  name19 INTERVAL,
+  name20 TIMESTAMP,
+  name21 CIDR,
+  name22 BIT,
+  name23 TSVECTOR,
+  name24 TSQUERY
 );
+
 --建索引 btree
 drop index if exists index_056_01,index_056_02,index_056_03,index_056_04,index_056_05;
 drop index if exists index_056_06,index_056_07,index_056_08,index_056_09,index_056_10;

@@ -1,3 +1,4 @@
+-- @owner: jikang
 -- @testpoint: alter table在default NULL default '' default 普通值 时core
 -- @testpoint: alter table references_clause (default null)
 drop table if exists al_table_1;

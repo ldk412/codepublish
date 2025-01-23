@@ -1,3 +1,4 @@
+-- @owner: linruichao
 -- @testpoint:  先建索引再insert3W数据
 
 --建普通表
@@ -8,13 +9,14 @@ drop index if exists index_183_01;
 create index index_183_01 on test_index_table_183(c_char2000,c_varchar1900);
 select relname from pg_class where relname like 'index_183_%';
 
-
-begin
-    for i in 0..30000 loop
+DO $$
+DECLARE
+    i INT;
+BEGIN
+    FOR i IN 0..30000 LOOP
         insert into test_index_table_183 values(i,i);
-    end loop;
-end;
-/
+    END LOOP;
+END $$;
 
 explain select * from test_index_table_183 where c_char2000 = '50' group by c_char2000,c_varchar1900;
 

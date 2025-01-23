@@ -1,4 +1,5 @@
---  @testpoint:package函数和非package函数进行替换，合理报错
+-- @testpoint:package函数和非package函数进行替换，合理报错
+-- @owner: lvweijie
 drop FUNCTION if EXISTS  package_func_overload3;
 --创建重载函数
 create function  package_func_overload3(col int, col2  int)

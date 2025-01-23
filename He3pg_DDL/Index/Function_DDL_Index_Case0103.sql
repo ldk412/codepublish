@@ -1,33 +1,38 @@
+-- @owner: linruichao
 -- @testpoint: where:where+子查询：不支持 合理报错
 
 DROP TABLE if EXISTS test_index_table_103 CASCADE;
 create table test_index_table_103(
-c_float1 float,
-c_int int,
-c_varchar varchar,
-c_text text
-) WITH (ORIENTATION = row) ;
+    c_float1 float,
+    c_int int,
+    c_varchar varchar,
+    c_text text
+);
 
-begin
-    for i in 0..1000 loop
-        insert into test_index_table_101 values(i,i);
-    end loop;
-end;
+DO $$
+    BEGIN
+        FOR i IN 1..1000 LOOP
+            insert into test_index_table_101 values(i,i);
+        END LOOP;
+    END;
+$$;
 /
 
 DROP TABLE if EXISTS test_index_table_103_02 CASCADE;
 create table test_index_table_103_02(
-c_float1 float,
-c_int int,
-c_varchar varchar,
-c_text text
-) WITH (ORIENTATION = row) ;
+    c_float1 float,
+    c_int int,
+    c_varchar varchar,
+    c_text text
+);
 
-begin
-    for i in 0..1000 loop
-        insert into test_index_table_101 values(i,i);
-    end loop;
-end;
+DO $$
+    BEGIN
+        FOR i IN 1..1000 LOOP
+            insert into test_index_table_101 values(i,i);
+        END LOOP;
+    END;
+$$;
 /
 
 --建索引

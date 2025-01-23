@@ -1,4 +1,5 @@
--- @testpoint: 创建函数指定参数数据类型是日期时间型
+-- @testpoint: 创建函数指定参数数据类型是日期时间型;成功创建
+-- @owner: lvweijie
 -- 删除可能存在的同名函数
 DROP FUNCTION IF EXISTS y_testfun8;
 -- 创建函数

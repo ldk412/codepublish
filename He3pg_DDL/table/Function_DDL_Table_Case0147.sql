@@ -1,3 +1,4 @@
+-- @owner: jikang
 -- @testpoint: 创建列类型是网络地址类型的表
 drop table if exists table_2;
 create table table_2(a cidr,b inet,c macaddr);

@@ -1,7 +1,8 @@
--- @testpoint: 创建列存表以及psort索引
+-- @owner: jikang
+-- @testpoint: 创建列存表以及psort索引,不支持报错正常
 drop table if exists table_2;
 DROP INDEX if exists table_index2;
-create table table_2(id int,sname char(20),course varchar(20) default 'math',score number)with (ORIENTATION=COLUMN);
+create table table_2(id int,sname char(20),course varchar(20) default 'math',score numeric);
 insert into table_2 values(1,'joe','english',123);
 insert into table_2 (id,sname,score)values(2,'jojo',124);
 insert into table_2 values(3,'jane','history',85);

@@ -1,3 +1,4 @@
+-- @owner: jikang
 -- @testpoint: 创建列类型包含多种几何类型的表
 drop table if exists table_1;
 create table table_1(a point,b lseg,c box,d path ,e circle);

@@ -1,4 +1,5 @@
---  @testpoint:创建函数，指定函数的语言的名称是SQL,函数体内使用insert语句
+-- @testpoint:创建函数，指定函数的语言的名称是SQL,函数体内使用insert语句;成功创建
+-- @owner: lvweijie
    drop table if EXISTS emp cascade;
    CREATE TABLE emp (
         name        text,

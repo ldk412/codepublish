@@ -1,4 +1,5 @@
--- @testpoint: 函数参数名测试，以汉字开头
+-- @owner: lvweijie
+-- @testpoint: 函数参数名测试，以汉字开头;创建成功
 drop function if exists t_func9( "参数1" integer, "参数2" integer);
 CREATE FUNCTION t_func9( "参数1" integer,"参数2" integer) RETURNS integer
     AS 'select $1 + $2;'

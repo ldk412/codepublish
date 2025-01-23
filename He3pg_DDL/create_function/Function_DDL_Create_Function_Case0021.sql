@@ -1,4 +1,5 @@
--- @testpoint: 函数名长度测试
+-- @owner: lvweijie
+-- @testpoint: 函数名长度测试;成功创建
 drop function if exists "abcdefghijklmnopqrstuvwxyz1234567891234567891234567891234567891a";
 CREATE FUNCTION "abcdefghijklmnopqrstuvwxyz1234567891234567891234567891234567891a"(integer, integer) RETURNS integer
     AS 'select $1 + $2;'

@@ -1,4 +1,4 @@
--- @owner：chenyingrui
+-- @owner chenyingrui
 -- @testpoint: create user 创建密码失效账户，修改密码后正常
 
 --step1:create user 创建密码失效账户;expect修改密码后正常

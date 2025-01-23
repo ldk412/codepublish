@@ -1,5 +1,5 @@
-
--- @testpoint: drop约束
+-- @owner: lvweijie
+-- @testpoint: drop约束;创建成功
 drop table if exists Persons;
 create table Persons ( Id_P int not null, LastName varchar(255) not null,
  FirstName varchar(255), address varchar(255), City varchar(255) );

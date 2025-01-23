@@ -1,4 +1,5 @@
---  @testpoint:创建函数时省略CALLED ON NULL INPUT
+-- @testpoint:创建函数时省略CALLED ON NULL INPUT;成功创建
+-- @owner: lvweijie
 drop FUNCTION if EXISTS v_testfun1(c_int int);
 CREATE FUNCTION v_testfun1 (c_int int) RETURNS int  AS $$
         BEGIN

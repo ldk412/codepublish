@@ -1,3 +1,4 @@
+-- @owner: jikang
 -- @testpoint: 创建带普通索引的表
 
 drop table if exists table_t1;

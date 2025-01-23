@@ -1,15 +1,17 @@
+-- @owner: linruichao
 -- @testpoint: 创建基于多个字段的表达式索引
 
 --1.创建表插入数据
 create table t_tb(num1 int, num2 int);
 insert into t_tb values(generate_series(1,1000), generate_series(1000,2000));
 --2.创建函数
-create function func_multi(num1 int, num2 int) return int
-IMMUTABLE
-as
-begin
-return num1*num2;
-end;
+CREATE OR REPLACE FUNCTION func_multi(num1 INT, num2 INT)
+    RETURNS INT
+AS $$
+BEGIN
+    RETURN num1 * num2;
+END;
+$$ LANGUAGE plpgsql IMMUTABLE;
 /
 --3.创建索引
 drop index if exists idx;

@@ -1,4 +1,5 @@
--- @testpoint: truncate table
+-- @owner: jikang
+-- @testpoint: truncate table,预置数据不符合格式则报错
 drop table if exists alter_table_tb08;
 create table alter_table_tb08
 (

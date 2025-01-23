@@ -1,7 +1,10 @@
--- @testpoint: 部分索引：行存表创建部分索引（psort）：合理报错
+-- @owner: linruichao
+-- @testpoint: 部分索引：行存表创建部分索引
+
 --建表
 drop table if exists test_index_table_044 cascade;
-create table test_index_table_044(id int, body text, title text, last_mod_date date) with (ORIENTATION = row);
+create table test_index_table_044(id int, body text, title text, last_mod_date date);
+
 --插入数据
 INSERT INTO test_index_table_044 VALUES(1, 'China, officially the People''s Republic of China (PRC), located in Asia, is the world''s most populous state.', 'China', '2010-1-1');
 INSERT INTO test_index_table_044 VALUES(2, 'America is a rock band, formed in England in 1970 by multi-instrumentalists Dewey Bunnell, Dan Peek, and Gerry Beckley.', 'America', '2010-1-1');
@@ -18,6 +21,7 @@ INSERT INTO test_index_table_044 VALUES(12, 'Canada is a country in the northern
 INSERT INTO test_index_table_044 VALUES(13, 'Mexico, officially the United Mexican States, is a federal republic in the southern part of North America.', 'Mexico', '2010-1-1');
 
 EXPLAIN SELECT id, body, title FROM test_index_table_044 WHERE id=9;
+
 --查看参数，设置索引
 --GUC参数default_text_search_config指定了默认的文本搜索配置
 SHOW default_text_search_config;
@@ -27,6 +31,7 @@ CREATE INDEX index_044 ON test_index_table_044(id) where id>5;
 select relname from pg_class where relname='index_044';
 
 EXPLAIN SELECT id, body, title FROM test_index_table_044 WHERE id=9;
+
 --清理数据
 drop index if exists index_044;
 DROP TABLE if EXISTS test_index_table_044 CASCADE;

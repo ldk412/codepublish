@@ -1,15 +1,18 @@
---  @testpoint: insert3W数据再建索引
+-- @owner: linruichao
+-- @testpoint: insert3W数据再建索引
 
 --建普通表
 DROP TABLE if EXISTS test_index_table_182 CASCADE;
-create table test_index_table_182(c_char2000 char(2000),c_varchar1900 varchar(1900) );
+create table test_index_table_182(c_char2000 char(2000),c_varchar1900 varchar(1900));
 
-begin
-    for i in 0..30000 loop
+DO $$
+DECLARE
+    i INT;
+BEGIN
+    FOR i IN 0..30000 LOOP
         insert into test_index_table_182 values(i,i);
-    end loop;
-end;
-/
+    END LOOP;
+END $$;
 
 drop index if exists index_182_01;
 create index index_182_01 on test_index_table_182(c_char2000,c_varchar1900);

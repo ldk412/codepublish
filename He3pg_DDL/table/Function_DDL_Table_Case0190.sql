@@ -1,4 +1,5 @@
--- @testpoint: drop table RESTRICT删除，有依赖对象时合理报错
+-- @owner: jikang
+-- @testpoint: drop table RESTRICT删除，有依赖对象时合理报错,预置数据不符合格式则报错
 drop table if exists alter_table_tb02;
 create table alter_table_tb02
 (

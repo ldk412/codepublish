@@ -1,3 +1,4 @@
+-- @owner: linruichao
 -- @testpoint: drop index concurrently 不支持事务内 合理报错
 
 -- create table

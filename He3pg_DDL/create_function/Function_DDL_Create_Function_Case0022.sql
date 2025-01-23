@@ -1,4 +1,5 @@
---  @testpoint:省略函数的参数名
+-- @owner: lvweijie
+-- @testpoint:省略函数的参数名;成功创建
 drop function if exists fun_test2(int1, int2);
 CREATE FUNCTION fun_test2(int1 integer, int2 integer) RETURNS double precision
     AS 'select $1 + $2;'

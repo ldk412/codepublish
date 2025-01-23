@@ -1,17 +1,18 @@
---  @testpoint: column_name：列存临时表常用数据类型3列：successs
+-- @owner: linruichao
+-- @testpoint: column_name：列存临时表常用数据类型3列：successs
 DROP TABLE if EXISTS test_index_table_066 CASCADE;
-create TEMPORARY table test_index_table_066(
-c_int INTEGER,
-c_numeric NUMERIC,
-c_float FLOAT,
-c_money money,
-c_boolean BOOLEAN,
-c_char CHAR,
-c_varchar VARCHAR,
-c_clob CLOB,
-c_text TEXT,
-c_date DATE
-) WITH (ORIENTATION = column);
+CREATE TABLE test_index_table_066 (
+  c_int INTEGER,
+  c_numeric NUMERIC,
+  c_float FLOAT,
+  c_money MONEY,
+  c_boolean BOOLEAN,
+  c_char CHAR,
+  c_varchar VARCHAR,
+  c_text TEXT,
+  c_date DATE
+);
+
 
 --建psort索引
 drop index if exists index_066_01;
@@ -78,12 +79,10 @@ drop index if exists index_066_10;
 
 create index index_066_01 on test_index_table_066 using gin(to_tsvector('english', c_int),to_tsvector('english', c_numeric),to_tsvector('english', c_float));
 create index index_066_02 on test_index_table_066 using gin(to_tsvector('english', c_float),to_tsvector('english', c_varchar),to_tsvector('english', c_char));
-create index index_066_03 on test_index_table_066 using gin(to_tsvector('english', c_clob),to_tsvector('english', c_numeric),to_tsvector('english', c_date));
-create index index_066_06 on test_index_table_066 using gin(to_tsvector('english', c_int),to_tsvector('english', c_clob),to_tsvector('english', c_date));
-create index index_066_07 on test_index_table_066 using gin(to_tsvector('english', c_clob),to_tsvector('english', c_numeric),to_tsvector('english', c_date));
 create index index_066_08 on test_index_table_066 using gin(to_tsvector('english', c_date),to_tsvector('english', c_numeric),to_tsvector('english', c_float));
 
 select relname from pg_class where relname like 'index_066_%' order by relname;
+
 --清理环境
 drop index if exists index_066_01;
 drop index if exists index_066_02;

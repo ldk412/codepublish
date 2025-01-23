@@ -1,4 +1,5 @@
---  @testpoint: 修改索引字段类型和长度查看索引
+-- @owner: linruichao
+-- @testpoint: 修改索引字段类型和长度查看索引
 
 --建普通表
 DROP TABLE if EXISTS test_index_table_187 CASCADE;
@@ -11,10 +12,10 @@ select relname from pg_class where relname like 'index_187_%';
 explain select * from test_index_table_187 where c_int >= 50 group by c_int;
 
 --修改索引列类型
-alter table test_index_table_187 modify c_int varchar;
+alter table test_index_table_187 alter column c_int type int;
 explain select * from test_index_table_187 where c_int >= 50 group by c_int;
 explain select * from test_index_table_187 where c_int = '50' group by c_int;
-alter table test_index_table_187 modify c_int varchar(3900);
+alter table test_index_table_187 alter column c_int type varchar(3900);
 explain select * from test_index_table_187 where c_int = '3000' group by c_int;
 
 --清理环境

@@ -1,167 +1,154 @@
+-- @owner: linruichao
 -- @testpoint: opclass:操作符类:列存,合理报错
 
 --建表：列存
 DROP TABLE if EXISTS tb2 CASCADE;
-create table tb2(
-c_int int,
-c_float float4,
-c_smalldatetime smalldatetime,
-c_cidr cidr,
-c_time time,
-c_text text,
-c_clob clob,
-c_timestamp timestamp,
-c_numeric numeric,
-c_varchar varchar,
-c_bytea bytea,
-c_bool bool,
-c_money money,
-c_date date,
-c_inet inet
-) with (orientation = column);
+CREATE TABLE tb2 (
+     c_int INT,
+     c_float FLOAT4,
+     c_timestamp TIMESTAMP,
+     c_cidr CIDR,
+     c_time TIME,
+     c_text TEXT,
+     c_clob TEXT,
+     c_numeric NUMERIC,
+     c_varchar VARCHAR,
+     c_bytea BYTEA,
+     c_bool BOOL,
+     c_money NUMERIC,
+     c_date DATE,
+     c_inet INET
+);
 
 --建索引指定操作符簇
-create index idx_01 on tb2 using psort(c_int int4_ops) ;
-create index idx_02 on tb2 using psort(c_float float4_ops) ;
-create index idx_03 on tb2 using psort(c_smalldatetime smalldatetime_ops) ;
-create index idx_04 on tb2 using psort(c_cidr cidr_ops) ;
-create index idx_05 on tb2 using psort(c_time time_ops) ;
-create index idx_06 on tb2 using psort(c_text text_ops) ;
-create index idx_07 on tb2 using psort(c_timestamp timestamp_ops) ;
-create index idx_08 on tb2 using psort(c_numeric numeric_ops) ;
-create index idx_09 on tb2 using psort(c_varchar varchar_ops) ;
-create index idx_10 on tb2 using psort(c_bytea bytea_ops) ;
-create index idx_11 on tb2 using psort(c_bool bool_ops) ;
-create index idx_12 on tb2 using psort(c_money money_ops) ;
-create index idx_14 on tb2 using psort(c_inet inet_ops) ;
-select relname from pg_class where relname like 'idx_%' order by relname;
-
---建索引指定操作符簇
-create index idx_16 on tb2 using btree(c_int int4_ops) ;
-create index idx_17 on tb2 using btree(c_float float4_ops) ;
-create index idx_18 on tb2 using btree(c_smalldatetime smalldatetime_ops) ;
-create index idx_19 on tb2 using btree(c_cidr cidr_ops) ;
-create index idx_20 on tb2 using btree(c_time time_ops) ;
-create index idx_21 on tb2 using btree(c_text text_ops) ;
-create index idx_22 on tb2 using btree(c_timestamp timestamp_ops) ;
-create index idx_23 on tb2 using btree(c_numeric numeric_ops) ;
-create index idx_24 on tb2 using btree(c_varchar varchar_ops) ;
-create index idx_25 on tb2 using btree(c_bytea bytea_ops) ;
-create index idx_26 on tb2 using btree(c_bool bool_ops) ;
-create index idx_27 on tb2 using btree(c_money money_ops) ;
-create index idx_29 on tb2 using btree(c_inet inet_ops) ;
-select relname from pg_class where relname like 'idx_%' order by relname;
-
+CREATE INDEX idx_01 ON tb2 USING BTREE (c_int int4_ops);
+CREATE INDEX idx_02 ON tb2 USING BTREE (c_float float4_ops);
+CREATE INDEX idx_03 ON tb2 USING BTREE (c_timestamp timestamp_ops);
+CREATE INDEX idx_04 ON tb2 USING BTREE (c_cidr cidr_ops);
+CREATE INDEX idx_05 ON tb2 USING BTREE (c_time time_ops);
+CREATE INDEX idx_06 ON tb2 USING BTREE (c_text text_ops);
+CREATE INDEX idx_07 ON tb2 USING BTREE (c_timestamp timestamp_ops);
+CREATE INDEX idx_08 ON tb2 USING BTREE (c_numeric numeric_ops);
+CREATE INDEX idx_09 ON tb2 USING BTREE (c_varchar varchar_ops);
+CREATE INDEX idx_10 ON tb2 USING BTREE (c_bytea bytea_ops);
+CREATE INDEX idx_11 ON tb2 USING BTREE (c_bool bool_ops);
+CREATE INDEX idx_12 ON tb2 USING BTREE (c_money numeric_ops);
+CREATE INDEX idx_14 ON tb2 USING BTREE (c_inet inet_ops);
+SELECT relname FROM pg_class WHERE relname LIKE 'idx_%' ORDER BY relname;
 
 --建表：列存临时表
 DROP TABLE if EXISTS tb2 CASCADE;
-create temporary table tb2(
-c_int int,
-c_float float4,
-c_smalldatetime smalldatetime,
-c_cidr cidr,
-c_time time,
-c_text text,
-c_clob clob,
-c_timestamp timestamp,
-c_numeric numeric,
-c_varchar varchar,
-c_bytea bytea,
-c_bool bool,
-c_money money,
-c_date date,
-c_inet inet
-) with (orientation = column);
+CREATE TEMPORARY TABLE tb2 (
+   c_int INT,
+   c_float FLOAT4,
+   c_smalldatetime TIMESTAMP,
+   c_cidr CIDR,
+   c_time TIME,
+   c_text TEXT,
+   c_clob TEXT,
+   c_timestamp TIMESTAMP,
+   c_numeric NUMERIC,
+   c_varchar VARCHAR,
+   c_bytea BYTEA,
+   c_bool BOOL,
+   c_money MONEY,
+   c_date DATE,
+   c_inet INET
+);
 
 --建索引指定操作符簇
-create index idx_01 on tb2 using psort(c_int int4_ops) ;
-create index idx_02 on tb2 using psort(c_float float4_ops) ;
-create index idx_03 on tb2 using psort(c_smalldatetime smalldatetime_ops) ;
-create index idx_04 on tb2 using psort(c_cidr cidr_ops) ;
-create index idx_05 on tb2 using psort(c_time time_ops) ;
-create index idx_06 on tb2 using psort(c_text text_ops) ;
-create index idx_07 on tb2 using psort(c_timestamp timestamp_ops) ;
-create index idx_08 on tb2 using psort(c_numeric numeric_ops) ;
-create index idx_09 on tb2 using psort(c_varchar varchar_ops) ;
-create index idx_10 on tb2 using psort(c_bytea bytea_ops) ;
-create index idx_11 on tb2 using psort(c_bool bool_ops) ;
-create index idx_12 on tb2 using psort(c_money money_ops) ;
-create index idx_14 on tb2 using psort(c_inet inet_ops) ;
-select relname from pg_class where relname like 'idx_%' order by relname;
-
---建索引指定操作符簇
-create index idx_16 on tb2 using btree(c_int int4_ops) ;
-create index idx_17 on tb2 using btree(c_float float4_ops) ;
-create index idx_18 on tb2 using btree(c_smalldatetime smalldatetime_ops) ;
-create index idx_19 on tb2 using btree(c_cidr cidr_ops) ;
-create index idx_20 on tb2 using btree(c_time time_ops) ;
-create index idx_21 on tb2 using btree(c_text text_ops) ;
-create index idx_22 on tb2 using btree(c_timestamp timestamp_ops) ;
-create index idx_23 on tb2 using btree(c_numeric numeric_ops) ;
-create index idx_24 on tb2 using btree(c_varchar varchar_ops) ;
-create index idx_25 on tb2 using btree(c_bytea bytea_ops) ;
-create index idx_26 on tb2 using btree(c_bool bool_ops) ;
-create index idx_27 on tb2 using btree(c_money money_ops) ;
-create index idx_29 on tb2 using btree(c_inet inet_ops) ;
-select relname from pg_class where relname like 'idx_%' order by relname;
+CREATE INDEX idx_16 ON tb2 USING BTREE (c_int int4_ops);
+CREATE INDEX idx_17 ON tb2 USING BTREE (c_float float4_ops);
+CREATE INDEX idx_18 ON tb2 USING BTREE (c_smalldatetime timestamp_ops);
+CREATE INDEX idx_19 ON tb2 USING BTREE (c_cidr cidr_ops);
+CREATE INDEX idx_20 ON tb2 USING BTREE (c_time time_ops);
+CREATE INDEX idx_21 ON tb2 USING BTREE (c_text text_ops);
+CREATE INDEX idx_22 ON tb2 USING BTREE (c_timestamp timestamp_ops);
+CREATE INDEX idx_23 ON tb2 USING BTREE (c_numeric numeric_ops);
+CREATE INDEX idx_24 ON tb2 USING BTREE (c_varchar varchar_ops);
+CREATE INDEX idx_25 ON tb2 USING BTREE (c_bytea bytea_ops);
+CREATE INDEX idx_26 ON tb2 USING BTREE (c_bool bool_ops);
+CREATE INDEX idx_27 ON tb2 USING BTREE (c_money money_ops);
+CREATE INDEX idx_29 ON tb2 USING BTREE (c_inet inet_ops);
 
 
 --建表：列存分区表
 DROP TABLE if EXISTS tb2 CASCADE;
-create table tb2(
-c_int int,
-c_float float4,
-c_smalldatetime smalldatetime,
-c_cidr cidr,
-c_time time,
-c_text text,
-c_clob clob,
-c_timestamp timestamp,
-c_numeric numeric,
-c_varchar varchar,
-c_bytea bytea,
-c_bool bool,
-c_money money,
-c_date date,
-c_inet inet
-) WITH (ORIENTATION = column) partition by range(c_int)(
-partition p1 values less than (100),
-partition p2 values less than (1000),
-partition p3 values less than (5000),
-partition p4 values less than (10001)
-);
+CREATE TABLE tb2 (
+     c_int INT,
+     c_float FLOAT4,
+     c_smalldatetime TIMESTAMP,  -- 使用 TIMESTAMP 替代 smalldatetime
+     c_cidr CIDR,
+     c_time TIME,
+     c_text TEXT,
+     c_clob TEXT,                -- 使用 TEXT 替代 clob
+     c_timestamp TIMESTAMP,
+     c_numeric NUMERIC,
+     c_varchar VARCHAR,
+     c_bytea BYTEA,
+     c_bool BOOL,
+     c_money MONEY,
+     c_date DATE,
+     c_inet INET
+) PARTITION BY RANGE (c_int);
+CREATE TABLE tb2_p1 PARTITION OF tb2 FOR VALUES FROM (MINVALUE) TO (100);
+CREATE TABLE tb2_p2 PARTITION OF tb2 FOR VALUES FROM (100) TO (1000);
+CREATE TABLE tb2_p3 PARTITION OF tb2 FOR VALUES FROM (1000) TO (5000);
+CREATE TABLE tb2_p4 PARTITION OF tb2 FOR VALUES FROM (5000) TO (10001);
 
 --建索引指定操作符簇
-create index idx_01 on tb2 using psort(c_int int4_ops) local;
-create index idx_02 on tb2 using psort(c_float float4_ops) local;
-create index idx_03 on tb2 using psort(c_smalldatetime smalldatetime_ops) local;
-create index idx_04 on tb2 using psort(c_cidr cidr_ops) local;
-create index idx_05 on tb2 using psort(c_time time_ops) local;
-create index idx_06 on tb2 using psort(c_text text_ops) local;
-create index idx_07 on tb2 using psort(c_timestamp timestamp_ops) local;
-create index idx_08 on tb2 using psort(c_numeric numeric_ops) local;
-create index idx_09 on tb2 using psort(c_varchar varchar_ops) local;
-create index idx_10 on tb2 using psort(c_bytea bytea_ops) local;
-create index idx_11 on tb2 using psort(c_bool bool_ops) local;
-create index idx_12 on tb2 using psort(c_money money_ops) local;
-create index idx_14 on tb2 using psort(c_inet inet_ops) local;
-select relname from pg_class where relname like 'idx_%' order by relname;
-
---建索引指定操作符簇
-create index idx_16 on tb2 using btree(c_int int4_ops) local;
-create index idx_17 on tb2 using btree(c_float float4_ops) local;
-create index idx_18 on tb2 using btree(c_smalldatetime smalldatetime_ops) local;
-create index idx_19 on tb2 using btree(c_cidr cidr_ops) local;
-create index idx_20 on tb2 using btree(c_time time_ops) local;
-create index idx_21 on tb2 using btree(c_text text_ops) local;
-create index idx_22 on tb2 using btree(c_timestamp timestamp_ops) local;
-create index idx_23 on tb2 using btree(c_numeric numeric_ops) local;
-create index idx_24 on tb2 using btree(c_varchar varchar_ops) local;
-create index idx_25 on tb2 using btree(c_bytea bytea_ops) local;
-create index idx_26 on tb2 using btree(c_bool bool_ops) local;
-create index idx_27 on tb2 using btree(c_money money_ops) local;
-create index idx_29 on tb2 using btree(c_inet inet_ops) local;
-select relname from pg_class where relname like 'idx_%' order by relname;
+CREATE INDEX idx_16_p1 ON tb2_p1 USING BTREE (c_int int4_ops);
+CREATE INDEX idx_16_p2 ON tb2_p2 USING BTREE (c_int int4_ops);
+CREATE INDEX idx_16_p3 ON tb2_p3 USING BTREE (c_int int4_ops);
+CREATE INDEX idx_16_p4 ON tb2_p4 USING BTREE (c_int int4_ops);
+CREATE INDEX idx_17_p1 ON tb2_p1 USING BTREE (c_float float4_ops);
+CREATE INDEX idx_17_p2 ON tb2_p2 USING BTREE (c_float float4_ops);
+CREATE INDEX idx_17_p3 ON tb2_p3 USING BTREE (c_float float4_ops);
+CREATE INDEX idx_17_p4 ON tb2_p4 USING BTREE (c_float float4_ops);
+CREATE INDEX idx_18_p1 ON tb2_p1 USING BTREE (c_smalldatetime timestamp_ops);
+CREATE INDEX idx_18_p2 ON tb2_p2 USING BTREE (c_smalldatetime timestamp_ops);
+CREATE INDEX idx_18_p3 ON tb2_p3 USING BTREE (c_smalldatetime timestamp_ops);
+CREATE INDEX idx_18_p4 ON tb2_p4 USING BTREE (c_smalldatetime timestamp_ops);
+CREATE INDEX idx_19_p1 ON tb2_p1 USING BTREE (c_cidr cidr_ops);
+CREATE INDEX idx_19_p2 ON tb2_p2 USING BTREE (c_cidr cidr_ops);
+CREATE INDEX idx_19_p3 ON tb2_p3 USING BTREE (c_cidr cidr_ops);
+CREATE INDEX idx_19_p4 ON tb2_p4 USING BTREE (c_cidr cidr_ops);
+CREATE INDEX idx_20_p1 ON tb2_p1 USING BTREE (c_time time_ops);
+CREATE INDEX idx_20_p2 ON tb2_p2 USING BTREE (c_time time_ops);
+CREATE INDEX idx_20_p3 ON tb2_p3 USING BTREE (c_time time_ops);
+CREATE INDEX idx_20_p4 ON tb2_p4 USING BTREE (c_time time_ops);
+CREATE INDEX idx_21_p1 ON tb2_p1 USING BTREE (c_text text_ops);
+CREATE INDEX idx_21_p2 ON tb2_p2 USING BTREE (c_text text_ops);
+CREATE INDEX idx_21_p3 ON tb2_p3 USING BTREE (c_text text_ops);
+CREATE INDEX idx_21_p4 ON tb2_p4 USING BTREE (c_text text_ops);
+CREATE INDEX idx_22_p1 ON tb2_p1 USING BTREE (c_timestamp timestamp_ops);
+CREATE INDEX idx_22_p2 ON tb2_p2 USING BTREE (c_timestamp timestamp_ops);
+CREATE INDEX idx_22_p3 ON tb2_p3 USING BTREE (c_timestamp timestamp_ops);
+CREATE INDEX idx_22_p4 ON tb2_p4 USING BTREE (c_timestamp timestamp_ops);
+CREATE INDEX idx_23_p1 ON tb2_p1 USING BTREE (c_numeric numeric_ops);
+CREATE INDEX idx_23_p2 ON tb2_p2 USING BTREE (c_numeric numeric_ops);
+CREATE INDEX idx_23_p3 ON tb2_p3 USING BTREE (c_numeric numeric_ops);
+CREATE INDEX idx_23_p4 ON tb2_p4 USING BTREE (c_numeric numeric_ops);
+CREATE INDEX idx_24_p1 ON tb2_p1 USING BTREE (c_varchar varchar_ops);
+CREATE INDEX idx_24_p2 ON tb2_p2 USING BTREE (c_varchar varchar_ops);
+CREATE INDEX idx_24_p3 ON tb2_p3 USING BTREE (c_varchar varchar_ops);
+CREATE INDEX idx_24_p4 ON tb2_p4 USING BTREE (c_varchar varchar_ops);
+CREATE INDEX idx_25_p1 ON tb2_p1 USING BTREE (c_bytea bytea_ops);
+CREATE INDEX idx_25_p2 ON tb2_p2 USING BTREE (c_bytea bytea_ops);
+CREATE INDEX idx_25_p3 ON tb2_p3 USING BTREE (c_bytea bytea_ops);
+CREATE INDEX idx_25_p4 ON tb2_p4 USING BTREE (c_bytea bytea_ops);
+CREATE INDEX idx_26_p1 ON tb2_p1 USING BTREE (c_bool bool_ops);
+CREATE INDEX idx_26_p2 ON tb2_p2 USING BTREE (c_bool bool_ops);
+CREATE INDEX idx_26_p3 ON tb2_p3 USING BTREE (c_bool bool_ops);
+CREATE INDEX idx_26_p4 ON tb2_p4 USING BTREE (c_bool bool_ops);
+CREATE INDEX idx_27_p1 ON tb2_p1 USING BTREE (c_money money_ops);
+CREATE INDEX idx_27_p2 ON tb2_p2 USING BTREE (c_money money_ops);
+CREATE INDEX idx_27_p3 ON tb2_p3 USING BTREE (c_money money_ops);
+CREATE INDEX idx_27_p4 ON tb2_p4 USING BTREE (c_money money_ops);
+CREATE INDEX idx_29_p1 ON tb2_p1 USING BTREE (c_inet inet_ops);
+CREATE INDEX idx_29_p2 ON tb2_p2 USING BTREE (c_inet inet_ops);
+CREATE INDEX idx_29_p3 ON tb2_p3 USING BTREE (c_inet inet_ops);
+CREATE INDEX idx_29_p4 ON tb2_p4 USING BTREE (c_inet inet_ops);
 
 --清理环境
 DROP TABLE if EXISTS tb2 CASCADE;

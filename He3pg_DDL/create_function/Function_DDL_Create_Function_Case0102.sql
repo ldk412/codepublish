@@ -1,4 +1,5 @@
---  @testpoint:创建函数时指定参数EXTERNAL SECURITY INVOKER
+-- @testpoint:创建函数时指定参数EXTERNAL SECURITY INVOKER;成功创建
+-- @owner: lvweijie
 drop FUNCTION if EXISTS v_testfun4(c_int int);
 CREATE FUNCTION v_testfun4 (c_int int) RETURNS int  AS $$
         BEGIN

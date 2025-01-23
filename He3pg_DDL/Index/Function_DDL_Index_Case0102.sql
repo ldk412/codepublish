@@ -1,20 +1,21 @@
+-- @owner: linruichao
 -- @testpoint: where:引用另一张表的列:合理报错
 
 DROP TABLE if EXISTS test_index_table_102 CASCADE;
 create table test_index_table_102(
-c_float1 float,
-c_int int,
-c_varchar varchar,
-c_text text
-) WITH (ORIENTATION = row) ;
+    c_float1 float,
+    c_int int,
+    c_varchar varchar,
+    c_text text
+);
 
 DROP TABLE if EXISTS test_index_table_102_02 CASCADE;
 create table test_index_table_102_02(
-c_float1 float,
-c_int int,
-c_varchar varchar,
-c_text text
-) WITH (ORIENTATION = row) ;
+    c_float1 float,
+    c_int int,
+    c_varchar varchar,
+    c_text text
+);
 
 
 --建索引

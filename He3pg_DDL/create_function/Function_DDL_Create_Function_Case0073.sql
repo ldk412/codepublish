@@ -1,4 +1,5 @@
---  @testpoint:创建函数给参数指定默认值，使用:=
+-- @testpoint:创建函数给参数指定默认值，使用:=;成功创建
+-- @owner: lvweijie
 -- 先删除可能存在的同名函数
 DROP FUNCTION IF EXISTS w_testfun5;
 -- 创建函数，为参数 c_int 指定默认值为 0

@@ -1,8 +1,8 @@
---  @testpoint: with：psort不支持FILLFACTOR
+-- @owner: linruichao
+-- @testpoint: with：psort不支持FILLFACTOR
+
 DROP TABLE if EXISTS test_index_table_093 CASCADE;
-create table test_index_table_093(
-c_float1 float
-) WITH (ORIENTATION = column) ;
+create table test_index_table_093(c_float1 float);
 
 --建psort索引:fillfactor 100
 drop index if exists index_093_01;

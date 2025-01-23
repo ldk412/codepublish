@@ -1,18 +1,22 @@
---  @testpoint: where:where+聚集表达式：不支持
+-- @owner: linruichao
+-- @testpoint: where:where+聚集表达式：不支持
+
 --Avg(),Count(),Max(),Min(),Sum()
 DROP TABLE if EXISTS test_index_table_104 CASCADE;
 create table test_index_table_104(
-c_float1 float,
-c_int int,
-c_varchar varchar,
-c_text text
-) WITH (ORIENTATION = row) ;
+    c_float1 float,
+    c_int int,
+    c_varchar varchar,
+    c_text text
+);
 
-begin
-    for i in 0..1000 loop
-       insert into test_index_table_104 values(i,i);
-    end loop;
-end;
+DO $$
+    BEGIN
+        FOR i IN 1..1000 LOOP
+            insert into test_index_table_104 values(i,i);
+        END LOOP;
+    END;
+$$;
 /
 
 --建索引

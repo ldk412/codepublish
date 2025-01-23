@@ -1,4 +1,5 @@
---  @testpoint:INOUT模式的参数用在RETURNS TABLE的函数定义中，合理报错
+-- @testpoint:INOUT模式的参数用在RETURNS TABLE的函数定义中，合理报错
+-- @owner: lvweijie
 --建表
 DROP TABLE IF EXISTS sales1;
 create table sales1(itemno integer,quantity integer,price numeric);

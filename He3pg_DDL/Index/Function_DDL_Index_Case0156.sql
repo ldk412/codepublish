@@ -1,26 +1,21 @@
---  @testpoint: DROP RESTRICT:各索引类型
+-- @owner: linruichao
+-- @testpoint: DROP RESTRICT:各索引类型
 
 --建分区表
 DROP TABLE if EXISTS test_index_table_156_01 CASCADE;
-create table test_index_table_156_01(
-c_int int
-) WITH (ORIENTATION = row) partition by range(c_int)(
-partition p1 values less than (100),
-partition p2 values less than (1000),
-partition p3 values less than (5000),
-partition p4 values less than (10001)
-);
+create table test_index_table_156_01(c_int int) partition by range(c_int);
+CREATE TABLE test_index_table_156_01_p1 PARTITION OF test_index_table_156_01 FOR VALUES FROM (MINVALUE) TO (100);
+CREATE TABLE test_index_table_156_01_p2 PARTITION OF test_index_table_156_01 FOR VALUES FROM (100) TO (1000);
+CREATE TABLE test_index_table_156_01_p3 PARTITION OF test_index_table_156_01 FOR VALUES FROM (1000) TO (5000);
+CREATE TABLE test_index_table_156_01_p4 PARTITION OF test_index_table_156_01 FOR VALUES FROM (5000) TO (10001);
 
 --建分区表
 DROP TABLE if EXISTS test_index_table_156_02 CASCADE;
-create table test_index_table_156_02(
-c_int int
-) WITH (ORIENTATION = row) partition by range(c_int)(
-partition p1 values less than (100),
-partition p2 values less than (1000),
-partition p3 values less than (5000),
-partition p4 values less than (10001)
-);
+create table test_index_table_156_02(c_int int) partition by range(c_int);
+CREATE TABLE test_index_table_156_02_p1 PARTITION OF test_index_table_156_02 FOR VALUES FROM (MINVALUE) TO (100);
+CREATE TABLE test_index_table_156_02_p2 PARTITION OF test_index_table_156_02 FOR VALUES FROM (100) TO (1000);
+CREATE TABLE test_index_table_156_02_p3 PARTITION OF test_index_table_156_02 FOR VALUES FROM (1000) TO (5000);
+CREATE TABLE test_index_table_156_02_p4 PARTITION OF test_index_table_156_02 FOR VALUES FROM (5000) TO (10001);
 
 --建索引
 create unique index index_156_01 on test_index_table_156_01(c_int);
@@ -31,9 +26,8 @@ select indexname from pg_indexes where tablename like '%test_index_table_156%' o
 alter table test_index_table_156_02 add constraint fk_01_cint foreign key (c_int) references test_index_table_156_01(c_int);
 
 --drop restrict
-drop index  index_156_01 restrict;
+drop index index_156_01 restrict;
 select indexname from pg_indexes where tablename like '%test_index_table_156%' order by indexname asc;
-
 
 --建普通表
 DROP TABLE if EXISTS test_index_table_156_01 CASCADE;

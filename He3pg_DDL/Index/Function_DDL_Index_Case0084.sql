@@ -1,15 +1,16 @@
---  @testpoint: expression：与已有函数结合使用
+-- @owner: linruichao
+-- @testpoint: expression：与已有函数结合使用
 
 DROP TABLE if EXISTS test_index_table_084 CASCADE;
-create table test_index_table_084(
-c_float1 float
-) WITH (ORIENTATION = row) ;
+create table test_index_table_084(c_float1 float);
 
-begin
-    for i in 0..10000 loop
-        insert into test_index_table_084 values(i);
-    end loop;
-end;
+DO $$
+    BEGIN
+        FOR i IN 1..10000 LOOP
+            INSERT INTO test_index_table_084 VALUES(i);
+        END LOOP;
+    END;
+$$;
 /
 
 --建btree索引:包含char_length函数

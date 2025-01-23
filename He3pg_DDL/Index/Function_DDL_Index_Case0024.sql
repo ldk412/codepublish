@@ -1,15 +1,14 @@
+-- @owner: linruichao
 -- @testpoint: USING method：非tsvector类型列存索引22：合理报错
 
 --列存表对GIN索引支持仅限于对于tsvector类型的支持，即创建列存GIN索引入参需要为to_tsvector函数（的返回值）。此方法为GIN索引比较普遍的使用方式。
 
 --创建列存表
 DROP TABLE if EXISTS test_index_table_024 CASCADE;
-CREATE TABLE test_index_table_024(id int, body text, title text, last_mod_date date) WITH (ORIENTATION = COLUMN);
+CREATE TABLE test_index_table_024(id int, body text, title text, last_mod_date date);
 
 iNSERT INTO test_index_table_024 VALUES(1, 'China, officially the People''s Republic of China (PRC), located in Asia, is the world''s most populous state.', 'China', '2010-1-1');
-
 INSERT INTO test_index_table_024 VALUES(2, 'America is a rock band, formed in England in 1970 by multi-instrumentalists Dewey Bunnell, Dan Peek, and Gerry Beckley.', 'America', '2010-1-1');
-
 INSERT INTO test_index_table_024 VALUES(3, 'England is a country that is part of the United Kingdom. It shares land borders with Scotland to the north and Wales to the west.', 'England', '2010-1-1');
 
 INSERT INTO test_index_table_024 VALUES(4, 'Australia, officially the Commonwealth of Australia, is a country comprising the mainland of the Australian continent, the island of Tasmania, and numerous smaller islands.', 'Australia', '2010-1-1');

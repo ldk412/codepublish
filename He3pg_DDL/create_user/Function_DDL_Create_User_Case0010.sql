@@ -1,4 +1,4 @@
--- @owner：chenyingrui
+-- @owner chenyingrui
 -- @testpoint: create user 创建用户具备登陆权限
 
 --step1:create user 创建用户具备登陆权限;expect成功

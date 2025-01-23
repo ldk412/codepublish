@@ -1,4 +1,5 @@
---  @testpoint:创建函数指定参数数据类型是特殊字符类型
+-- @testpoint:创建函数指定参数数据类型是特殊字符类型;成功创建
+-- @owner: lvweijie
 drop FUNCTION if EXISTS y_testfun5;
 CREATE FUNCTION y_testfun5 (c_name name,c_char "char") RETURNS name  AS $$
         BEGIN

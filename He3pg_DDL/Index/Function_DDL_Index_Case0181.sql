@@ -1,14 +1,18 @@
---  @testpoint: char+varchar：3900+3901
+-- @owner: linruichao
+-- @testpoint: char+varchar：3900+3901
 
 --建普通表
 DROP TABLE if EXISTS test_index_table_181 CASCADE;
 create table test_index_table_181(c_char2000 char(2000),c_varchar1900 varchar(1900) );
 
-begin
-    for i in 0..1000 loop
-        insert into test_index_table_181 values(i,i);
-    end loop;
-end;
+DO $$
+DECLARE
+    i INT;
+    BEGIN
+    FOR i IN 0..1000 LOOP
+            insert into test_index_table_181 values(i,i);
+    END LOOP;
+END $$;
 /
 
 drop index if exists index_181_01;

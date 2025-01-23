@@ -1,4 +1,6 @@
+-- @owner: linruichao
 -- @testpoint: USING method：行存组合gin索引30：success
+
 --建表
 DROP TABLE if EXISTS test_index_table_030 CASCADE;
 
@@ -18,8 +20,8 @@ INSERT INTO test_index_table_030 VALUES(11, 'Brazil, officially the Federative R
 INSERT INTO test_index_table_030 VALUES(12, 'Canada is a country in the northern half of North America.', 'Canada', '2010-1-1');
 INSERT INTO test_index_table_030 VALUES(13, 'Mexico, officially the United Mexican States, is a federal republic in the southern part of North America.', 'Mexico', '2010-1-1');
 
-
 explain SELECT id, body, title FROM test_index_table_030 WHERE to_tsvector('english', body) @@ to_tsquery('english', 'america');
+
 --查看参数，设置索引
 --GUC参数default_text_search_config指定了默认的文本搜索配置
 SHOW default_text_search_config;

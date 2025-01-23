@@ -1,3 +1,4 @@
+-- @owner: jikang
 -- @testpoint: 创建列类型是对象标识符类型的表，给非数值时合理报错
 drop table if exists table_2;
 create table table_2(a OID);

@@ -1,27 +1,28 @@
---  @testpoint: DCL+DML调用索引
+-- @owner: linruichao
+-- @testpoint: DCL+DML调用索引
+
 --创建表
 DROP TABLE if EXISTS test_index_table_112_01 CASCADE;
-create table test_index_table_112_01(
-c_int int
-) WITH (ORIENTATION = row) ;
-
-begin
-    for i in 0..10000 loop
-        insert into test_index_table_112_01 values(i);
-    end loop;
-end;
+create table test_index_table_112_01(c_int int);
+DO $$
+    BEGIN
+        FOR i IN 1..10000 LOOP
+            INSERT INTO test_index_table_112_01 VALUES(i);
+        END LOOP;
+    END;
+$$;
 /
+
 --创建表
 DROP TABLE if EXISTS test_index_table_112_02 CASCADE;
-create table test_index_table_112_02(
-c_int int
-) WITH (ORIENTATION = row) ;
-
-begin
-    for i in 0..10000 loop
-        insert into test_index_table_112_02 values(i);
-    end loop;
-end;
+create table test_index_table_112_02(c_int int) ;
+DO $$
+    BEGIN
+        FOR i IN 1..10000 LOOP
+            INSERT INTO test_index_table_112_02 VALUES(i);
+        END LOOP;
+    END;
+$$;
 /
 
 --建索引
