@@ -1,3 +1,4 @@
+-- @owner: jikang
 -- @testpoint: 修改多列中包含不存在的列,合理报错
 
 drop table if exists table_alter_003;

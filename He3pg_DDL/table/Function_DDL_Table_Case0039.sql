@@ -1,3 +1,4 @@
+-- @owner: jikang
 -- @testpoint: 强制开启表的行访问控制开关(NO FORCE ROW LEVEL SECURITY)
 drop table if exists alter_table_tb037;
 create table alter_table_tb037

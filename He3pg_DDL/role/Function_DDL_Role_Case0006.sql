@@ -1,8 +1,17 @@
 
+-- @owner:ruanxiaodong
+-- @testpoint: 修改角色名称;expect:成功
+-- 删除角色（如果存在）
+DROP ROLE IF EXISTS sys_role;
 
--- @testpoint: 修改角色名称
-drop ROLE if exists sys_role;
-create ROLE sys_role with SYSADMIN IDENTIFIED BY 'Bigdata@123' ;
-DROP ROLE if exists jim;
+-- 创建角色，并赋予超级用户权限
+CREATE ROLE sys_role WITH LOGIN SUPERUSER PASSWORD 'Bigdata@123';
+
+-- 删除角色（如果存在）
+DROP ROLE IF EXISTS jim;
+
+-- 重命名角色
 ALTER ROLE sys_role RENAME TO jim;
-DROP ROLE if exists jim;
+
+-- 删除角色（如果存在）
+DROP ROLE IF EXISTS jim;

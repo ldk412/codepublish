@@ -19,7 +19,7 @@ START TRANSACTION;
 UPDATE T_ABORT_022 SET classno = classno*2;
 SELECT * FROM T_ABORT_022;
 --step5：回滚事务；expect：成功
-ABORT;
+rollback;
 SELECT * FROM T_ABORT_022;
 --step6：清理环境；expect：成功
 DROP TABLE T_ABORT_022 CASCADE;

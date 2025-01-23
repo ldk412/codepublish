@@ -1,6 +1,6 @@
 
---: 2020-06-13
---@testpoint:删除角色
+--@owner:ruanxiaodong
+--@testpoint:删除角色;expect:成功
 DROP ROLE if exists manager;
 DROP ROLE if exists miriam;
 DROP ROLE if exists sjk;

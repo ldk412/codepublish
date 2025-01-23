@@ -36,7 +36,7 @@ where s.spcowner = u.oid
 order by spcname ASC;
 
 --step5：回滚事务   expect：成功
-abort;
+rollback;
 SELECT s.spcname, u.rolname as owner
 from pg_tablespace s,
      pg_roles u

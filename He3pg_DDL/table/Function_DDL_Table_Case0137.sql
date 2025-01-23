@@ -1,3 +1,4 @@
+-- @owner: jikang
 -- @testpoint: 创建列类型为二进制类型bytea的表
 drop table if exists table_2;
 create table table_2(a BYTEA);

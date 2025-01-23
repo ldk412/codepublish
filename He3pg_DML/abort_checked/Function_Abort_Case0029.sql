@@ -19,7 +19,7 @@ CREATE INDEX I_ABORT_029_01 ON T_ABORT_029_01 USING GIST (during);
 CREATE INDEX I_ABORT_029_02 ON T_ABORT_029_01 USING btree(room);
 SELECT RELNAME FROM PG_CLASS WHERE RELNAME IN('i_abort_029_01','i_abort_029_02','i_abort_029_03','i_abort_029_04') ORDER BY RELNAME ASC;
 --step5：回滚;expect：成功
-ABORT;
+rollback;
 --step6:查看索引名称;expect：成功
 SELECT RELNAME FROM PG_CLASS WHERE RELNAME IN('i_abort_029_01','i_abort_029_02','i_abort_029_03','i_abort_029_04') ORDER BY RELNAME ASC;
 --step7：清理环境;expect：成功

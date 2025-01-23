@@ -1,3 +1,4 @@
+-- @owner: jikang
 -- @testpoint: 创建列类型是NUMBER[(p[,s])的表
 drop table if exists NUMBER_t1;
 CREATE TABLE NUMBER_t1

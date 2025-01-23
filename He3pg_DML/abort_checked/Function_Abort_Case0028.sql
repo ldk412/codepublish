@@ -12,7 +12,7 @@ DROP VIEW V_ABORT_028;
 --step4：查询视图;expect：失败
 SELECT * FROM V_ABORT_028 ;
 --step5：回滚事务;expect：成功
-ABORT;
+rollback;
 --step6：查询视图;expect：成功
 SELECT * FROM V_ABORT_028 ;
 --step7：删除视图;expect：成功

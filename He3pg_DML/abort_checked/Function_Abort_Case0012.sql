@@ -26,14 +26,14 @@ CREATE UNLOGGED TABLE T_ABORT_012
 
 --step3：插入数据；expect：成功
 insert into T_ABORT_012
-values (01, '0001', 'abort', 00, '0001', 'tom', '01', '02', '西安', '中国');
+values (01, '0001', 'rollback', 00, '0001', 'tom', '01', '02', '西安', '中国');
 
 --step4：查看分区表；expect：成功
 SELECT *
 FROM T_ABORT_012;
 
 --step5：回滚； expect：成功
-ABORT;
+rollback;
 
 --step6：查看分区表；expect：失败
 SELECT *

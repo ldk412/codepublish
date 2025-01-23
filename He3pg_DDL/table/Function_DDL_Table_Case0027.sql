@@ -1,7 +1,8 @@
+-- @owner: jikang
 -- @testpoint: alter table 为新增列添加check约束，在违背条件时合理报错
 
 drop table if exists alter_table_tb012;
-CREATE TABLE alter_table_tb012 ( a VARCHAR(255) null, b CLOB NULL, c varchar(10) default 'abc');
+CREATE TABLE alter_table_tb012 ( a VARCHAR(255) null, b char(100) NULL, c varchar(10) default 'abc');
 insert into alter_table_tb012 values('3','3','4');
 insert into alter_table_tb012 values('3','3','');
 insert into alter_table_tb012 values('3','3',null);

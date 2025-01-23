@@ -1,23 +1,26 @@
-
-
--- @testpoint: 存储过程使用case...when，合理报错
+-- @testpoint: 存储过程使用case...when
 -- @owner: fanfada
 
 --step1:建表;expect:成功
 DROP TABLE IF EXISTS T_ABORT_055;
 CREATE TABLE T_ABORT_055(ID INT);
 
---step2:存储过程使用case...when;expect:失败
-CREATE OR REPLACE PROCEDURE PROC_ABORT_055(p3 IN INT)
-AS
+-- 创建存储过程并使用 IF ... ELSE 语句控制逻辑
+CREATE OR REPLACE PROCEDURE PROC_ABORT_055(p3 INT)
+    LANGUAGE plpgsql AS
+$$
 BEGIN
-    CASE
-    WHEN  p3 % 2 = 1  THEN INSERT INTO T_ABORT_055 VALUES(p3);
-        COMMIT;
-    ELSE  INSERT INTO T_ABORT_055 VALUES(p3);
-        ABORT;
-    END CASE;
+    IF p3 % 2 = 1 THEN
+        -- 当 p3 为奇数时插入数据并提交
+        INSERT INTO T_ABORT_055 VALUES(p3);
+        COMMIT;  -- 提交事务
+    ELSE
+        -- 当 p3 为偶数时插入数据并回滚
+        INSERT INTO T_ABORT_055 VALUES(p3);
+        ROLLBACK;  -- 回滚事务
+    END IF;
 END;
+$$;
 /
 CALL PROC_ABORT_055(10);
 SELECT * FROM  T_ABORT_055;

@@ -20,7 +20,7 @@ END;
 $$;
 -- /
 --step4：回滚事务;expect：成功
-ABORT;
+rollback;
 --step5：调用存储过程;expect：合理报错
 call proc33();
 --step6：清理环境；expect：成功

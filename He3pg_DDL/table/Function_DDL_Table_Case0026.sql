@@ -1,7 +1,8 @@
+-- @owner: jikang
 -- @testpoint: alter table 添加列的约束，在有违背数据时合理报错
 --default '' 
 drop table if exists alter_table_tb003;
-create table alter_table_tb003(c1 varchar2(20)  default '',c2 varchar2(20)  default '',c3 varchar2(20)  default '');
+create table alter_table_tb003(c1 varchar(20)  default '',c2 varchar(20)  default '',c3 varchar(20)  default '');
 insert into alter_table_tb003 values('11',null,'sss');
 insert into alter_table_tb003 values('21','','sss');
 insert into alter_table_tb003 values('31',66,'');

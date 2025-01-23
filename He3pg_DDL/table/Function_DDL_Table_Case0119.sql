@@ -1,3 +1,4 @@
+-- @owner: jikang
 -- @testpoint: 创建列类型是浮点类型REAL、FLOAT4的表
 drop table if exists table_1;
 create table table_1(a real);

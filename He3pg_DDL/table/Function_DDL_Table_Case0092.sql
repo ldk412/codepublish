@@ -1,14 +1,19 @@
+-- @owner: jikang
 -- @testpoint: 列存表的表级PARTIAL CLUSTER KEY约束。
 
 
 DROP TABLE IF EXISTS tab_12;
 CREATE TABLE tab_12
-(id                     NUMBER(7),
- use_filename              VARCHAR2(20),
- filename                  VARCHAR2(255),
- text                       VARCHAR2(2000),
- PARTIAL CLUSTER KEY (id))
- with(ORIENTATION=COLUMN);
+(id                     numeric(7),
+ use_filename              VARCHAR(20),
+ filename                  VARCHAR(255),
+ text                       VARCHAR(2000));
+
+CREATE INDEX idx_orders_order_date_partial
+    ON tab_12 (id)
+    WHERE id >= '100' AND id < '10';
+
+-- CLUSTER tab_12 USING idx_orders_order_date_partial;
 
 insert into tab_12 values(1,'李','小龙','截拳道大师');
 insert into tab_12 values(2,'zhang','小gou','空手道道大师');

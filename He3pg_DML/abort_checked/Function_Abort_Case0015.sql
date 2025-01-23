@@ -15,7 +15,7 @@ DROP TABLE T_ABORT_015;
 SELECT *
 FROM T_ABORT_015;
 --step4：回滚事务；expect：成功
-ABORT;
+rollback;
 --step5：查看表；expect：成功
 SELECT *
 FROM T_ABORT_015;

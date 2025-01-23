@@ -96,7 +96,7 @@ FROM PG_CLASS
 WHERE relname IN ('t_abort_016_01', 't_abort_016_02', 't_abort_016_03', 't_abort_016_04')
 ORDER BY relname ASC;
 --step4：回滚事务；expect：成功
-ABORT;
+rollback;
 --step5：查看表；expect：成功
 SELECT relname
 FROM PG_CLASS

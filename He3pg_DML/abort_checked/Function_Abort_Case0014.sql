@@ -32,7 +32,7 @@ ALTER TABLE T_ABORT_014  ADD W_GOODS_CATEGORY varchar(30);
 
 SELECT * FROM T_ABORT_014;
 --step5：回滚事务；expect：成功
-ABORT;
+rollback;
 
 SELECT *
 FROM T_ABORT_014;
@@ -46,7 +46,7 @@ select conname
 from pg_constraint
 where conname = 'w_constr_key4';
 --step8：回滚事务；expect：成功
-ABORT WORK;
+rollback WORK;
 
 select conname
 from pg_constraint
@@ -59,7 +59,7 @@ ALTER TABLE T_ABORT_014
 ALTER TABLE T_ABORT_014
     ALTER COLUMN W_GMT_OFFSET SET NOT NULL;
 --step11：回滚事务；expect：成功
-ABORT TRANSACTION;
+rollback TRANSACTION;
 SELECT *
 FROM T_ABORT_014;
 --step12：开始事务；expect：成功
@@ -70,7 +70,7 @@ SELECT DISTINCT(tablename), tablespace
 FROM pg_tables
 WHERE tablename = 't_abort_014';
 --step14：回滚事务；expect：成功
-ABORT;
+rollback;
 SELECT DISTINCT(tablename), tablespace
 FROM pg_tables
 WHERE tablename = 't_abort_014';
@@ -83,7 +83,7 @@ SELECT DISTINCT(tablename), schemaname
 FROM pg_tables
 WHERE schemaname = 'joe';
 --step17：回滚事务；expect：成功
-ABORT;
+rollback;
 SELECT DISTINCT(tablename), schemaname
 FROM pg_tables
 WHERE tablename = 't_abort_014';
@@ -96,7 +96,7 @@ SELECT relname
 FROM PG_CLASS
 WHERE relname IN ('t_abort_014', 't_abort_014_01');
 --step20：回滚事务；expect：成功
-ABORT;
+rollback;
 SELECT relname
 FROM PG_CLASS
 WHERE relname IN ('t_abort_014', 't_abort_014_01');
@@ -108,7 +108,7 @@ ALTER TABLE T_ABORT_014
 SELECT *
 FROM T_ABORT_014;
 --step23：回滚事务；expect：成功
-ABORT;
+rollback;
 SELECT *
 FROM T_ABORT_014;
 --step24：清理环境；expect：成功

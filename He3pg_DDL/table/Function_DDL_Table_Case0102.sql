@@ -1,3 +1,4 @@
+-- @owner: jikang
 -- @testpoint: 测试列名长度超过63字节，实际列名为前63字节
 drop table if exists table_1;
 create table table_1(qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq int);

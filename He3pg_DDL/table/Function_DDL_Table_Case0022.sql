@@ -1,3 +1,4 @@
+-- @owner: jikang
 -- @testpoint: alter table修改默认空的列为非空，在已有空值时合理报错
 --参数
 
@@ -14,11 +15,11 @@ insert into alter_table_tb001 values('21','','sss');
 insert into alter_table_tb001 values('31',66,'');
 insert into alter_table_tb001 values('41',66,null);
 
-alter table alter_table_tb001 modify c3 varchar(50);
-alter table alter_table_tb001 modify c3  not null;
+alter table alter_table_tb001 alter column c3 type varchar(50);
+alter table alter_table_tb001 alter column c3  set not null;
 insert into alter_table_tb001 values('','','');
-alter table alter_table_tb001 modify c2 varchar(60);
-alter table alter_table_tb001 modify c1 varchar(60);
+alter table alter_table_tb001 alter column c2 type varchar(60);
+alter table alter_table_tb001 alter column c1 type varchar(60);
 --default null
 drop table if exists alter_table_tb001;
 create table alter_table_tb001
@@ -32,9 +33,9 @@ insert into alter_table_tb001 values('21','','sss');
 insert into alter_table_tb001 values('31',66,'');
 insert into alter_table_tb001 values('41',66,null);
 
-alter table alter_table_tb001 modify c3 varchar(50);
-alter table alter_table_tb001 modify c3  not null;
+alter table alter_table_tb001 alter column c3 type varchar(50);
+alter table alter_table_tb001 alter column c3 set not null;
 insert into alter_table_tb001 values('','','');
-alter table alter_table_tb001 modify c2 varchar(60);
-alter table alter_table_tb001 modify c1 varchar(60);
+alter table alter_table_tb001 alter column c2 type varchar(60);
+alter table alter_table_tb001 alter column c1 type varchar(60);
 drop table if exists alter_table_tb001;
