@@ -4,7 +4,8 @@ import java.util.regex.*;
 
 public class FileModifier {
     public static void main(String[] args) {
-        String folderPath = "D:/AWorkProjects/TestCommitFile/he3db_pg_public/He3pg_DML/call_function_checked";
+        //Replace with an absolute path that requires adding owner information
+        String folderPath = "D:/AWorkProjects/TestCommitFile/he3db_pg_public/He3pg_DDL/truncate";
         Pattern pattern = Pattern.compile("--\\s*@testpoint.*");
         File folder = new File(folderPath);
         File[] files = folder.listFiles();
@@ -44,6 +45,7 @@ public class FileModifier {
             updatedContent.append(line).append(System.lineSeparator());
             
             if (pattern.matcher(line).matches()) {
+                //Replace with personal information
                 updatedContent.append("-- @owner: fanfada").append(System.lineSeparator());
             }
         }
