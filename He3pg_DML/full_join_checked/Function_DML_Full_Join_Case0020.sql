@@ -1,6 +1,5 @@
---  @owner:opentestcase005
---  @date:2020/11/13
 --  @testpoint: 两张表使用left join（left outer join）查询，返回结果为左表的所有记录，右表中字段相等的行，不相等的部分为NULL
+-- @owner: fanfada
 --建表1
 drop table if exists person;
 create table person(personcode int,personname varchar(20),addresscode int);

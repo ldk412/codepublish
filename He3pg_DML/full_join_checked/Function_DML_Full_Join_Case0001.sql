@@ -1,4 +1,5 @@
 -- @testpoint: 同一个表之间使用full join语句查询
+-- @owner: fanfada
 --建表
 drop table if exists all_datatype_table;
 create table all_datatype_table
@@ -29,4 +30,3 @@ from all_datatype_table t1
 where t1.id < 10;
 --删除表
 drop table all_datatype_table;
-

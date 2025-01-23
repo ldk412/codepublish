@@ -1,6 +1,5 @@
-
-
 -- @testpoint:两张表使用inner join查询，返回的结果为两个表的交集行
+-- @owner: fanfada
 --建表1
 drop table if exists person;
 create table person(personcode int,personname varchar(20),addresscode int);

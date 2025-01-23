@@ -1,4 +1,5 @@
 -- @testpoint:right join/left join/inner join /full join，混合使用查询(16张表)，并且不带索引
+-- @owner: fanfada
 --建表
 drop table if exists all_datatype_table;
 create table all_datatype_table

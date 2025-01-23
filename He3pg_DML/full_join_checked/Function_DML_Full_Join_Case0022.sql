@@ -1,6 +1,5 @@
---  @owner:opentestcase005
---  @date:2020/11/13
 --  @testpoint:两张表使用full join连接查询，(full outer join)返回结果为两个表的并集，连接字段不相等的部分为NULL
+-- @owner: fanfada
 --建表1
 drop table if exists person;
 create table person(personcode int,personname varchar(20),addresscode int);

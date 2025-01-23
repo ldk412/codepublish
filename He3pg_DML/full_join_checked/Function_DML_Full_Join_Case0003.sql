@@ -1,4 +1,5 @@
 -- @testpoint: right join/left join/inner join /full join混合使用查询(15张表)，并且不带索引
+-- @owner: fanfada
 --建表
 drop table if exists all_datatype_table;
 create table all_datatype_table
@@ -41,7 +42,3 @@ from all_datatype_table t1
          right join all_datatype_table t15 on t1.id = t15.id;
 --删除表
 drop table if exists all_datatype_table;
-
-
-
-

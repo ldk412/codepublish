@@ -1,6 +1,5 @@
-
-
 -- @testpoint: full join 重写场景验证
+-- @owner: fanfada
 
 --step1：建表并插入数据;expect:成功
 drop table if exists t_join_0035_01;
@@ -24,7 +23,7 @@ insert into t_join_0035_02 values('小奇迹', 7, 'pandas5');
 insert into t_join_0035_04 values(102,40.0);
 insert into t_join_0035_04 values(29,3.1);
 
---step2:full join 重写场景验证;expect:成功
+--step2:full join 重写场景验证;expect:合理报错
 select
     *
 from

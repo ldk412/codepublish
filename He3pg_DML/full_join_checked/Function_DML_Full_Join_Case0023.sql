@@ -1,6 +1,5 @@
---  @owner:opentestcase005
---  @date:2020/11/13
 --  @testpoint:两张表使用CROSS JOIN查询，返回结果为把Person表和address进行一个n*m的组合即笛卡尔积
+-- @owner: fanfada
 --建表1
 drop table if exists person;
 create table person(personcode int,personname varchar(20),addresscode int);
