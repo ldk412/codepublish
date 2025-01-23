@@ -1,5 +1,5 @@
-
--- @testpoint: 创建表单列不带名字的约束
+-- @owner: lvweijie
+-- @testpoint: 创建表单列不带名字的约束;创建成功
 
 --创建表单列不带名字的约束1
 drop table if exists Persons;
