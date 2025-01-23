@@ -1,6 +1,6 @@
---  @owner:opentestcase005
---  @date:2020/11/5
+
 --  @testpoint:使用explain语法，对参数中的取值进行无效值测试，合理报错
+-- @owner: yuchen
 --建表
 drop table if exists student;
 create table student(id int, name char(20));

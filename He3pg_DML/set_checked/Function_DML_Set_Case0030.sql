@@ -1,11 +1,13 @@
 
-
 -- @testpoint: analyze收集表33列数据,合理报错
+-- @owner: yuchen
+
 --设置参数default_statistics_target为负数
 set default_statistics_target to -100;
 --建表，列数超过32列
 drop table if exists test_1;
 create table test_1 (c_id int,c_name varchar(20),c_age int,c_sex varchar(20),c_height int,c_color varchar(20),
+
 c_id1 int,c_name1 varchar(20),c_age1 int,c_sex1 varchar(20),c_height1 int,c_color1 varchar(20),
 c_id2 int,c_name2 varchar(20),c_age2 int,c_sex2 varchar(20),c_height2 int,c_color2 varchar(20),
 c_id3 int,c_name3 varchar(20),c_age3 int,c_sex3 varchar(20),c_height3 int,c_color3 varchar(20),

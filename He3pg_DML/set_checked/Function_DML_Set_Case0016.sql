@@ -1,15 +1,15 @@
--- @testpoint: 依次设置时区为local、default，timezone参数值不变 合理报错
---设置时区为local
-set session time zone local;
---查看时区为PRC，但yat自动化显示Asia/Shanghai
-show time zone;
---设置时区为default
-set  time zone default;
---查看时区，默认PRC，但yat自动化显示Asia/Shanghai
-show time zone;
 
---设置时区为local,default，合理报错
- set time zone local, default;
+--  @testpoint:set session 和set local命令设置配置参数block_size（internal类型），合理报错
+-- @owner: yuchen
 
- --设置时区是defaults，合理报错
- set time zone defaults;
+--查看block_size的默认值
+show block_size;
+--set session to命令设置block_size参数，合理报错,为固定参数，用户无法修改此参数，只能查看
+set session block_size to 8190;
+--set local 命令设置block_size参数，合理报错,为固定参数，用户无法修改此参数，只能查看
+set local block_size to 8191;
+
+--set session =命令设置block_size参数，合理报错,为固定参数，用户无法修改此参数，只能查看
+set session block_size = 8192;
+--set local =命令设置block_size参数，合理报错,为固定参数，用户无法修改此参数，只能查看
+set local block_size = 8191;

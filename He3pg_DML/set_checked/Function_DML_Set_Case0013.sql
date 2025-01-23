@@ -1,6 +1,7 @@
---  @owner:opentestcase005
---  @date:2020/11/3
+
 --  @testpoint:事务中使用set local命令设置xml解析方式
+-- @owner: yuchen
+
 --开启事务
 start transaction;
 --set local命令设置xml解析方式

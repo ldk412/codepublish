@@ -1,26 +1,24 @@
---  @owner:opentestcase005
---  @date:2020/9/4
---  @testpoint:事务外，使用set..local命令，设置current_schema为已存在的模式不会生效
---创建schema
- drop schema if exists myschema;
- create schema myschema;
- --set local to命令设置当前模式为myschema
- set local current_schema to myschema;
- --查看当前模式，还是默认public模式
- select current_schema;
 
- --set local =命令设置当前模式为myschema
- set local current_schema = myschema;
- --查看当前模式，还是默认public模式
- select current_schema;
-
- --set local to default命令设置当前模式为myschema
- set local current_schema to default;
- --查看当前模式，还是默认public模式
- select current_schema;
-
---set local = default命令设置当前模式为myschema
- set local current_schema = default;
- --查看当前模式，还是默认public模式
-select current_schema;
-drop schema myschema;
+-- @testpoint: 使用SET CONSTRAINTS语句，设置多个约束名,部分step合理报错
+-- @owner: yuchen
+--建表同时定义检查约束和主键约束
+drop table if exists t4;
+create table t4 (id int check (id >5),name varchar(40) primary key);
+insert into t4 values(6,'a'),(7,'b');
+--查看约束名字
+select conname,condeferrable,condeferred from pg_constraint where conrelid = (select oid from pg_class where relname='t4');
+--开启事务
+start transaction;
+--设置当前事务检查行为的约束条件，合理报错（默认是不能推迟的，即NOT DEFERRABLE不能用set命令改变）
+SET CONSTRAINTS t4_id_check,t4_pkey DEFERRED;
+--关闭事务
+end;
+--开启事务
+start transaction;
+--设置当前事务检查行为的约束条件,立即检查
+SET CONSTRAINTS t4_id_check,t4_pkey immediate;
+--修改数据，合理报错（违反检查约束)
+update t4 set id =id -2;
+--关闭事务
+end;
+drop table t4;

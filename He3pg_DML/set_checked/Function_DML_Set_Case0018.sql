@@ -1,18 +1,26 @@
--- @testpoint: 使用set session...to命令设置当前模式
---创建schema
-drop schema if exists myschema;
-create schema myschema;
---设置schema为myschema
-SET search_path TO myschema;
 
---查看当前schema
-select current_schema;
---查看该参数值的具体运行信息
-select * from pg_settings where name = 'current_schema';
-
---使用set default命令恢复current_schema参数默认值
-set search_path to default;
---查看当前schema
-select current_schema;
---清理环境
-drop schema if exists myschema;
+--  @testpoint:约束默认是no deferable的，使用SET CONSTRAINTS语句设置当前事务检查行为的约束条件（主键约束）
+-- @owner: yuchen
+--建表同时定义主键约束
+drop table if exists t4;
+create table t4 (id int primary key,name varchar(40));
+--查看约束名字
+select conname,condeferrable,condeferred from pg_constraint where conrelid = (select oid from pg_class where relname='t4');
+--开启事务
+start transaction;
+--设置当前事务检查行为的约束条件，合理报错（默认是不能推迟的，即NOT DEFERRABLE不能用set命令改变）
+SET CONSTRAINTS t4_pkey DEFERRED;
+--关闭事务
+end;
+--开启事务
+start transaction;
+--设置约束检查条件为IMMEDIATE
+SET CONSTRAINTS t4_pkey IMMEDIATE;
+--插入数据
+insert into t4 values(1,'tom'),(2,'lily');
+--修改数据，合理报错（约束在每条语句后进行检查）
+ update t4 set id=id+1;
+ --关闭事务
+end;
+--删表
+drop table t4;

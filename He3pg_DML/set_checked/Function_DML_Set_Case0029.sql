@@ -1,6 +1,6 @@
---  @owner:opentestcase005
---  @date:2020/9/9
+
 --  @testpoint:使用SET CONSTRAINTS语句设置当前事务检查行为的约束条件（外键约束）
+-- @owner: yuchen
 --创建主键表
 drop table if exists products;
 --建表，指定一列是主键
