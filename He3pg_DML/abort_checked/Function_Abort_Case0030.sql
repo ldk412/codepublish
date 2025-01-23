@@ -30,7 +30,7 @@ ALTER INDEX I_ABORT_030_01 RENAME TO I_ABORT_030_05;
 DROP INDEX if exists I_ABORT_030_02;
 SELECT RELNAME FROM PG_CLASS WHERE RELNAME IN('i_abort_030_01','i_abort_030_02','i_abort_030_03','i_abort_030_04','i_abort_030_05') ORDER BY RELNAME ASC;
 --step6：回滚事务;expect：成功
-ABORT;
+rollback;
 --step7：查看索引名称;expect：成功
 SELECT RELNAME FROM PG_CLASS WHERE RELNAME IN('i_abort_030_01','i_abort_030_02','i_abort_030_03','i_abort_030_04','i_abort_030_05') ORDER BY RELNAME ASC;
 --step8：清理环境;expect：成功

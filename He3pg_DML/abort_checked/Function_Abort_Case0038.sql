@@ -16,7 +16,7 @@ START TRANSACTION;
 --step3：调用函数     expect：成功
 select func_add_abort_038(5, 9);
 --step4：回滚事务     expect：成功
-ABORT;
+rollback;
 --step5：调用函数     expect：成功
 select func_add_abort_038(5, 9);
 --step6：清理环境     expect：成功

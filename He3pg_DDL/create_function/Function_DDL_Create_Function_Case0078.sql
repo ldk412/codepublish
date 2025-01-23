@@ -1,4 +1,5 @@
---  @testpoint:创建函数给参数指定参数模式为VARIADIC并且指定默认值，使用=
+-- @testpoint:创建函数给参数指定参数模式为VARIADIC并且指定默认值，使用=;成功创建
+-- @owner: lvweijie
 drop FUNCTION if EXISTS w_testfun1;
 CREATE FUNCTION w_testfun1 (c_int VARIADIC int[] = array[1,2,3,4])  RETURNS int[]  AS $$
         BEGIN

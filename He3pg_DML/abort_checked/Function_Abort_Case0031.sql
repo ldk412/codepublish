@@ -35,7 +35,7 @@ START TRANSACTION;
 REINDEX INDEX I_ABORT_031;
 REINDEX TABLE T_ABORT_031;
 --step6：回滚事务;expect：成功
-ABORT;
+rollback;
 --step7：查看索引名称;expect：成功
 SELECT RELNAME FROM PG_CLASS WHERE RELNAME IN('i_abort_031');
 --step8:清理环境;expect：成功

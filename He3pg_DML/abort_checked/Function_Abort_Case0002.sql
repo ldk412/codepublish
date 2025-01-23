@@ -22,7 +22,7 @@ alter schema  ds_new OWNER to u_abort;
 select s.nspname,u.usename as nspowner from pg_namespace s, pg_user u where nspname='ds_new' and s.nspowner = u.usesysid;
 
 --step6：回滚事务；expect：成功
-abort;
+rollback;
 
 --step7：查看表；expect：成功
 select s.nspname,u.usename as nspowner from pg_namespace s, pg_user u where (nspname='ds_new' or nspname='ds') and s.nspowner = u.usesysid;

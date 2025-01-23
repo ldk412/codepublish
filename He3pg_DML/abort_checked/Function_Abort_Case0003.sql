@@ -13,7 +13,7 @@ drop schema ds_d cascade;
 select nspname from pg_namespace where nspname = 'ds_d';
 
 --step4：回滚事务；expect：成功
-abort;
+rollback;
 
 --step5：查询数据；expect：成功
 select nspname from pg_namespace where nspname = 'ds_d';

@@ -1,4 +1,5 @@
 -- @testpoint: 创建复合数据类型用于函数返回值中
+-- @owner: lvweijie
 --创建复合数据类型dup_result
 drop type if exists dup_result cascade;
 CREATE TYPE dup_result AS (f1 int, f2 text);

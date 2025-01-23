@@ -10,7 +10,7 @@ SELECT * FROM pg_tablespace WHERE spcname = 'pg_default';
 --step3：查看视图       expect：成功
 SELECT * FROM V_ABORT_024 ;
 --step4：回滚事务   expect：成功
-ABORT;
+rollback;
 --step5：查看视图    expect：失败
 SELECT * FROM V_ABORT_024 ;
 --step6：清理环境；expect：成功

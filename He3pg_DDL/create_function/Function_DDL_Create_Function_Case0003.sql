@@ -1,4 +1,5 @@
---  @testpoint:指定REPLACE，参数个数变化，不会替换原有函数，而是会建立新的函数
+-- @testpoint:指定REPLACE，参数个数变化，不会替换原有函数，而是会建立新的函数;创建成功
+-- @owner: lvweijie
 --预置条件，创建函数
 drop function if exists func_add_sql0(integer, integer);
 CREATE FUNCTION func_add_sql0(integer, integer) RETURNS integer

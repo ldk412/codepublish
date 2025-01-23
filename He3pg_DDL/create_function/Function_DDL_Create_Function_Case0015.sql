@@ -1,4 +1,5 @@
 -- @testpoint: 函数名称无效值测试，以特殊字符@开头，合理报错
+-- @owner: lvweijie
 
 CREATE FUNCTION @_func1(integer, integer) RETURNS integer
     AS 'select $1 + $2;'

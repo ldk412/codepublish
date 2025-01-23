@@ -14,7 +14,7 @@ START TRANSACTION;
 DROP TABLE T_ABORT_021;
 SELECT  RELNAME FROM PG_CLASS WHERE RELNAME IN('t_abort_021');
 --step4：回滚事务；expect：成功
-ABORT;
+rollback;
 --step5：查看表；expect：成功
 SELECT * FROM  T_ABORT_021;
 --step6：清理环境；expect：成功

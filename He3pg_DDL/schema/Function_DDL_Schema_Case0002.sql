@@ -1,4 +1,5 @@
 -- @testpoint: 根据用户名创建模式，合理报错
+-- @owner:ruanxiaodong
 
 --1.create user:success
 create user user_schema with password 'Mima@123';
@@ -29,8 +30,8 @@ CREATE ROLE role1_schema with password 'Mima@123';
 --9.create schema without schema name:success
 CREATE SCHEMA AUTHORIZATION role1_schema;
 
---10.create user named pg_xxx
-create user pg_test with password 'Mima@123';
+--10.create user named pg_xxx: expect:ERROR: role name "pg_xxx" is reserved
+create user pg_as with password 'Mima@123';
 
 --tearDown
 drop schema if exists schema_2;

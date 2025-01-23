@@ -1,4 +1,5 @@
---  @testpoint:创建函数给参数指定默认值，使用DEFAULT，缺省表达式的数据类型和参数类型匹配
+-- @testpoint:创建函数给参数指定默认值，使用DEFAULT，缺省表达式的数据类型和参数类型匹配；成功创建
+-- @owner: lvweijie
 drop FUNCTION if EXISTS w_testfun7;
 CREATE FUNCTION w_testfun7 (c_int int DEFAULT  2)  RETURNS int  AS $$
         BEGIN

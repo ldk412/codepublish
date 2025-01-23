@@ -1,4 +1,5 @@
---  @testpoint:函数参数个数测试，参数个数15个，创建成功
+-- @owner: lvweijie
+-- @testpoint:函数参数个数测试，参数个数15个，创建成功
 
     drop FUNCTION if EXISTS f_func1();
 
