@@ -1,4 +1,5 @@
--- @testpoint: 创建函数指定参数 STABLE 或 IMMUTABLE
+-- @testpoint: 创建函数指定参数 STABLE 或 IMMUTABLE;成功创建
+-- @owner: lvweijie
 -- 先删除可能存在的同名函数
 DROP FUNCTION IF EXISTS func_add_sqld;
 -- 创建函数，使用 STABLE 关键字

@@ -1,5 +1,5 @@
-
--- @testpoint: 只有一个参数，指定参数模式为OUT
+-- @testpoint: 只有一个参数，指定参数模式为OUT;成功创建
+-- @owner: lvweijie
 DROP FUNCTION if EXISTS i_testfun1 (i integer);
     CREATE  FUNCTION i_testfun1 (i OUT integer) RETURNS integer AS $$
         BEGIN

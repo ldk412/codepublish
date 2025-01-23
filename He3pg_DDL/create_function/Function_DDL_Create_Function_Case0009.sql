@@ -1,4 +1,5 @@
---  @testpoint:创建函数不指定模式名（在当前schema下）
+-- @testpoint:创建函数不指定模式名（在当前schema下）;成功创建
+-- @owner: lvweijie
 SELECT CURRENT_SCHEMA;
 drop FUNCTION if EXISTS add_two(integer, integer);
 CREATE FUNCTION add_two(integer, integer) RETURNS integer

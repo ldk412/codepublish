@@ -1,4 +1,5 @@
--- @testpoint: 创建函数时参数或返回值带有精度，不进行精度检测
+-- @testpoint: 创建函数时参数或返回值带有精度，不进行精度检测;成功创建
+-- @owner: lvweijie
 -- 先删除可能存在的同名函数
 DROP FUNCTION IF EXISTS h_testfun6 (c_NUMERIC NUMERIC, c_DECIMAL DECIMAL, c_NUMBER NUMERIC);
 -- 创建函数

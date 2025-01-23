@@ -1,4 +1,5 @@
---  @testpoint:创建函数指定参数数据类型是字符类型，不带精度
+-- @testpoint:创建函数指定参数数据类型是字符类型，不带精度;成功创建
+-- @owner: lvweijie
 drop FUNCTION if EXISTS y_testfun1;
 CREATE FUNCTION y_testfun1 (c_VARCHAR VARCHAR,c_CHARACTER_VARYING CHARACTER VARYING ) RETURNS VARCHAR  AS $$
         BEGIN

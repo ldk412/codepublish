@@ -1,4 +1,5 @@
---  @testpoint:创建函数指定参数模式是 OUT 模式，修改函数结构
+-- @testpoint:创建函数指定参数模式是 OUT 模式，修改函数结构;成功创建
+-- @owner: lvweijie
 -- 先删除可能存在的同名函数
 DROP FUNCTION IF EXISTS w_testfuna;
 -- 创建函数，将结果存储在 OUT 参数中

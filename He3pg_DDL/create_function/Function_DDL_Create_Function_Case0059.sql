@@ -1,4 +1,5 @@
--- @testpoint: 创建函数时指定参数的数据类型是浮点类型
+-- @testpoint: 创建函数时指定参数的数据类型是浮点类型;成功创建
+-- @owner: lvweijie
 --指定参数的数据类型为REAL
 drop FUNCTION if EXISTS z_testfun9;
 CREATE FUNCTION z_testfun9 (c_REAL REAL) RETURNS REAL   AS $$

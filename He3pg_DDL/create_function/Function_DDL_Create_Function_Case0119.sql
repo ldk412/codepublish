@@ -1,4 +1,5 @@
---  @testpoint:创建函数，指定参数ROWS，估计函数返回的行数是-1，合理报错
+-- @testpoint:创建函数，指定参数ROWS，估计函数返回的行数是-1，合理报错
+-- @owner: lvweijie
 drop FUNCTION if EXISTS compute3;
 CREATE  FUNCTION compute3(i int, out result_1 bigint, out result_2 bigint)
 returns SETOF RECORD

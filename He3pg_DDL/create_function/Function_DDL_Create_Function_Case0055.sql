@@ -1,4 +1,5 @@
---  @testpoint:IN模式的参数用在RETURNS TABLE的函数定义中，创建成功
+-- @testpoint:IN模式的参数用在RETURNS TABLE的函数定义中，创建成功
+-- @owner: lvweijie
 --建表
 DROP TABLE IF EXISTS sales2;
 create table sales2(itemno integer,quantity integer,price numeric);

@@ -1,4 +1,5 @@
 -- @testpoint: 含有 inout 类型参数的函数,在另一个函数中调用该函数,调用 inout 参数
+-- @owner: lvweijie
 
 -- step01: 创建一个函数 inout 的函数,调用该函数 expect: 成功
 DROP FUNCTION IF EXISTS t_ddl_create_fun_0155;

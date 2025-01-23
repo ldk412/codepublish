@@ -1,4 +1,5 @@
 -- @testpoint: 创建函数给参数指定参数模式为 INOUT 并且指定默认值，使用 DEFAULT 执行成功
+-- @owner: lvweijie
 -- 先删除可能存在的同名函数
 DROP FUNCTION IF EXISTS w_testfun3;
 -- 创建函数，给参数 c_int 指定参数模式为 INOUT 并设置默认值为 1

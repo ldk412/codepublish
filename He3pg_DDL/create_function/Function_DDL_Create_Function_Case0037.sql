@@ -1,4 +1,5 @@
---  @testpoint:函数参数有三个，全部不指定参数模式，查看函数参数模式默认值是否为IN
+-- @testpoint:函数参数有三个，全部不指定参数模式，查看函数参数模式默认值是否为IN;成功创建
+-- @owner: lvweijie
 DROP FUNCTION if EXISTS h_testfun (i integer,j integer,k integer);
     CREATE  FUNCTION h_testfun (i integer,j integer,k integer) RETURNS integer AS $$
         BEGIN

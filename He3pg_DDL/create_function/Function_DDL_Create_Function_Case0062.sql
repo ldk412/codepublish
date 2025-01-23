@@ -1,4 +1,5 @@
--- @testpoint: 创建函数指定参数数据类型是布尔类型
+-- @testpoint: 创建函数指定参数数据类型是布尔类型;成功创建
+-- @owner: lvweijie
 drop FUNCTION if EXISTS z_testfun1;
 CREATE FUNCTION z_testfun1 (c_BOOLEAN  BOOLEAN) RETURNS BOOLEAN  AS $$
         BEGIN

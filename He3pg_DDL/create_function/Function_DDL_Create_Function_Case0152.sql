@@ -1,4 +1,5 @@
 -- @testpoint: 函数内部设置current_schema，执行完函数前后current_schema不变
+-- @owner: lvweijie
 --查询当前schema，默认是public
 select current_schema;
 --创建schema

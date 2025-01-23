@@ -1,4 +1,5 @@
---  @testpoint:创建函数，指定参数模式是 INOUT，修改 RETURN 语句
+-- @testpoint:创建函数，指定参数模式是 INOUT，修改 RETURN 语句;成功创建
+-- @owner: lvweijie
 -- 先删除可能存在的同名函数
 DROP FUNCTION IF EXISTS x_testfun3;
 -- 创建函数，添加 RETURNS 子句，返回类型为 int

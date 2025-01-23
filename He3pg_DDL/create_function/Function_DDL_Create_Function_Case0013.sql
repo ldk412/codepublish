@@ -1,4 +1,6 @@
---  @testpoint:函数名称无效值测试，以数字开头，合理报错
+-- @testpoint:函数名称无效值测试，以数字开头，合理报错
+-- @owner: lvweijie
+
 CREATE FUNCTION 1_func1(integer, integer) RETURNS integer
     AS 'select $1 + $2;'
     LANGUAGE SQL

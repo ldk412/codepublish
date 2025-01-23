@@ -1,4 +1,5 @@
---  @testpoint:只有一个参数，指定参数模式为INOUT
+-- @testpoint:只有一个参数，指定参数模式为INOUT;成功创建
+-- @owner: lvweijie
 DROP FUNCTION if EXISTS k_testfun1 (arg1 INOUT integer);
 CREATE  FUNCTION k_testfun1 (arg1 INOUT integer) RETURNS INTEGER AS $$
         BEGIN

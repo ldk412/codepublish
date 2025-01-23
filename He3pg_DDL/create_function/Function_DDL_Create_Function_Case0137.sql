@@ -1,4 +1,5 @@
---  @testpoint:创建函数，指定参数是 INOUT 模式，返回数据类型与出参一致
+-- @testpoint:创建函数，指定参数是 INOUT 模式，返回数据类型与出参一致
+-- @owner: lvweijie
 -- 先删除可能存在的同名函数
 DROP FUNCTION IF EXISTS x2_testfun;
 -- 创建函数，返回类型与 INOUT 参数 c_int 的类型一致

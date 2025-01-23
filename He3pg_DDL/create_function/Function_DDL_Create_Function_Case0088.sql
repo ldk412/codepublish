@@ -1,4 +1,5 @@
---  @testpoint:创建函数和表结合，使用RETURNS TABLE 子句
+-- @testpoint:创建函数和表结合，使用RETURNS TABLE 子句;成功创建
+-- @owner: lvweijie
 --建表
 DROP TABLE IF EXISTS sales2;
 create table sales2(itemno integer,quantity integer,price numeric);

@@ -1,4 +1,6 @@
---  @testpoint:函数名称有效值测试，以下划线开头，函数创建成功
+-- @testpoint:函数名称有效值测试，以下划线开头，函数创建成功
+-- @owner: lvweijie
+
 drop FUNCTION if EXISTS _func1(integer, integer);
 CREATE FUNCTION _func1(integer, integer) RETURNS integer
     AS 'select $1 + $2;'

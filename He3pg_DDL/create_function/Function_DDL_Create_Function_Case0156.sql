@@ -1,4 +1,5 @@
 -- @testpoint: 含有 out 类型参数的函数，在另一个函数中调用 
+-- @owner: lvweijie
 
 -- step01: 创建一个带 out 类型参数的函数,调用该函数 expect: 成功
 DROP FUNCTION IF EXISTS t_ddl_create_fun_0156;

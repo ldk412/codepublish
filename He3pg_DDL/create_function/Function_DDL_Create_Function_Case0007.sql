@@ -1,4 +1,5 @@
---  @testpoint:创建同名不同参的函数，合理报错
+-- @testpoint:创建同名不同参的函数，合理报错
+-- @owner: lvweijie
 drop function if exists func_increment_plsql(i integer);
 CREATE OR REPLACE FUNCTION func_increment_plsql(i integer) RETURNS integer AS $$
         BEGIN

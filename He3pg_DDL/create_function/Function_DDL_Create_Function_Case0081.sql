@@ -1,4 +1,5 @@
--- @testpoint: 创建函数，使用正确的方式给参数取默认值
+-- @testpoint: 创建函数，使用正确的方式给参数取默认值;成功创建
+-- @owner: lvweijie
 -- 先删除可能存在的同名函数
 DROP FUNCTION IF EXISTS x_testfun1;
 -- 创建函数，为参数 c_int 指定一个默认值，这里使用 2020 作为默认值
