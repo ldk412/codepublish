@@ -1,5 +1,5 @@
-
---  @testpoint:cursor声明游标，游标名为有效参数，符合命名规范；
+--  @owner: liangxiaohai
+--  @testpoint:cursor声明游标，游标名为有效参数，命名部分不规范, 合理报错；
 
 --前置条件
 drop table if exists cur_test_01;
@@ -16,21 +16,21 @@ DECLARE cursor1 CURSOR FOR SELECT * FROM cur_test_01 ORDER BY c_id;
 FETCH NEXT FROM cursor1;
 
 CLOSE cursor1;
-end;
+COMMIT;
 
 --以下划线开头
 start transaction;
 DECLARE _curs1 CURSOR FOR SELECT * FROM cur_test_01 ORDER BY c_id;
 FETCH NEXT FROM _curs1;
 CLOSE _curs1;
-end;
+COMMIT;
 
---字母数字符号混合
+--字母数字符号混合，不符合
 start transaction;
 DECLARE cur#1 CURSOR FOR SELECT * FROM cur_test_01 ORDER BY c_id;
 FETCH NEXT FROM cur#1;
 CLOSE cur#1;
-end;
+COMMIT;
 
 drop table cur_test_01;
 

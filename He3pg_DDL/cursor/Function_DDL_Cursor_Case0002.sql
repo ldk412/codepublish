@@ -1,5 +1,4 @@
---  @owner:opentestcase001
---  @date:2020-08-12
+--  @owner: liangxiaohai
 --  @testpoint:cursor声明游标，游标名为无效参数，合理报错；
 
 --前置条件
@@ -11,24 +10,24 @@ insert into cur_test_02 values(1,18,'Allen','Beijing','AAAAABAAAAA'),(2,368,'Bob
 
 --以特殊字符开头
 start transaction;
-cursor #cur for select * from cur_test_01 order by 1;
-fetch from #cur;
-close #cur;
-end;
+DECLARE #cur CURSOR FOR SELECT * FROM cur_test_02 ORDER BY c_id;
+FETCH NEXT FROM #cur;
+CLOSE #cur;
+COMMIT;
 
 --以数字开头
 start transaction;
-cursor 1cur for select * from cur_test_01 order by 1;
-fetch from 1cur;
-close 1cur;
-end;
+DECLARE 1cur CURSOR FOR SELECT * FROM cur_test_02 ORDER BY c_id;
+FETCH NEXT FROM 1cur;
+CLOSE 1cur;
+COMMENT;
 
 --字母数字符号混合
 start transaction;
-cursor $_cur1 for select * from cur_test_01 order by 1;
-fetch from $_cur1;
-close $_cur1;
-end;
+DECLARE $_cur1 CURSOR FOR SELECT * FROM cur_test_02 ORDER BY c_id;
+FETCH NEXT FROM $_cur1;
+CLOSE $_cur1;
+COMMIT;
 
 drop table cur_test_02;
 
