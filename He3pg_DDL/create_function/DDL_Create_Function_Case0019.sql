@@ -1,4 +1,5 @@
--- @testpoint: 函数名由数字，字母，特殊符号组成
+-- @testpoint: 函数名由数字，字母，特殊符号组成;创建成功
+-- @owner: lvweijie
 drop function if exists "func_test1*#"(integer, integer);
 CREATE FUNCTION "func_test1*#"(integer, integer) RETURNS integer
     AS 'select $1 + $2;'

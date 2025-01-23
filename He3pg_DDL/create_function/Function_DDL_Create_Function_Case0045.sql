@@ -1,4 +1,5 @@
---  @testpoint:OUT参数模式后跟VARIADIC模式，函数创建成功
+-- @testpoint:OUT参数模式后跟VARIADIC模式，函数创建成功
+-- @owner: lvweijie
 DROP FUNCTION if EXISTS k_testfun6 (arg1 OUT integer,arg2 VARIADIC int[]);
 CREATE  FUNCTION k_testfun6 (arg1 OUT integer,arg2 VARIADIC int[]) RETURNS integer AS $$
         BEGIN

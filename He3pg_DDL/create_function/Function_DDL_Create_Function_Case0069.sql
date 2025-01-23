@@ -1,4 +1,5 @@
---  @testpoint:创建函数指定参数数据类型是日期/时间类型
+-- @testpoint:创建函数指定参数数据类型是日期/时间类型;成功创建
+-- @owner: lvweijie
 
 drop FUNCTION if EXISTS x_testfun7;
 --创建函数，指定参数数据类型是time without time zone

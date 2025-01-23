@@ -1,4 +1,5 @@
---  @testpoint:创建函数添加参数COST，估计函数的执行成本是0.0025
+-- @testpoint:创建函数添加参数COST，估计函数的执行成本是0.0025;成功创建
+-- @owner: lvweijie
 drop FUNCTION if EXISTS u_testfun1(c_int int);
 CREATE FUNCTION u_testfun1(c_int int) RETURNS int  AS $$
         BEGIN

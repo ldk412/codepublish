@@ -1,4 +1,5 @@
---  @testpoint:创建函数，不加参数
+-- @testpoint:创建函数，不加参数;创建成功
+-- @owner: lvweijie
 drop FUNCTION if EXISTS test1();
 CREATE FUNCTION test1()returns date AS $$
 BEGIN

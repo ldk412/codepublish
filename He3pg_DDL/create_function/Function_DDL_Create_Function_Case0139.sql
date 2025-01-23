@@ -1,4 +1,5 @@
---  @testpoint:定义 OUT 参数模式有两个，返回值设为 setof record
+-- @testpoint:定义 OUT 参数模式有两个，返回值设为 setof record
+-- @owner: lvweijie
 -- 先删除可能存在的同名函数
 DROP FUNCTION IF EXISTS x_testfun2;
 -- 创建函数，定义两个 OUT 参数

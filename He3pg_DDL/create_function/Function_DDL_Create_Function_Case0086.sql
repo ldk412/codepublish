@@ -1,4 +1,5 @@
---  @testpoint:返回一个包含多个输出参数的记录
+-- @testpoint:返回一个包含多个输出参数的记录;成功创建
+-- @owner: lvweijie
 drop FUNCTION  if EXISTS func_dup_sql(in int, out f1 int, out f2 text);
 --创建两个出参
  CREATE FUNCTION func_dup_sql(in int, out f1 int, out f2 text)

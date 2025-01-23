@@ -1,4 +1,5 @@
---  @testpoint:函数名由数字，字母，美元符号（$）组成，创建成功
+-- @owner: lvweijie
+-- @testpoint:函数名由数字，字母，美元符号（$）组成，创建成功
 drop function if exists func_test1$(integer, integer);
 CREATE FUNCTION func_test1$(integer, integer) RETURNS integer
     AS 'select $1 + $2;'

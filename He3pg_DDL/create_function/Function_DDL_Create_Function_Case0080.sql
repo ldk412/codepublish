@@ -1,4 +1,5 @@
---  @testpoint:创建函数，给两个参数都取默认值
+-- @testpoint:创建函数，给两个参数都取默认值;成功创建
+-- @owner: lvweijie
 drop FUNCTION if EXISTS x_testfun0;
 CREATE FUNCTION x_testfun0 (c_int int =2020,c_char char DEFAULT 'gauss')  RETURNS char  AS $$
         BEGIN

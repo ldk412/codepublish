@@ -1,4 +1,5 @@
---  @testpoint:创建函数，函数未返回集时，使用rows参数，合理报错
+-- @testpoint:创建函数，函数未返回集时，使用rows参数，合理报错
+-- @owner: lvweijie
 drop FUNCTION if EXISTS compute4;
 CREATE  FUNCTION compute4(i int, out result_1 bigint, out result_2 bigint)
 returns  int

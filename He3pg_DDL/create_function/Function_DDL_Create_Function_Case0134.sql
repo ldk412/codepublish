@@ -1,4 +1,5 @@
---  @testpoint:创建函数指定参数模式是VARIADIC，proargtypes字段显示参数的数据类型
+-- @testpoint:创建函数指定参数模式是VARIADIC，proargtypes字段显示参数的数据类型;成功创建
+-- @owner: lvweijie
 drop FUNCTION if EXISTS w_testfune;
 CREATE FUNCTION w_testfune (c_int VARIADIC int[] )  RETURNS int[]  AS $$
         BEGIN

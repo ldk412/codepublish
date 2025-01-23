@@ -1,4 +1,5 @@
---  @testpoint:创建函数时指定参数数据类型是integer，返回数据类型是别名int4，函数创建成功
+-- @testpoint:创建函数时指定参数数据类型是integer，返回数据类型是别名int4，函数创建成功
+-- @owner: lvweijie
 --预置条件，创建函数
 drop function if exists func_add_sql(integer, integer);
 CREATE FUNCTION func_add_sql(integer, integer) RETURNS int4

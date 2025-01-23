@@ -1,4 +1,5 @@
---  @testpoint:函数参数名有效值测试，以小写字母开头
+-- @owner: lvweijie
+-- @testpoint:函数参数名有效值测试，以小写字母开头;创建成功
  CREATE OR REPLACE FUNCTION func_increment1(test_func1 integer) RETURNS integer AS $$
         BEGIN
                 RETURN test_func1 + 1;
