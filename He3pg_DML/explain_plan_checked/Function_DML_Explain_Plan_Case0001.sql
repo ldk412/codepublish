@@ -1,4 +1,5 @@
 -- @testpoint: explain语句结合in子查询使用
+-- @owner: fanfada
 
 --建表
 drop table if exists explain_t1;

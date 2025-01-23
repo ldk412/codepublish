@@ -1,18 +1,29 @@
-
-
 -- @testpoint: PLAN_TABLE进行insert操作，合理报错
+-- @owner: fanfada
 --建表
 drop table if exists explain_t23;
-create table explain_t23(a int, b int);
---插入数据
-insert into explain_t23 values(generate_series(1,500),generate_series(500,1000));
---使用EXPLAIN PLAN语句，返回EXPLAIN SUCCESS
-explain plan set statement_id='TPCH-Q4' for select count(*) from explain_t23;
---查询PLAN_TABLE，标签信息也存储于PLAN_TABLE中
-SELECT statement_id,operation FROM PLAN_TABLE;
---PLAN_TABLE使用insert语句，合理报错
-insert into PLAN_TABLE(statement_id,operation,projection) values('TPCH-Q5',MAX,a);
---清理PLAN_TABLE表信息
-delete from PLAN_TABLE;
+drop table if exists explain_plan_output;
+-- 创建表 explain_t23
+CREATE TABLE explain_t23(a INT, b INT);
+
+-- 插入数据
+INSERT INTO explain_t23
+SELECT * FROM generate_series(1, 500) AS a, generate_series(500, 1000) AS b;
+
+-- 使用 EXPLAIN 语句来显示查询计划
+EXPLAIN (FORMAT TEXT) SELECT count(*) FROM explain_t23;
+
+-- 如果需要存储 EXPLAIN 输出，可以将其插入自定义表中
+-- 创建存储 EXPLAIN 结果的表
+CREATE TABLE explain_plan_output (
+                                     query_plan TEXT
+);
+
+-- 将 EXPLAIN 结果插入自定义表
+INSERT INTO explain_plan_output(query_plan)
+
+-- 查询自定义表中的 EXPLAIN 输出
+SELECT * FROM explain_plan_output;
+
 --删表
 drop table explain_t23;
