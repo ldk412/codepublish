@@ -1,5 +1,6 @@
 
 -- @testpoint: sql语句中同时出现窗口函数和子查询,sql执行成功
+-- @owner: yuchen
 
 --step01:创建表;expect:成功
 drop table if exists t_dml_select_0001;

@@ -1,5 +1,6 @@
 
 -- @testpoint: DQL语法，结合SELECT ... join内连接
+-- @owner: yuchen
 
 drop table if exists stu;
 create table stu(sno varchar(10) primary key,sname varchar(20),sage numeric(2),ssex varchar(5));
@@ -10,6 +11,7 @@ create table course(cno varchar(10),cname varchar(20),tno varchar(20),constraint
 drop table if exists sc;
 create table sc(sno varchar(10),cno varchar(10),score numeric(4,2),constraint pk_sc primary key (sno,cno));
 
+--expect:成功
 insert into stu values ('s001','张三',23,'男');
 insert into stu values ('s002','李四',23,'男');
 insert into stu values ('s003','吴鹏',25,'男');
@@ -21,10 +23,12 @@ insert into stu values ('s008','萧蓉',21,'女');
 insert into stu values ('s009','陈萧晓',23,'女');
 insert into stu values ('s010','陈美',22,'女');
 
+--expect:成功
 insert into teacher values ('t001', '刘阳');
 insert into teacher values ('t002', '谌燕');
 insert into teacher values ('t003', '胡明星');
 
+--expect:成功
 insert into course values ('c001','J2SE','t002');
 insert into course values ('c002','Java Web','t002');
 insert into course values ('c003','SSH','t001');
@@ -36,6 +40,7 @@ insert into course values ('c008','DIV+CSS','t001');
 insert into course values ('c009','PHP','t003');
 insert into course values ('c010','EJB3.0','t002');
 
+--expect:成功
 insert into sc values ('s001','c001',78.9);
 insert into sc values ('s002','c001',80.9);
 insert into sc values ('s003','c001',81.9);
@@ -45,6 +50,7 @@ insert into sc values ('s002','c002',72.9);
 insert into sc values ('s003','c002',81.9);
 insert into sc values ('s001','c003',59);
 
+--expect:成功
 select st.sname, cnum.score from stu st join (select  * from sc where cno in (select  co.cno  from course co join (select tno from teacher where tname = '谌燕') ten on (co.tno = ten.tno)) order by score desc) cnum on (st.sno = cnum.sno) order by 1,2;
 
 drop table stu;

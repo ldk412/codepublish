@@ -1,5 +1,6 @@
 
 -- @testpoint: DQL语法
+-- @owner: yuchen
 
 --step1:建表t_connect_001并插入数据，expect: 成功
 drop table if exists t_connect_001;

@@ -1,5 +1,6 @@
 
 -- @testpoint: sql中包含制表符，正常执行
+-- @owner: yuchen
 
 --step1: 创建表; expect: 成功
 create table t_dql_select_case071_1 (

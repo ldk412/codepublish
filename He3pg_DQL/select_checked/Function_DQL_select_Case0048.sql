@@ -1,6 +1,6 @@
--- @owner: songjing20
--- @date: 2024-7-12
+
 -- @testpoint: DQL语法
+-- @owner: yuchen
 
 --step1:建表并插入数据;expect:成功
 drop table if exists t_connect_001;

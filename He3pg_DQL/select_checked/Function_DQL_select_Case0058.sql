@@ -1,5 +1,6 @@
 
 -- @testpoint: rownum与order by 结合使用
+-- @owner: yuchen
 
 --step1:创建表样并插入数据;expect:成功
 drop table if exists test01;

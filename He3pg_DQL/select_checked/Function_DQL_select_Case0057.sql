@@ -1,5 +1,6 @@
 
 -- @testpoint: 多个子查询带有NULL目标列的union all语句测试
+-- @owner: yuchen
 
 --step1:创建表;expect:创建成功
 drop table if exists t_dml_select_0006;

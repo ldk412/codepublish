@@ -1,5 +1,6 @@
 
 -- @testpoint: DQL语法，结合多个分析函数
+-- @owner: yuchen
 
 drop table if exists t_agg_join_003;
 create table t_agg_join_003(id int,deptno int,name varchar(20),sal int,
@@ -34,6 +35,7 @@ end;
     $$;
 /
 
+--expect:成功
 select lead(b.c2, 2,null) over(partition by b.c1 order by b.id),
        MIN(b.c2) over(partition by b.c1 order by b.id),
        MAX(b.c2) over(partition by b.c1 order by b.id)
@@ -44,4 +46,3 @@ order by 1,2;
 
 drop table t_agg_join_003;
 drop table t_agg_join_004;
-

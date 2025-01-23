@@ -1,5 +1,6 @@
 
 -- @testpoint: DQL语法，结合内部操作符、内建函数、连接等
+-- @owner: yuchen
 
 drop table if exists t_agg_join_003;
 create table t_agg_join_003(id int,deptno int,name varchar(20),sal int,
@@ -32,8 +33,9 @@ begin
     end loop;
 end;
     $$;
--- /
+/
 
+--expect:成功
 select distinct trunc(VARIANCE(distinct b.c3::numeric),2), sum(distinct a.sal*a.deptno+100) from t_agg_join_003 a right join t_agg_join_004 b on a.id=b.id group by b.c2 order by 1,2;
 
 drop table t_agg_join_003;

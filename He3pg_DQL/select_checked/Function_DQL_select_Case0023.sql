@@ -1,6 +1,6 @@
--- @owner: qumin20145
--- @date: 2020-06-15
+
 -- @testpoint: DQL语法，结合SELECT ...right..join右连接
+-- @owner: yuchen
 
 drop table if exists stu;
 create table stu(sno varchar(10) primary key,sname varchar(20),sage numeric(2),ssex varchar(5));

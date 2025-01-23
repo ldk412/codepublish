@@ -1,5 +1,6 @@
 
 -- @testpoint: DQL语法，结合count(distinct *)
+-- @owner: yuchen
 
 drop table if exists t_agg_join_001;
 create table t_agg_join_001(id numeric,deptno numeric,name varchar(20),sal numeric);
@@ -29,7 +30,7 @@ insert into t_agg_join_003 values(8,2,'8aa',200,8,2,'8aa',200,8,2,'8aa',200,8,2,
 insert into t_agg_join_003 values(9,2,'9aa',20,9,2,'9aa',20,9,2,'9aa',20,9,2,'9aa',20);
 insert into t_agg_join_003 values(null,2,'10aa',30,null,2,'10aa',30,null,2,'10aa',30,null,2,'10aa',30);
 
-
+--expect:成功
 select count(distinct b.id), CORR(a.deptno,a.sal) from t_agg_join_001 a right join t_agg_join_003 b on a.name=b.name group by b.name2 order by 1;
 
 drop table t_agg_join_001;

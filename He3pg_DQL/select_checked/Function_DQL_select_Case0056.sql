@@ -1,5 +1,6 @@
 
 -- @testpoint: 使用rownum查询hash分区表,执行成功
+-- @owner: yuchen
 
 --step01:创建range分区表 expect:成功
 drop table if exists t_dql_test_0062;

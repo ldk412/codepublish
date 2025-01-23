@@ -1,5 +1,6 @@
 
 -- @testpoint: DQL语法，结合分析函数lag,LAST_VALUE
+-- @owner: yuchen
 
 drop table if exists t_agg_join_003;
 create table t_agg_join_003(id int,deptno int,name varchar(20),sal int,
@@ -34,6 +35,7 @@ end;
     $$;
 /
 
+--expect:成功
 select lag(b.c2, 2,null) over(partition by b.c1 order by b.id),LAST_VALUE(a.sal) over(partition by a.deptno order by a.id)  from t_agg_join_003 a left join t_agg_join_004 b on a.id2=b.id and a.sal=b.id order by 1,2;
 
 drop table t_agg_join_003;

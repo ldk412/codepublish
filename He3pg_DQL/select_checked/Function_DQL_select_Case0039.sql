@@ -1,5 +1,6 @@
 
 -- @testpoint: DQL语法，使用函数索引的字段
+-- @owner: yuchen
 
 drop table if exists t_agg_join_001;
 create table t_agg_join_001(id numeric,deptno numeric,name varchar(20),sal numeric);
@@ -33,10 +34,11 @@ insert into t_agg_join_003 values(null,2,'10aa',30,null,2,'10aa',30,null,2,'10aa
 
 drop index if exists ind_t_agg_join_001;
 create index index_003s on t_agg_join_003(upper(sal3::TEXT));
+
+--expect:成功
 select VAR_POP(a.sal3), max(abs(b.sal)) from t_agg_join_003 a full join t_agg_join_001 b on a.id2=b.id where a.sal3>=99 group by a.deptno order by 1,2;
 
 select VAR_POP(b.deptno), max(abs(a.sal3)) from t_agg_join_003 a right join t_agg_join_001 b on a.id2=b.id where a.sal3>=99 group by a.deptno order by 1,2;
 
 drop table t_agg_join_001;
 drop table t_agg_join_003;
-

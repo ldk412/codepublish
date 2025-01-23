@@ -1,5 +1,6 @@
 
 -- @testpoint: 验证子查询及外部查询表的别名
+-- @owner: yuchen
 
 --step1:创建查询表;expect:创建成功
 drop table if exists t_connect_0050_01;

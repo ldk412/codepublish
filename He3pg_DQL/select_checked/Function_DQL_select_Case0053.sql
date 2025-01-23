@@ -1,5 +1,6 @@
 
 -- @testpoint: 两个bool类型进行union，执行成功
+-- @owner: yuchen
 
 --step01:创建表;expect:成功
 drop table if exists t_dml_select_0002_1;

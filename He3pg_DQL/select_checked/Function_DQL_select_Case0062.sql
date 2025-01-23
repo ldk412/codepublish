@@ -1,6 +1,6 @@
--- @owner: @li-xin12345
--- @date: 2023/1/29
+
 -- @testpoint: max_parallel_workers_per_gather=max_parallel_workers_per_gather=4时，执行full join查询皆能成功
+-- @owner: yuchen
 
 -- step1:建表并插入数据;expect:成功
 drop table if exists t_select_0070;

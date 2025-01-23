@@ -1,5 +1,6 @@
 
 -- @testpoint: full join查询sql
+-- @owner: yuchen
 
 --step1:创建表;expect:成功
 drop table if exists test, test2 cascade;

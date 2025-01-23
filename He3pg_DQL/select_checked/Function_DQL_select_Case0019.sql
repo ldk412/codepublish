@@ -1,5 +1,6 @@
 
 -- @testpoint: DQL语法，测试count distinct：多个列+多个distinct
+-- @owner: yuchen
 
 drop table if exists all_datatype_tbl;
 create table all_datatype_tbl(
@@ -16,6 +17,7 @@ c_blob bytea,
 c_timestamp timestamp,
 c_interval interval day to second);
 
+--expect:成功
 insert into all_datatype_tbl(c_id) values(123),(456),(789),(654),(321);
 insert into all_datatype_tbl(c_boolean) values(true),(false),(false),(false),(null);
 insert into all_datatype_tbl(c_integer) values(-100),(100),(-2147483648),(2147483647),(null);
@@ -29,9 +31,11 @@ insert into all_datatype_tbl(c_blob) values('10101011111111111111111111111111111
 insert into all_datatype_tbl(c_timestamp) values(TO_DATE('2018-06-28 13:14:15', 'YYYY-MM-DD HH24:MI:SS')),(TO_DATE('2018-JUN-28 01:14:15', 'YYYY-MON-DD HH:MI:SS')),(null);
 insert into all_datatype_tbl(c_interval) values('12 12:3:4.1234'),(null);
 
+--expect:成功
 drop table if exists datatype_tbl8;
 create table datatype_tbl8 as select distinct count(distinct c_real) c1, count(distinct c_real) c2 from all_datatype_tbl;
 
+--expect:成功
 select * from datatype_tbl8 order by 1;
 
 drop table all_datatype_tbl;

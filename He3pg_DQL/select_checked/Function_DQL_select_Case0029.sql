@@ -1,8 +1,11 @@
 
 -- @testpoint: DQL语法，结合SELECT...having
+-- @owner: yuchen
 
 drop table if exists select_test_tab;
 create table select_test_tab(id numeric,name varchar(30),age numeric);
+
+--expect:成功
 insert into select_test_tab values(1,'aaa',10);
 insert into select_test_tab values(2,'bbb',12);
 insert into select_test_tab values(3,'ccc',14);
@@ -18,5 +21,8 @@ insert into select_test_tab values(4,'cee',25);
 insert into select_test_tab values(4,'gee',22);
 insert into select_test_tab values(5,'fee',21);
 insert into select_test_tab values(5,'iee',28);
+
+--expect:成功
 select id,count(id) from select_test_tab where age>18 group by id having count(id)>1 order by 1,2;
+
 drop table if exists select_test_tab;

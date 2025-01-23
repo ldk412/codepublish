@@ -1,4 +1,5 @@
 -- @testpoint: select嵌套测试，最内层数据为浮点数
+-- @owner: yuchen
 
 --step1:创建表样;expect:成功
 drop table if exists t_select_0054;

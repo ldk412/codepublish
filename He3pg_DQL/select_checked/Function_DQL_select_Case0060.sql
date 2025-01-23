@@ -1,5 +1,6 @@
 
 -- @testpoint: 设置query_dop=4时，执行intersect查询成功
+-- @owner: yuchen
 
 -- step1:建表并插入数据;expect:成功
 drop table if exists t_select_0068_01;

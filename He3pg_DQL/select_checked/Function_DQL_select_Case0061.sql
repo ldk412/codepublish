@@ -1,5 +1,6 @@
 
 -- @testpoint: max_parallel_workers_per_gather为4时执行含cube和windows的查询成功
+-- @owner: yuchen
 
 -- step1:设置set max_parallel_workers_per_gather=4;expect:成功
 set max_parallel_workers_per_gather=4;
@@ -31,4 +32,3 @@ order by 1;
 -- step4:清理环境;expect:成功
 drop table if exists t_select_0069;
 set max_parallel_workers_per_gather=4;
-

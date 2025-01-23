@@ -1,5 +1,6 @@
 
 -- @testpoint: DQL语法，结合窗口函数FIRST_VALUE,CUME_DIST
+-- @owner: yuchen
 
 drop table if exists t_agg_join_003;
 create table t_agg_join_003(id int,deptno int,name varchar(20),sal int,
@@ -34,6 +35,7 @@ end;
     $$;
 /
 
+--expect:成功
 select FIRST_VALUE(b.c2) over(partition by b.c1 order by b.id),CUME_DIST() over(partition by a.deptno order by a.id)  from t_agg_join_003 a left join t_agg_join_004 b on a.id2=b.id order by 1,2 limit 10;
 select FIRST_VALUE(b.c2) over(partition by b.c1 order by b.id),CUME_DIST() over(partition by a.deptno order by a.id)  from t_agg_join_003 a full join t_agg_join_004 b on a.id2=b.id and a.sal=b.id order by 1,2 limit 10;
 

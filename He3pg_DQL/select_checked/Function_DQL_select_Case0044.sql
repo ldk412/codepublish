@@ -1,5 +1,6 @@
 
 -- @testpoint: DQL语法，结合外部操作符
+-- @owner: yuchen
 
 drop table if exists t_agg_join_003;
 create table t_agg_join_003(id int,deptno int,name varchar(20),sal int,
@@ -34,6 +35,7 @@ end;
     $$;
 /
 
+--expect:成功
 select distinct substr((VARIANCE(distinct b.c3::numeric))::text,1,10), ceil(VAR_SAMP( a.sal*a.deptno+100))*100/50 from t_agg_join_003 a right join t_agg_join_004 b on a.id=b.id group by b.c1 order by 1,2;
 
 select distinct substr((VARIANCE(distinct b.c3::numeric))::text,1,10)||ceil(VAR_SAMP( a.sal*a.deptno+100))*100/50 from t_agg_join_003 a right join t_agg_join_004 b on a.id=b.id group by b.c1 order by 1;

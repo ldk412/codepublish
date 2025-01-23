@@ -1,5 +1,6 @@
 
 -- @testpoint: DQL语法，结合for循环语句及内建函数char_length
+-- @owner: yuchen
 
 drop table if exists t_agg_join_004; 
 create table t_agg_join_004 (id int,c1 varchar(8000),c2 varchar(8000),c3 varchar(8000));
@@ -21,8 +22,8 @@ end;
 $$;
 /
 
+--expect:成功
 select char_length(c1) from t_agg_join_004 where id < 10;
 select char_length(c2) from t_agg_join_004 where id > 2000 limit 10;
 
 drop table t_agg_join_004;
-

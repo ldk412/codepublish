@@ -1,5 +1,6 @@
 
 -- @testpoint: DQL语法，结合内建函数转化字段
+-- @owner: yuchen
 
 drop table if exists t_agg_join_003;
 create table t_agg_join_003(id int,deptno int,name varchar(20),sal int,
@@ -33,6 +34,7 @@ end;
     $$;
 /
 
+--expect:成功
 select trunc(sum(distinct power(b.c2::numeric,2))), STDDEV(a.sal) from t_agg_join_003 a right join t_agg_join_004 b on a.id=b.id group by a.id order by 1,2;
 
 drop table t_agg_join_003;
