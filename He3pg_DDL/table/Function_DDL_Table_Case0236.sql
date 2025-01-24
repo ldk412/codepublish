@@ -1,4 +1,4 @@
--- @testpoint: 重命名表的约束为NOT NULL ENABLE
+-- @testpoint: 重命名表的约束为NOT NULL
 DROP TABLE IF EXISTS re_warehouse cascade;
 CREATE TABLE re_warehouse
 (
@@ -18,5 +18,5 @@ CREATE TABLE re_warehouse
     W_GMT_OFFSET             decimal(5,2)
 );
 ALTER TABLE IF EXISTS re_warehouse
-    modify  W_WAREHOUSE_ID NOT NULL ENABLE;
+    alter column W_WAREHOUSE_ID set NOT NULL ;
 DROP TABLE IF EXISTS re_warehouse;

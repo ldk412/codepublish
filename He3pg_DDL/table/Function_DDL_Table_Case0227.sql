@@ -18,6 +18,6 @@ CREATE TABLE warehouse_t11
     W_ZIP                     CHAR(10)                      ,
     W_COUNTRY                 VARCHAR(20)                   ,
     W_GMT_OFFSET             decimal(5,2),
-    PARTIAL CLUSTER KEY(W_WAREHOUSE_SK, W_WAREHOUSE_ID)
-) WITH (ORIENTATION = COLUMN);
+    primary KEY(W_WAREHOUSE_SK, W_WAREHOUSE_ID)
+) ;
 DROP TABLE IF EXISTS warehouse_t11;

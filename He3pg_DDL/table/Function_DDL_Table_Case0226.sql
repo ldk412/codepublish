@@ -17,7 +17,7 @@ CREATE TABLE warehouse_t10
     W_ZIP                     CHAR(10)                      ,
     W_COUNTRY                 VARCHAR(20)                   ,
     W_GMT_OFFSET             decimal(5,2)
-) WITH (ORIENTATION = COLUMN);
+) ;
 DROP TABLE IF EXISTS warehouse_t10;
 
 

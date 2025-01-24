@@ -8,11 +8,11 @@ c2 bigint,
 c3 varchar(20)
 );
 insert into alter_table_tb001 values('11',null,'sss');
-insert into alter_table_tb001 values('21','','sss');
+insert into alter_table_tb001 values('21',null,'sss');
 insert into alter_table_tb001 values('31',66,'');
 insert into alter_table_tb001 values('41',66,null);
 
-alter table alter_table_tb001 modify c3 varchar(50);
-alter table alter_table_tb001 modify c3  not null;  --error
+alter table alter_table_tb001 alter column c3 type varchar(50);
+alter table alter_table_tb001 alter column c3 set not null;  --error
 
 drop table if exists alter_table_tb001;

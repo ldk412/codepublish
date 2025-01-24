@@ -2,10 +2,10 @@
 drop table if exists test;
 drop table if exists tb_1;
 create table test(
-id              NUMBER(7) CONSTRAINT s_longtext_id_nn NOT NULL,
-use_filename    VARCHAR2(20) default 'upgrade',
-filename        VARCHAR2(255) default null,
-text            VARCHAR2(2000)
+id              NUMERIC(7) CONSTRAINT s_longtext_id_nn NOT NULL,
+use_filename    VARCHAR(20) default 'upgrade',
+filename        VARCHAR(255) default null,
+text            VARCHAR(2000)
 );
 create table tb_1 as select * from test;
 drop table if exists test;

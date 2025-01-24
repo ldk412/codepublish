@@ -14,7 +14,7 @@ insert into al_table_5 values ('',8);
 ALTER TABLE al_table_5 rename constraint con_al_table_5_1 to con_al_table_5_3;
 --defult ''
 drop table if exists al_table_5;
-CREATE TABLE al_table_5 (c1 VARCHAR(255) default '',c2 int default '');
+CREATE TABLE al_table_5 (c1 VARCHAR(255) default '',c2 int default null);
 insert into al_table_5 values ('ddd',1);
 insert into al_table_5 values ('',2);
 insert into al_table_5 values (null,3);

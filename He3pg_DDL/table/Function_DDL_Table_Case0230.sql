@@ -1,6 +1,6 @@
 -- @testpoint: 修改表的所有者
 
-DROP USER IF EXISTS joe CASCADE;
+DROP USER IF EXISTS joe ;
 DROP TABLE IF EXISTS warehouse_t2;
 CREATE TABLE warehouse_t2
 (
@@ -19,7 +19,8 @@ CREATE TABLE warehouse_t2
     W_COUNTRY                 VARCHAR(20)                   ,
     W_GMT_OFFSET             decimal(5,2)
 );
-CREATE user joe IDENTIFIED BY 'Bigdata@123';
+CREATE user joe with password 'Bigdata@123';
 ALTER TABLE IF EXISTS warehouse_t2 OWNER TO joe;
-DROP USER IF EXISTS joe CASCADE;
+DROP USER IF EXISTS joe ;
 DROP TABLE IF EXISTS warehouse_t2;
+DROP USER IF EXISTS joe ;

@@ -17,16 +17,17 @@ c_char_1 char(8000),
 c_character_3 character(100),
 c_char_2 char(8000),
 c_text text,
-c_nvarchar2 nvarchar2(2000),
+c_nvarchar2 varchar(2000),
 c_timestamp_1 timestamp without time zone  ,
 c_timestamp_2 timestamp with time zone ,
 c_date date
-)partition by range (c_timestamp_1)
-(
-partition hash_partition_table_004_01  values less than ('1954-2-6 13:12:12.2356'),
-partition hash_partition_table_004_02  values less than ('1964-2-6 13:12:12.2356'),
-partition hash_partition_table_004_03  values less than ('2064-2-6 13:12:12.2356')
-);
+)partition by range (c_timestamp_1);
+create table hash_partition_table_004_01 partition of partition_table_004
+    for values from ('1900-2-6 13:12:12.2356') to ( '1954-2-6 13:12:12.2356' );
+create table hash_partition_table_004_02 partition of partition_table_004
+    for values from ('1954-2-7 13:12:12.2356') to ( '1964-2-6 13:12:12.2356' );
+create table hash_partition_table_004_03 partition of partition_table_004
+    for values from ('1964-2-7 13:12:12.2356') to ( '2064-2-6 13:12:12.2356' );
 --I2.插入数据
 --S1.向表中插入数据
 insert into partition_table_004
@@ -39,12 +40,12 @@ insert into partition_table_004
 update partition_table_004 set c_timestamp_1='1953-01-14 13:12:12.2356', c_timestamp_2='1953-01-15 13:12:12.2356' , c_date='1953-01-16 13:12:12' ;
 
 --I4.查询数据
---S1.查询数据，验证上上步更新操作
+--S1.查询数据，验证上上步更新操作,pg不支持trim时间类型
 select trim(c_timestamp_1),trim(c_timestamp_2),trim(c_date) from partition_table_004;
 --I5.删除表数据
 --S1.删除表的全部数据
 delete from partition_table_004;
 --I6.查询数据
---S1.查询数据，验证上步删除数据
+--S1.查询数据，验证上步删除数据,pg不支持trim时间类型
 select trim(c_timestamp_1),trim(c_timestamp_2),trim(c_date) from partition_table_004;
 drop table if exists partition_table_004;

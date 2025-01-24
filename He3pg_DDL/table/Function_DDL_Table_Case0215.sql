@@ -2,7 +2,7 @@
 
 
 DROP TABLE IF EXISTS tools;
-create table tools(wide number(10,0),highs number(20,0));
+create table tools(wide numeric(10,0),highs numeric(20,0));
 insert into tools values(10,24);
 commit;
 drop table if exists tools_1;

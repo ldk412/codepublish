@@ -8,7 +8,7 @@ c2 bigint,
 c3 varchar(20)
 );
 insert into alter_table_tb002 values('11',null,'sss');
-insert into alter_table_tb002 values('21','','sss');
+insert into alter_table_tb002 values('21',null,'sss');
 insert into alter_table_tb002 values('31',66,'');
 insert into alter_table_tb002 values('41',66,null);
 
@@ -16,5 +16,5 @@ insert into alter_table_tb002 values('41',66,null);
 ALTER TABLE alter_table_tb002 ADD CONSTRAINT UN_ID UNIQUE(c3); --ERROR
 ALTER TABLE alter_table_tb002 ADD CONSTRAINT UN_ID UNIQUE(c1);
 
-alter table alter_table_tb002 modify c1 not null;
+alter table alter_table_tb002 alter column c1 set not null;
 drop table if exists alter_table_tb002;

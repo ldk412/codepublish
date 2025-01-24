@@ -9,7 +9,6 @@ insert into al_table_7 values ('',4);
 insert into al_table_7 values (null,5);
 ALTER TABLE al_table_7 add constraint al_table_7_1 check(c1 != ''); --error
 insert into al_table_7 values ('',7);
-insert into al_table_7 values ('','');
 ALTER TABLE al_table_7 rename constraint al_table_7_1 to al_table_7_2;  --error
 insert into al_table_7 values ('84',7);
 insert into al_table_7 values ('',4);
@@ -23,8 +22,8 @@ insert into al_table_7 values ('q',4);
 insert into al_table_7 values ('ed',5);
 ALTER TABLE al_table_7 add constraint al_table_7_1 check(c1 != '');
 insert into al_table_7 values ('84',7);
-insert into al_table_7 values ('',8);
+insert into al_table_7 values ('',8); --error
 ALTER TABLE al_table_7 rename constraint al_table_7_1 to al_table_7_2;
 insert into al_table_7 values ('84',7);
-insert into al_table_7 values ('',4);
+insert into al_table_7 values ('',4); --error
 drop table if exists al_table_7;
