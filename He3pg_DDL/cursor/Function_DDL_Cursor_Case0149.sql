@@ -1,4 +1,4 @@
-
+--  @owner: liangxiaohai
 --  @testpoint:结合存储过程，隐式游标，结合create语句，属性%NOTFOUND的使用；
 
 --前置条件

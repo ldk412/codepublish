@@ -1,4 +1,4 @@
-
+--  @owner: liangxiaohai
 --  @testpoint:结合存储过程，显式游标，属性%FOUND的使用；
 
 -- 前置条件

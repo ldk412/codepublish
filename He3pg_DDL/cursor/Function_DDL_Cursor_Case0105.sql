@@ -1,3 +1,4 @@
+--  @owner: liangxiaohai
 -- @testpoint:结合存储过程，显式游标，定义静态游标，提取不同名游标，合理报错；
 
 -- 前置条件

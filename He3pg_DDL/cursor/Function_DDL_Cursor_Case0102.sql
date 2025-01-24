@@ -1,4 +1,4 @@
-
+--  @owner: liangxiaohai
 --  @testpoint:结合存储过程，定义动态游标，打开动态游标，结合select查询子句命令；
 
 -- 前置条件

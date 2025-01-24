@@ -1,4 +1,4 @@
-
+--  @owner: liangxiaohai
 --  @testpoint:结合存储过程，显式游标，定义静态游标，提取多个游标到同一变量；
 
 -- 前置条件

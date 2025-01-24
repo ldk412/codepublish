@@ -1,4 +1,4 @@
-
+--  @owner: liangxiaohai
 --  @testpoint:结合存储过程，显式游标，属性%ROWCOUNT的使用,返回已从游标中读取的记录数；
 
 -- 前置条件

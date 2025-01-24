@@ -1,4 +1,4 @@
-
+--  @owner: liangxiaohai
 -- @testpoint: 结合存储过程，隐式游标，游标名不为SQL，合理报错；
 
 
