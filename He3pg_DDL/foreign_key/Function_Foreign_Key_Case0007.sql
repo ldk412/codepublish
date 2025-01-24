@@ -1,6 +1,5 @@
-
+-- @owner: linruichao
 -- @testpoint: 测试外键表对临时表的支持情况，合理报错
-
 
 --测试点1：父表为临时表（会话级本地临时表），子表为行存表
 drop table if exists student;
@@ -17,6 +16,7 @@ create table student
 );
 drop table if exists student;
 drop table if exists teacher;
+
 --测试点2：父表为行存表，子表为临时表（事务级本地临时表）
 START TRANSACTION;
 drop table if exists student;
@@ -34,6 +34,7 @@ create temporary table student
 drop table if exists student;
 drop table if exists teacher;
 END;
+
 --测试点3：父表为临时表，子表为临时表
 --3.1 父表为事务级本地临时表，子表为事务级本地临时表
 START TRANSACTION;
@@ -59,6 +60,7 @@ select * from student;
 drop table if exists student;
 drop table if exists teacher;
 END;
+
 --3.2 父表为会话级本地临时表，子表为会话级本地临时表
 drop table if exists student;
 drop table if exists teacher;
@@ -81,6 +83,7 @@ delete from teacher where t_id = 2017100001;
 select * from student;
 drop table if exists student;
 drop table if exists teacher;
+
 --3.3 父表为事务级临时表，子表为会话级临时表
 drop table if exists student;
 drop table if exists teacher;
@@ -107,6 +110,7 @@ select * from student;
 drop table if exists student;
 drop table if exists teacher;
 end;
+
 --3.4 父表为会话级临时表，子表为事务级临时表
 drop table if exists student;
 drop table if exists teacher;
@@ -134,6 +138,7 @@ select * from student;
 drop table if exists student;
 drop table if exists teacher;
 end;
+
 --测试点4：父表，子表是同一个表
 --4.1 事务级本地临时表
 drop table if exists student;
@@ -154,6 +159,7 @@ delete student where s_id = 2017200002;
 select * from student;
 drop table if exists student;
 end;
+
 --4.2 会话级本地临时表
 drop table if exists student;
 create temporary table student
