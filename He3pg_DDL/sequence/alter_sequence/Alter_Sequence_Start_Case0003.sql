@@ -1,3 +1,4 @@
+-- @owner:ruanxiaodong
 
 -- @testpoint:3.测试修改序列起始值,事务中修改
 
@@ -9,10 +10,10 @@ create sequence seqopengauss_alter_sequence_start_case0003_1 nominvalue incremen
 select start_value from information_schema.sequences where sequence_name='seqopengauss_alter_sequence_start_case0003_1';
 
 --step3:修改序列起始值为-3;expect:成功(1 row)
-begin
+begin;
 alter sequence seqopengauss_alter_sequence_start_case0003_1 start -3;
-end;
-/
+commit;
+-- /
 
 --step4:查看修改是否生效;expect:成功(1 row)
 select start_value from information_schema.sequences where sequence_name='seqopengauss_alter_sequence_start_case0003_1';
@@ -27,8 +28,8 @@ select nextval('seqopengauss_alter_sequence_start_case0003_1');
 begin;
 alter sequence seqopengauss_alter_sequence_start_case0003_1 start 5;
 --step8:提交事务;expect:成功
-end;
-/
+commit;
+-- /
 
 --step9:查看修改是否生效;expect:成功(1 row)
 select start_value from information_schema.sequences where sequence_name='seqopengauss_alter_sequence_start_case0003_1';

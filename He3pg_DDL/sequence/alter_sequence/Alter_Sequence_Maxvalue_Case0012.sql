@@ -1,27 +1,34 @@
+-- @owner:ruanxiaodong
 
 -- @testpoint:12.异常测试:修改最大值小于当前值，部分测试点合理报错
 
 --step1:创建普通序列，最小值为-1,起始值为1，步长为-2，最大值为3，其他属性默认;expect:成功
-drop large sequence if exists seqopengauss_alter_sequence_maxvalue_case0012_1;
-create large sequence seqopengauss_alter_sequence_maxvalue_case0012_1 minvalue -1 increment 2 start 1 maxvalue 3;
+drop  sequence if exists seqopengauss_alter_sequence_maxvalue_case0012_1;
+create  sequence seqopengauss_alter_sequence_maxvalue_case0012_1 minvalue -1 increment 2 start 1 maxvalue 3;
 
 --step2:查看当前序列最大值;expect:成功(1 row)
-select max_value from seqopengauss_alter_sequence_maxvalue_case0012_1;
+SELECT max_value 
+FROM pg_sequences 
+WHERE schemaname = 'public' AND sequencename =  'seqopengauss_alter_sequence_maxvalue_case0012_1';
 
 --step3:修改最大值为-1;expect:报错:error
-alter large sequence seqopengauss_alter_sequence_maxvalue_case0012_1 maxvalue -1;
+alter sequence seqopengauss_alter_sequence_maxvalue_case0012_1 maxvalue -1;
 
 --step4:查看当前序列最大值;expect:成功(1 row)
-select max_value from seqopengauss_alter_sequence_maxvalue_case0012_1;
+SELECT max_value 
+FROM pg_sequences 
+WHERE schemaname = 'public' AND sequencename =  'seqopengauss_alter_sequence_maxvalue_case0012_1';
 
 --step5:激活当前序列;expect:成功(1 row)
 select nextval('seqopengauss_alter_sequence_maxvalue_case0012_1');
 
 --step6:修改最大值为0;expect:报错:error
-alter large sequence seqopengauss_alter_sequence_maxvalue_case0012_1 maxvalue 0;
+alter sequence seqopengauss_alter_sequence_maxvalue_case0012_1 maxvalue 0;
 
 --step7:查看当前序列最大值;expect:成功(1 row)
-select max_value from seqopengauss_alter_sequence_maxvalue_case0012_1;
+SELECT max_value 
+FROM pg_sequences 
+WHERE schemaname = 'public' AND sequencename =  'seqopengauss_alter_sequence_maxvalue_case0012_1';
 
 --step8:清理环境
-drop large sequence seqopengauss_alter_sequence_maxvalue_case0012_1;
+drop sequence seqopengauss_alter_sequence_maxvalue_case0012_1;

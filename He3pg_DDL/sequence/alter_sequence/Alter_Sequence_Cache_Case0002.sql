@@ -1,3 +1,4 @@
+-- @owner:ruanxiaodong
 -- @testpoint:2.测试修改序列缓存值
 
 --step1:创建一个普通序列，cache值为10，其他属性默认;expect:成功(1 row)

@@ -1,3 +1,4 @@
+-- @owner:ruanxiaodong
 
 -- @testpoint:2.测试列归属序列是否可以生效，部分测试点合理报错
 

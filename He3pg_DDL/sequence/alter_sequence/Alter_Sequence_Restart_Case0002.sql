@@ -1,3 +1,4 @@
+-- @owner:ruanxiaodong
 
 -- @testpoint:2.测试修改序列下一个值，在事务中修改
 
@@ -11,8 +12,8 @@ select last_value from seqopengauss_alter_sequence_restart_case0002_1;
 --step3:修改序列下一个值为3;expect:成功
 begin;
 alter sequence seqopengauss_alter_sequence_restart_case0002_1 restart 3;
-end;
-/
+commit;
+-- /
 
 --step4:查看修改是否生效;expect:成功(1 row)
 select last_value from seqopengauss_alter_sequence_restart_case0002_1;
@@ -27,8 +28,8 @@ select nextval('seqopengauss_alter_sequence_restart_case0002_1');
 begin;
 alter sequence seqopengauss_alter_sequence_restart_case0002_1 restart 0;
 --step8:提交事务后验证序列是否正常
-end;
-/
+commit;
+-- /
 
 --step9:查看修改是否生效;expect:成功(1 row)
 select last_value from seqopengauss_alter_sequence_restart_case0002_1;

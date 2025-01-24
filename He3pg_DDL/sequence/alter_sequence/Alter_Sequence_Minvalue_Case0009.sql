@@ -1,12 +1,13 @@
+-- @owner:ruanxiaodong
 
 -- @testpoint:9.测试修改字段最小值，由小改大
 
 --step1:创建普通序列，最小值为-1,起始值为3，步长为-2，最大值为3，其他属性默认;expect:成功
-drop large sequence if exists seqopengauss_alter_sequence_minvalue_case0009_1;
-create large sequence seqopengauss_alter_sequence_minvalue_case0009_1 minvalue -1 increment -2 start 3 maxvalue 3;
+drop sequence if exists seqopengauss_alter_sequence_minvalue_case0009_1;
+create sequence seqopengauss_alter_sequence_minvalue_case0009_1 minvalue -1 increment -2 start 3 maxvalue 3;
 
 --step2:查看序列当前最小值;expect:成功(1 row)
-select min_value from seqopengauss_alter_sequence_minvalue_case0009_1;
+SELECT min_value FROM pg_sequences WHERE schemaname = 'public' AND sequencename =  'seqopengauss_alter_sequence_minvalue_case0009_1';
 
 --step3:激活当前序列;expect:成功(1 row)
 select nextval('seqopengauss_alter_sequence_minvalue_case0009_1');
@@ -24,10 +25,10 @@ select nextval('seqopengauss_alter_sequence_minvalue_case0009_1');
 select setval('seqopengauss_alter_sequence_minvalue_case0009_1',3);
 
 --step8:修改序列最小值为1;expect:成功
-alter large sequence seqopengauss_alter_sequence_minvalue_case0009_1 minvalue 1;
+alter sequence seqopengauss_alter_sequence_minvalue_case0009_1 minvalue 1;
 
 --step9:查看序列当前最小值;expect:成功(1 row)
-select min_value from seqopengauss_alter_sequence_minvalue_case0009_1;
+SELECT min_value FROM pg_sequences WHERE schemaname = 'public' AND sequencename =  'seqopengauss_alter_sequence_minvalue_case0009_1';
 
 --step10:验证修改是否生效;expect:成功(1 row)
 select nextval('seqopengauss_alter_sequence_minvalue_case0009_1');
@@ -36,4 +37,4 @@ select nextval('seqopengauss_alter_sequence_minvalue_case0009_1');
 select nextval('seqopengauss_alter_sequence_minvalue_case0009_1');
 
 --step12:清理环境;expect:成功
-drop large sequence seqopengauss_alter_sequence_minvalue_case0009_1;
+drop sequence seqopengauss_alter_sequence_minvalue_case0009_1;

@@ -1,3 +1,4 @@
+-- @owner:ruanxiaodong
 --  @testpoint:分别调用nextval、setval、currval函数,执行ALTER SEQUENCE语句
 --创建序列
 drop SEQUENCE if exists serial_d;

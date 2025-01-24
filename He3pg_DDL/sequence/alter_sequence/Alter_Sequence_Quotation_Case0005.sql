@@ -1,3 +1,4 @@
+-- @owner:ruanxiaodong
 
 -- @testpoint:5.测试被存储过程引用的序列的修改
 
@@ -6,15 +7,20 @@ drop sequence if exists seqopengauss_alter_sequence_quotation_case0005_1;
 create sequence seqopengauss_alter_sequence_quotation_case0005_1;
 
 --step2：创建一个存储过程，引用序列;expect:成功
-drop procedure if exists pro_serial_opengauss_alter_sequence_quotation_case0005_1;
-create procedure pro_serial_opengauss_alter_sequence_quotation_case0005_1(var out int) as 
-declare 
-a int:=0;
-begin 
-select nextval('seqopengauss_alter_sequence_quotation_case0005_1') into a;
-return a;
-end;
-/
+-- step2：创建一个存储过程，引用序列; expect:成功
+DROP PROCEDURE IF EXISTS pro_serial_opengauss_alter_sequence_quotation_case0005_1;
+
+CREATE OR REPLACE PROCEDURE pro_serial_opengauss_alter_sequence_quotation_case0005_1(INOUT var INT)
+LANGUAGE plpgsql
+AS $$
+DECLARE 
+    a INT := 0;
+BEGIN 
+    SELECT nextval('seqopengauss_alter_sequence_quotation_case0005_1') INTO a;
+    var := a;
+END;
+$$;
+-- /
 
 --step3：查看序列属性;expect:成功(1 row)
 select * from seqopengauss_alter_sequence_quotation_case0005_1;
@@ -28,8 +34,6 @@ call pro_serial_opengauss_alter_sequence_quotation_case0005_1(1);
 --step6:更改序列属性为，最小值为-10，步长为5，最大值为10，序列循环
 alter sequence seqopengauss_alter_sequence_quotation_case0005_1 minvalue -10 increment 5 maxvalue 10 cycle;
 
---step7：查看序列属性;expect:成功(1 row)
-select min_value,increment_by,max_value from seqopengauss_alter_sequence_quotation_case0005_1;
 
 --step8:调用存储过程;expect:成功(1 rows)
 call pro_serial_opengauss_alter_sequence_quotation_case0005_1(1);

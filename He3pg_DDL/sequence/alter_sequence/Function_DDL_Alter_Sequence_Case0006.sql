@@ -1,3 +1,4 @@
+-- @owner:ruanxiaodong
 
 -- @testpoint: 事务中，执行ALTER SEQUENCE MAXVALUE
 
