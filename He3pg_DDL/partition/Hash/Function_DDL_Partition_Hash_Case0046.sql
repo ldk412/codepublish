@@ -1,4 +1,5 @@
 -- @testpoint: Hash分区表结合表约束（PRIMARY KEY） 重复插入相同的值，第二次合理报错
+-- @owner: fanfada
 
 --step1：创建hash分区表 expect：成功
 drop table if exists partition_hash_tab;

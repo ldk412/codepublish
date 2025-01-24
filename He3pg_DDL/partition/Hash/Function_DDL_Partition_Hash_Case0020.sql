@@ -1,4 +1,5 @@
 -- @testpoint: 创建普通hash分区表，并更改分区表的所属表空间 合理报错
+-- @owner: fanfada
 
 --step1：创建表空间 except：成功
 drop tablespace if exists tabspace01;

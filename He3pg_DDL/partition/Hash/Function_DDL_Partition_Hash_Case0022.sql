@@ -1,4 +1,5 @@
 -- @testpoint: 创建普通hash分区表，结合函数
+-- @owner: fanfada
 
 --step1：创建hash分区表 expect：成功
 drop table if exists partition_hash_tab;

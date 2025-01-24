@@ -1,10 +1,11 @@
 -- @testpoint: Hash分区表结合表约束（unique） 重复插入相同的值，第二次合理报错
+-- @owner: fanfada
 
 --step1：创建hash分区表 expect：成功
 drop table if exists partition_hash_tab;
 create table partition_hash_tab
 (
-    id           INTEGER unique, -- 使用 INTEGER 替代 NUMBER(7)，并添加唯一约束
+    id           INTEGER unique,
     use_filename VARCHAR(20),
     filename     VARCHAR(255),
     text         VARCHAR(2000)

@@ -1,4 +1,5 @@
 -- @testpoint: Hash分区表结合if not exists
+-- @owner: fanfada
 
 --step1：创建hash分区表 expect：成功
 drop table if exists partition_hash_tab;

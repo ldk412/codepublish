@@ -1,4 +1,5 @@
 -- @testpoint: Hash分区表结合列约束（not null）
+-- @owner: fanfada
 
 --step1：创建Hash分区表 expect：成功
 DROP TABLE IF EXISTS partition_hash_tab;

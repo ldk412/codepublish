@@ -1,4 +1,5 @@
 -- @testpoint: Hash分区表上以insert方式创建触发器
+-- @owner: fanfada
 
 --step1：创建hash分区表、触发表 expect：成功
 drop table if exists partition_hash_tab;

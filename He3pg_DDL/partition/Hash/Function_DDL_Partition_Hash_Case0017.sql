@@ -1,4 +1,5 @@
 -- @testpoint: 创建普通hash分区表，验证数据类型（网络地址类型）
+-- @owner: fanfada
 
 --step1：网络地址类型的cidr类型 expect：成功
 drop table if exists partition_hash_tab_t1;

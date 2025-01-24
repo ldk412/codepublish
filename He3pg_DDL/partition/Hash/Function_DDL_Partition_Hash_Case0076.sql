@@ -1,14 +1,21 @@
 -- @testpoint: Hash分区表中删除字段
+-- @owner: fanfada
 
 --step1：创建hash分区表 expect：成功
 drop table if exists t_partition_hash_0076_01;
-create table t_partition_hash_0076_01(
-id int,
-name varchar(100),
-age int)
-partition by hash(id)
-(partition p1,
- partition p2);
+create table t_partition_hash_0076_01
+(
+    id   INT,
+    name VARCHAR(100),
+    age  INT
+) partition by hash (id);
+
+-- 创建分区 p1
+create table p11 partition of t_partition_hash_0076_01 for values with (modulus 2, remainder 0);
+
+-- 创建分区 p2
+create table p12 partition of t_partition_hash_0076_01 for values with (modulus 2, remainder 1);
+
 
 --step2：插入数据 expect：成功插入两条数据
 insert into t_partition_hash_0076_01 values( 1,  '张三', 25);

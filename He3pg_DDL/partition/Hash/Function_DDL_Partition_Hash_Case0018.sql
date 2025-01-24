@@ -1,4 +1,5 @@
 -- @testpoint: 创建普通hash分区表，验证不支持的数据类型（位串类型） 合理报错
+-- @owner: fanfada
 
 --step1：不支持的数据类型，位串类型的bit(n)类型 expect：合理报错
 drop table if exists partition_hash_tab_t1;

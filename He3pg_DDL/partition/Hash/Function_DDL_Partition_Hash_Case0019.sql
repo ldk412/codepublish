@@ -1,4 +1,5 @@
 -- @testpoint: 创建普通hash分区表，验证分区个数
+-- @owner: fanfada
 
 --step1：只定义分区列，不创建分区 expect：成功
 drop table if exists partition_hash_tab_num0;

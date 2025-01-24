@@ -1,4 +1,5 @@
 -- @testpoint: hash分区表以隔离级别为read committed，访问模式为read write启动事务
+-- @owner: fanfada
 
 --step1：创建hash分区表 expect：成功
 drop table if exists partition_hash_tab;

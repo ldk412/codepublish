@@ -1,4 +1,5 @@
 -- @testpoint: hash分区表上以delete方式创建触发器
+-- @owner: fanfada
 
 --step1：创建hash分区表、触发表 expect：成功
 drop table if exists partition_hash_tab;

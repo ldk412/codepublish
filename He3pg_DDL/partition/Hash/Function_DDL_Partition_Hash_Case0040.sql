@@ -1,4 +1,5 @@
 -- @testpoint: Hash分区表结合表约束（not null）合理报错
+-- @owner: fanfada
 
 --step1：创建Hash分区表 expect：合理报错
 drop table if exists partition_hash_tab;

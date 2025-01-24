@@ -1,4 +1,5 @@
 -- @testpoint: Hash分区表结合COLLATE子句(POSIX)
+-- @owner: fanfada
 
 --step1：创建hash分区表，指定COLLATE子句(POSIX) expect：成功
 drop table if exists partition_hash_tab;

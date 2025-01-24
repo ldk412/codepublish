@@ -1,11 +1,12 @@
 -- @testpoint: Hash分区表结合生成列（generated）
+-- @owner: fanfada
 
 --step1：创建hash分区表 expect：成功
 drop table if exists partition_hash_tab;
 create table if not exists partition_hash_tab
 (
-    id   INT,                                    -- 定义 id 字段为整数类型
-    p_id INT generated always as (id + 1) stored -- 使用生成的列，p_id 为 id + 1
+    id   INT,
+    p_id INT generated always as (id + 1) stored
 ) partition by hash (id);
 -- 按 id 字段进行 hash 分区
 
