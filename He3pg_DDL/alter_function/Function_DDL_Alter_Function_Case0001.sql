@@ -4,9 +4,9 @@
 --创建函数名为u_testfun5的函数
 drop FUNCTION if EXISTS u_testfun5(c_int int);
 CREATE FUNCTION u_testfun5 (c_int int) RETURNS int  AS $$
-        BEGIN
-                RETURN (c_int);
-        END;
+BEGIN
+RETURN (c_int);
+END;
 $$ LANGUAGE plpgsql
 STRICT;
 /

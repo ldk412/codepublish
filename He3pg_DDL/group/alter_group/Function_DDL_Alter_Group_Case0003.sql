@@ -1,11 +1,12 @@
--- @testpoint:修改用户组的名称
--- @owner: lvweijie
+-- @owner chenyingrui
+-- @testpoint:从用户组中删除不存在的用户,合理报错ERROR: role "jim" does not exist
+
 --创建用户组
 drop group if exists test_group9;
-create group test_group9 with PASSWORD 'Xiaxia@123' superuser;
---修改用户组的名称
-drop group if exists new_test_group9;
-ALTER GROUP test_group9 RENAME TO new_test_group9;
-select rolname from pg_authid where rolname = 'new_test_group9';
---删除用户组
-drop group new_test_group9;
+create group test_group9 with  PASSWORD 'Xiaxia@123' SUPERUSER;
+
+--删除不存在的用户,合理报错ERROR: role "jim" does not exist
+ALTER GROUP test_group9 DROP USER jim;
+
+--删除group
+drop group test_group9;

@@ -1,14 +1,14 @@
 -- @owner chenyingrui
--- @testpoint:修改函数名称为新的函数名，然后再修改回原来的函数名
+-- @testpoint:修改函数名称为新的函数名,然后再修改回原来的函数名
 
 --创建函数名为u_testfun5的函数
 drop FUNCTION if EXISTS u_testfun5(c_int int);
 CREATE FUNCTION u_testfun5 (c_int int) RETURNS int  AS $$
-        BEGIN
-                RETURN (c_int);
-        END;
+BEGIN
+    RETURN (c_int);
+END;
 $$ LANGUAGE plpgsql
-STRICT;
+    STRICT;
 /
 select proargnames,proname from pg_proc where proname='u_testfun5';
 
