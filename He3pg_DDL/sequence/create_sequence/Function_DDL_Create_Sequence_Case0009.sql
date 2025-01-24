@@ -1,3 +1,4 @@
+-- @owner:ruanxiaodong
 --  @testpoint:创建序列，CYCLE测试（使序列达到maxvalue或者minvalue后可循环并继续下去）
 --testpoint1:创建序列，指定maxvalue
 drop SEQUENCE if exists serial_3;

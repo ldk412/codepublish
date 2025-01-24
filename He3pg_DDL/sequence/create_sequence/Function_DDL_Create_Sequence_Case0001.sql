@@ -1,3 +1,4 @@
+-- @owner:ruanxiaodong
 --  @testpoint:分别不指定模式，指定模式下创建序列
 --创建序列，不指定模式，在当前模式（默认public）
 drop SEQUENCE if exists serial;

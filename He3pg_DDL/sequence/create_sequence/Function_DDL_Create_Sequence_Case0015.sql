@@ -1,3 +1,4 @@
+-- @owner:ruanxiaodong
 --  @testpoint:两种方式调用nextval函数
 --创建序列
 drop SEQUENCE if exists serial_a;

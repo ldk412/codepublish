@@ -1,9 +1,10 @@
+-- @owner:ruanxiaodong
 --  @testpoint:序列名称测试
 --序列名由大写字母，小写字母，数字，特殊字符组成
-drop sequence if exists Test#seq1;
-create sequence Test#seq1;
+drop sequence if exists Test_seq1;
+create sequence Test_seq1;
 --序列名由大写字母，小写字母，数字,%，-组成，合理报错
 create sequence Test%seq1;
 create sequence Test-seq2;
 --删除序列
-drop sequence Test#seq1;
+drop sequence Test_seq1;

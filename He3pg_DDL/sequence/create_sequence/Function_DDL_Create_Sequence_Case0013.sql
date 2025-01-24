@@ -1,3 +1,4 @@
+-- @owner:ruanxiaodong
 --  @testpoint:创建序列，关联表和序列所在模式不同，合理报错
 --创建schema
 drop schema if exists test1_schema cascade;

@@ -1,3 +1,4 @@
+-- @owner:ruanxiaodong
 -- @testpoint: 序列名与同一模式下的对象名相同，合理报错
 --testpoint1:建表
 drop table if exists test_t1;
@@ -21,7 +22,7 @@ create view test_myView as
 select *
 from pg_tablespace
 where spcname = 'pg_default';
---创建序列
+--创建序列,已存在：合理报错
 create sequence test_myView;
 --删除序列
 drop view test_myView;

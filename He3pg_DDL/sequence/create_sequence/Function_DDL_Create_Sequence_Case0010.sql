@@ -1,3 +1,4 @@
+-- @owner:ruanxiaodong
 --  @testpoint:创建序列，指定cycle
 --创建序列，指定cycle
 drop SEQUENCE if exists serial_7;
