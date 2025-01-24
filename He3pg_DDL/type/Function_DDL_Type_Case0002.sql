@@ -1,13 +1,27 @@
+-- @owner: zhangshuai3
 --  @testpoint:创建复合类型，复合类型的列的现有数据类型为布尔类型
+
 --创建一种复合类型
 drop type if exists t_type2 cascade;
-CREATE TYPE t_type2 AS (f1 boolean, f2 boolean);
+CREATE TYPE t_type2 AS
+(
+    f1 boolean,
+    f2 boolean
+);
 --建表1
 drop table if exists t1_test;
-CREATE TABLE t1_test(a int, b t_type2);
+CREATE TABLE t1_test
+(
+    a int,
+    b t_type2
+);
 --建表2
 drop table if exists t2_test;
-CREATE TABLE t2_test(a int, b t_type2);
+CREATE TABLE t2_test
+(
+    a int,
+    b t_type2
+);
 --表1插入数据
 INSERT INTO t1_test values(1,(TRUE,FALSE));
 --表2插入数据
