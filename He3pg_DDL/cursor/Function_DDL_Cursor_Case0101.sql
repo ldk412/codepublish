@@ -1,4 +1,4 @@
-
+-- @owner: liangxiaohai
 -- @testpoint: 结合存储过程，定义不同名游标，打开动态游标；
 
 -- 前置条件

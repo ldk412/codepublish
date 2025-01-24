@@ -1,4 +1,4 @@
-
+--  @owner: liangxiaohai
 --  @testpoint:结合存储过程，隐式游标，结合delete语句，属性%ROWCOUNT的使用；
 
 -- 前置条件

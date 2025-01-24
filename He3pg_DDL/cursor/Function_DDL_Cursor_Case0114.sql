@@ -1,4 +1,4 @@
-
+--  @owner: liangxiaohai
 --  @testpoint:结合存储过程，显式游标，定义动态游标，提取同一游标到多个变量；
 
 

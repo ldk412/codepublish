@@ -1,4 +1,4 @@
-
+--  @owner: liangxiaohai
 --  @testpoint:开启事务移动游标位置，参数为first，默认从当前关联位置开始，将游标移动到查询的第一行；
 
 -- 前置条件
