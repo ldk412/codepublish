@@ -1,5 +1,5 @@
-
---  @testpoint:函数中不涉及对临时表的相关操作,使用DROP FUNCTION删除函数
+-- @owner: lvweijie
+-- @testpoint:函数中不涉及对临时表的相关操作,使用DROP FUNCTION删除函数
 --建表
 DROP  TABLE IF EXISTS sales4;
 create  table sales4(itemno integer,quantity integer,price numeric);
@@ -15,7 +15,7 @@ WHERE itemno = p_itemno;
 END;
 $$ LANGUAGE plpgsql;
 /
-call extended_sales4(101);
+SELECT extended_sales4(101);
 
 
 drop FUNCTION extended_sales4(p_itemno IN integer) ;

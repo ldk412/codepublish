@@ -1,4 +1,5 @@
---  @testpoint:创建新的用户组，用户组名测试
+-- @owner: lvweijie
+-- @testpoint:创建新的用户组，用户组名测试
 --符合标识符
 drop group if exists test_group1;
 create group test_group1 PASSWORD 'Xiaxia@123';

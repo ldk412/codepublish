@@ -1,10 +1,10 @@
-
+-- @owner: lvweijie
 -- @testpoint: 删除函数，添加模式名删除（模式名不存在）,合理报错
--- @modify: modified by opentestcase018 at 2021/07/19 :修正合理报错
 drop FUNCTION if EXISTS u_testfun89(c_int int);
 CREATE FUNCTION u_testfun89 ( INOUT c_int int) RETURNS int  AS $$
         BEGIN
-                RETURN (c_int);
+                c_int := c_int;
+                RETURN;
         END;
 $$ LANGUAGE plpgsql;
 /

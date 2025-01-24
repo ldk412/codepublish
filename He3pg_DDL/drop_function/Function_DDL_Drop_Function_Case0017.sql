@@ -1,9 +1,10 @@
-
---  @testpoint:删除已存在的函数添加IF EXISTS 子句并且添加函数参数，执行删除操作后再次执行删除语句,前后执行结果提示不一样
+-- @owner: lvweijie
+-- @testpoint:删除已存在的函数添加IF EXISTS 子句并且添加函数参数，执行删除操作后再次执行删除语句,前后执行结果提示不一样
 drop FUNCTION if EXISTS u_testfun68(c_int int);
 CREATE FUNCTION u_testfun68 ( INOUT c_int int) RETURNS int  AS $$
         BEGIN
-                RETURN (c_int);
+                c_int := c_int;
+                RETURN;
         END;
 $$ LANGUAGE plpgsql;
 /
