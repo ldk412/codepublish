@@ -1,4 +1,6 @@
 -- @testpoint: 收集表的统计信息并输出表的相关信息
+-- @owner: fanfada
+
 
 drop table if exists analyze_001;
 create table analyze_001

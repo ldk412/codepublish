@@ -1,4 +1,7 @@
 -- @testpoint: 添加表的column_1、column_2列的多列统计信息声明
+-- @owner: fanfada
+
+
 drop table if exists analyze_002;
 create table analyze_002
 (

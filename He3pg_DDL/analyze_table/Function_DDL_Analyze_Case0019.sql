@@ -1,6 +1,5 @@
-
-
 -- @testpoint:  多次统计分析表
+-- @owner: fanfada
 
 drop table if exists t1;
 create table t1(a int);
