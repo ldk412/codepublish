@@ -1,6 +1,7 @@
 
 
 -- @testpoint: 插入不同的数据，然后修改约束为 unique ，执行成功
+-- @owner: yuchen
 
 drop table if exists t1;
 create table t1(a int);

@@ -1,4 +1,5 @@
 -- @testpoint: 不指定数据类型修改列约束
+-- @owner: yuchen
 
 drop table if exists tab2;
 create table tab2
@@ -16,4 +17,3 @@ create table tab2
 alter table tab2
     add constraint un2 unique (c_real);
 drop table if exists tab2;
-

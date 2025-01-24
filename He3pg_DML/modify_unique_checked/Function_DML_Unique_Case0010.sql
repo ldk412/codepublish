@@ -1,6 +1,7 @@
 
 
 -- @testpoint: 在有unique约束的前提下，创建主键约束
+-- @owner: yuchen
 
 drop table if exists t1;
 create table t1(a int);
