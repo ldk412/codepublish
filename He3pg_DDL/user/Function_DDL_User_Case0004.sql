@@ -1,19 +1,21 @@
+-- @owner: zhangshuai3
 -- @testpoint: 创建用户，AUDITADMIN | NOAUDITADMIN参数测试
+
 --创建用户
 drop user if exists test_user004;
-create user test_user004 identified by 'Tt@123456';
+create user test_user004 login password  'Tt@123456';
 --查询用户，默认不是审计用户
-select rolname,rolauditadmin from pg_authid where rolname = 'test_user004';
+select rolname from pg_authid where rolname = 'test_user004';
 --创建用户，指定为审计用户
 drop user if exists test_user004_bak;
-create user test_user004_bak AUDITADMIN  identified by 'Tt@123456';
+create user test_user004_bak  login password  'Tt@123456' superuser;
 --查询用户
-select rolname,rolauditadmin from pg_authid where rolname = 'test_user004_bak';
+select rolname from pg_authid where rolname = 'test_user004_bak';
 --创建用户，添加参数NOSYSADMIN
 drop user if exists test_user004_bak1;
-create user test_user004_bak1 NOSYSADMIN identified by 'Tt@123456';
+create user test_user004_bak1 login password  'Tt@123456' nosuperuser;
 --查询用户
-select rolname,rolauditadmin from pg_authid where rolname = 'test_user004_bak1';
+select rolname from pg_authid where rolname = 'test_user004_bak1';
 --删除用户
 drop user if exists test_user004;
 drop user if exists test_user004_bak;

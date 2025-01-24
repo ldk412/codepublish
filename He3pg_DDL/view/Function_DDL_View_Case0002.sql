@@ -1,4 +1,6 @@
+-- @owner: zhangshuai3
 -- @testpoint: 给表中插入数据，再创建视图
+
 --建表
 drop table if exists table_view_002 cascade;
 create table table_view_002
