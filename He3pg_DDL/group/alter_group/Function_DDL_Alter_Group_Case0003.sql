@@ -1,4 +1,5 @@
---  @testpoint:修改用户组的名称
+-- @testpoint:修改用户组的名称
+-- @owner: lvweijie
 --创建用户组
 drop group if exists test_group9;
 create group test_group9 with PASSWORD 'Xiaxia@123' superuser;

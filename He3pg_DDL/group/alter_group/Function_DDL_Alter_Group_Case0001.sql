@@ -1,4 +1,5 @@
---  @testpoint:向用户组中添加用户
+-- @owner: lvweijie
+-- @testpoint:向用户组中添加用户
 --创建用户组
 drop group if exists test_group9;
 create group test_group9 with PASSWORD 'Xiaxia@123' SUPERUSER;

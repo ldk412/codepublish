@@ -1,4 +1,5 @@
---  @testpoint:从用户组中删除用户
+-- @testpoint:从用户组中删除用户
+-- @owner: lvweijie
 --创建用户组
 drop group if exists test_group9;
 create group test_group9 with  PASSWORD 'Xiaxia@123' SUPERUSER;

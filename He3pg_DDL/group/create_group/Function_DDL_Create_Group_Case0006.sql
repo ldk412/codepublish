@@ -1,5 +1,5 @@
-
---  @testpoint:创建用户组，CONNECTION LIMIT选项测试
+-- @owner: lvweijie
+-- @testpoint:创建用户组，CONNECTION LIMIT选项测试
 --创建用户组，指定连接数
 drop group if exists test_group9;
 create group test_group9 with CONNECTION LIMIT -1 PASSWORD 'Xiaxia@123';

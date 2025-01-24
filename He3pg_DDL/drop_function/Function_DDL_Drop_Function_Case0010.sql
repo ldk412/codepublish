@@ -1,9 +1,10 @@
-
---  @testpoint:删除函数添加RESTRICT 参数且添加函数参数
+-- @owner: lvweijie
+-- @testpoint:删除函数添加RESTRICT 参数且添加函数参数
 drop FUNCTION if EXISTS t_testfun76(c_int int) RESTRICT;
 CREATE FUNCTION t_testfun76 ( INOUT c_int int) RETURNS int  AS $$
         BEGIN
-                RETURN (c_int);
+                c_int := c_int;
+                RETURN;
         END;
 $$ LANGUAGE plpgsql;
 /

@@ -1,9 +1,10 @@
-
---  @testpoint:删除已存在的函数，省略IF EXISTS 子句并且省略函数参数，删除成功后再次执行删除语句，后者报错
+-- @owner: lvweijie
+-- @testpoint:删除已存在的函数，省略IF EXISTS 子句并且省略函数参数，删除成功后再次执行删除语句，后者报错
 drop FUNCTION if EXISTS u_testfun88(c_int int);
 CREATE FUNCTION u_testfun88 ( INOUT c_int int) RETURNS int  AS $$
         BEGIN
-                RETURN (c_int);
+                 c_int := c_int;
+                 RETURN;
         END;
 $$ LANGUAGE plpgsql;
 /
