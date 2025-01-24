@@ -28,6 +28,7 @@ BEGIN
     END LOOP;
 END;
 $$ LANGUAGE plpgsql;
+/
 
 -- 调用存储过程
 CALL p_partition_0076_01();
@@ -56,6 +57,7 @@ BEGIN
     END LOOP;
 END;
 $$ LANGUAGE plpgsql;
+/
 
 -- 调用存储过程
 CALL p_partition_0076_02();
