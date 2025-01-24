@@ -1,5 +1,5 @@
-
---  @testpoint:创建用户组，添加option选项，测试用户是否允许流复制或设置系统为备份模式
+-- @owner: lvweijie
+-- @testpoint:创建用户组，添加option选项，测试用户是否允许流复制或设置系统为备份模式;成功
 drop group if exists test_group7;
 create group test_group7 with REPLICATION PASSWORD 'Xiaxia@123';
 --查询test_group7角色是否为一个复制的角色

@@ -1,4 +1,5 @@
---  @testpoint:创建用户组，添加option选项，测试是否为sysadmin用户
+-- @owner: lvweijie
+-- @testpoint:创建用户组，添加option选项，测试是否为sysadmin用户;成功
 --创建用户组，添加SYSADMIN
 drop group if exists test_group1;
 create group test_group1 with PASSWORD 'Xiaxia@123' SUPERUSER;
