@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: 列存表的表级主键约束，不支持合理报错
+-- @owner: jikang
 
 DROP TABLE IF EXISTS tab_12;
 --ERROR:  column/timeseries store unsupport constraint "PRIMARY KEY"

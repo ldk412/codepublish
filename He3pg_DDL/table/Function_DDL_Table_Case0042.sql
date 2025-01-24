@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: alter列存表设置单个字段的收集目标SET STATISTICS
+-- @owner: jikang
 
 
 drop table if exists analyze_table_042;

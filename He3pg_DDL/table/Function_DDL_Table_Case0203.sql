@@ -1,4 +1,5 @@
 -- @testpoint: 设置主键后给约束重命名，插入重复值合理报错
+-- @owner: jikang
 --正常
 drop table if exists al_table_6;
 CREATE TABLE al_table_6 (c1 VARCHAR(255),c2 int);

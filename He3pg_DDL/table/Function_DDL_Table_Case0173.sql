@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: 创建表与序列
+-- @owner: jikang
 
 drop table if exists T1;
 CREATE TABLE T1(id serial,name text);

@@ -1,4 +1,5 @@
 -- @testpoint: alter table constraint_clause rename constraint,原限制不存在时合理报错
+-- @owner: jikang
 --正常
 drop table if exists al_table_7;
 CREATE TABLE al_table_7 (c1 VARCHAR(255),c2 int);

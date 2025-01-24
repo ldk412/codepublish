@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: 关闭表的行访问控制开关(ENABLE ROW LEVEL SECURITY)
+-- @owner: jikang
 
 drop table if exists alter_table_tb036;
 create table alter_table_tb036

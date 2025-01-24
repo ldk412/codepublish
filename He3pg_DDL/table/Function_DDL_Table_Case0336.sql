@@ -1,6 +1,7 @@
 
 
 -- @testpoint: 数值类型（numeric、decimal、largeserial）,字符类型,时间类型（time with time zone、interval）指定compress_mode为DELTA,创建列存表,合理报错
+-- @owner: jikang
 
 --step1:创建列存表,使用不支持数据类型指定delta expect:合理报错
 drop table if exists t_ddl_table_0336_01,t_ddl_table_0336_02,t_ddl_table_0336_03,t_ddl_table_0336_04,t_ddl_table_0336_05,t_ddl_table_0336_06,t_ddl_table_0336_07;

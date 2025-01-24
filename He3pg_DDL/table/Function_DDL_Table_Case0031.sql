@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: alter列存表的default值
+-- @owner: jikang
 drop table if exists table_alter_031;
 create table table_alter_031
 (id int,name char(20),class char(10),course char(20)default '数学',score float(1)

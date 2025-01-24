@@ -1,4 +1,5 @@
 -- @testpoint: 修改列的约束为主键约束，合理报错
+-- @owner: jikang
 --加主键
 drop table if exists test_modify cascade;
 create table test_modify(

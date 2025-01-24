@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: 创建列为浮点类型的表，精度p超过1000或s非正整数时合理报错
+-- @owner: jikang
 drop table if exists table_1;
 drop table if exists table_2;
 drop table if exists table_3;

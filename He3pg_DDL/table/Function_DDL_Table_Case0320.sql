@@ -1,6 +1,7 @@
 
 
 -- @testpoint: 列存表外层having引用子链接中的目标列
+-- @owner: jikang
 
 
 --step1:创建列存表,插入数据;expect:成功

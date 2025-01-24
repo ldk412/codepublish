@@ -1,4 +1,5 @@
 -- @testpoint: 重命名表
+-- @owner: jikang
 
 DROP TABLE IF EXISTS re_warhouse;
 DROP TABLE IF EXISTS warehouse_t2;

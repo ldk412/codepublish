@@ -1,4 +1,5 @@
 -- @testpoint: 重命名表的约束为NOT NULL
+-- @owner: jikang
 DROP TABLE IF EXISTS re_warehouse cascade;
 CREATE TABLE re_warehouse
 (

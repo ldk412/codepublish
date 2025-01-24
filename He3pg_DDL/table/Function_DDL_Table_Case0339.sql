@@ -1,6 +1,7 @@
 
 
 -- @testpoint: 表清理后，oid文件也清理
+-- @owner: jikang
 
 --step1:建表; expect:成功
 alter system set enable_recyclebin = on;

@@ -1,4 +1,5 @@
 -- @testpoint: 修改列的约束为null,列名与null之间带数据类型时合理报错
+-- @owner: jikang
 drop table if exists test_modify cascade;
 create table test_modify(
 c_id int,

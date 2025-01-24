@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: create 本地临时表
+-- @owner: jikang
 
 drop table if exists tbl_05;
 create local temporary table tbl_05(c_id int,c_d_id int NOT NULL);

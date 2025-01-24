@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: alter table在插入数据前后进行添加删除多个列，重命名表后查询原表不存在合理报错
+-- @owner: jikang
 
 drop table if exists table_alter_012;
 create table table_alter_012(c_id int, c_integer integer,c_real real,c_float float
@@ -55,5 +56,3 @@ alter table table_alter_012 rename to table_alter_rename_012;
 select count(*) from table_alter_012;
 select count(*) from table_alter_rename_012;
 drop table if exists table_alter_rename_012;
-
-

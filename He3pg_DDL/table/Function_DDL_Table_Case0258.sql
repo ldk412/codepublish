@@ -1,4 +1,5 @@
 -- @testpoint: alter_table_modify 建表
+-- @owner: jikang
 drop table if exists test_modify cascade;
 create table test_modify(
 c_id int,
@@ -18,5 +19,3 @@ c_date date,
 c_timestamp timestamp
 );
 drop table if exists test_modify cascade;
-
-

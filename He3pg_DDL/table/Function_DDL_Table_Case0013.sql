@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: alter table修改列类型，列不存在时合理报错
+-- @owner: jikang
 DROP TABLE IF EXISTS table_alter_013;
 create table table_alter_013(
 c_id int,
@@ -31,4 +32,3 @@ alter table table_alter_013 alter column c_id type int;
 alter table table_alter_013 alter column c_varchar type float8,
     alter column c_numeric type date;
 drop table table_alter_013;
-

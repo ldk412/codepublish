@@ -1,4 +1,5 @@
 -- @testpoint: 创建表，并指定该表数据不写入预写日志
+-- @owner: jikang
  drop table if exists warehouse_t6;
 CREATE UNLOGGED TABLE warehouse_t6
 (
@@ -18,5 +19,3 @@ CREATE UNLOGGED TABLE warehouse_t6
     W_GMT_OFFSET             decimal(5,2)
 );
  drop table if exists warehouse_t6;
-
-

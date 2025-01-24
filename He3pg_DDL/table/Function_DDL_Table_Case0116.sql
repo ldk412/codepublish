@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: 创建列类型是序列整型SERIAL的表，超出边界时合理报错
+-- @owner: jikang
 drop table if exists table_1;
 create table table_1(a SERIAL);
 insert into table_1 values(1);

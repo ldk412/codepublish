@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: 创建列类型是任意精度型-DECIMAL[(p[,s])]的表
+-- @owner: jikang
 
 drop table if exists decimal_type_t1;
 CREATE TABLE decimal_type_t1

@@ -1,4 +1,5 @@
 -- @testpoint: alter table对有空值的列设置not nul约束时合理报错
+-- @owner: jikang
 
 drop table if exists alter_table_tb001;
 create table alter_table_tb001

@@ -1,6 +1,7 @@
 
 
 -- @testpoint: 从表中删除一个字段且该字段有外部依赖使用cascade删除
+-- @owner: jikang
 
 --step1:建表; expect:成功
 drop table if exists t_table_case0302 cascade;

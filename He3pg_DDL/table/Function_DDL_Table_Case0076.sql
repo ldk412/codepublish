@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: 创建表设置(列级)外键，外键不支持，合理报错
+-- @owner: jikang
 
 DROP TABLE IF EXISTS tab_11;
 drop table if exists tb1;

@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: alter table在插入数据前后进行添加删除列
+-- @owner: jikang
 drop table if exists table_alter_011;
 create table table_alter_011(
 c_id int, c_integer integer,

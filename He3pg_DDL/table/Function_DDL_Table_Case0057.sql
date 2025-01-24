@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: create table和LIKE INCLUDING CONSTRAINTS参数结合使用,插入数据违背check时合理报错
+-- @owner: jikang
 
 DROP TABLE IF EXISTS tab_12;
 drop table if exists long;

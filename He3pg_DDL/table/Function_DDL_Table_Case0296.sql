@@ -1,6 +1,7 @@
 
 
 -- @testpoint: 表的字段的名称和类型不匹配复合类型中的定义,合理报错
+-- @owner: jikang
 
 --step1:创建复合类型; expect:成功
 drop type if exists type0296 cascade;

@@ -1,4 +1,5 @@
 -- @testpoint: 删除指定的表
+-- @owner: jikang
 DROP TABLE if exists warehouse_t1;
 DROP TABLE if exists re_warehouse;
 DROP TABLE if exists warehouse_t3;

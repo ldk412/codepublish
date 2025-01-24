@@ -1,6 +1,7 @@
 
 
 -- @testpoint: local temp table 不支持serial column,合理报错
+-- @owner: jikang
 
 --step1:创建local temp表,使用serial列 expect:合理报错
 drop table if exists t_local_temp_0324_01;

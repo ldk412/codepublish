@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: 创建带DEFERRABLE INITIALLY IMMEDIATE约束的表，并设置约束在每条语句后进行检查，有违背时合理报错
+-- @owner: jikang
 START TRANSACTION;
 SET CONSTRAINTS ALL DEFERRED;
 DROP TABLE IF EXISTS tab_18;

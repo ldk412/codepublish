@@ -1,6 +1,7 @@
 
 
 -- @testpoint: 设置字段是否允许null值或者拒绝null值,当插入的数据违反约束时合理报错
+-- @owner: jikang
 
 --step1:建表; expect:成功
 drop table if exists t_table_case0301 cascade;

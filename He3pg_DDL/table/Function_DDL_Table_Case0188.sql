@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: drop table与if exists 结合,预置数据不符合格式则报错
+-- @owner: jikang
 drop table if exists alter_table_tb03;
 create table alter_table_tb03
 (
@@ -14,4 +15,3 @@ insert into alter_table_tb03 values('41',66,null);
 insert into alter_table_tb03 values('41',66,null);
 
 drop table if exists alter_table_tb03;
-

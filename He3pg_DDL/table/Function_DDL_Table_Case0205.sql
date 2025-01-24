@@ -1,4 +1,5 @@
 -- @testpoint: alter table constraint_clause PARTITION
+-- @owner: jikang
 --正常
 DROP TABLE IF EXISTS al_table_9;
 CREATE TABLE al_table_9(c1 int, c2 varchar(32), c3 bigint) PARTITION BY RANGE(c1);

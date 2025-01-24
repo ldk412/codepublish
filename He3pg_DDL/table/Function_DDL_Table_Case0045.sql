@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: 重命名列存表中指定的列
+-- @owner: jikang
 
 drop table if exists table_045;
 create table table_045(c_id int,name varchar(10),time date );

@@ -1,4 +1,5 @@
 -- @testpoint: 表中插入数据，对char、varchar类型可以相互进行MODIFY 操作
+-- @owner: jikang
 drop table if exists t1 cascade;
 create table t1(a CHAR,c VARCHAR(10));
 --修改char为varchar

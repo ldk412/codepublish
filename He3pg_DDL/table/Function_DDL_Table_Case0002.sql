@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: 一次修改多个列属性
+-- @owner: jikang
 
 drop table if exists table_alter_002;
 create table table_alter_002

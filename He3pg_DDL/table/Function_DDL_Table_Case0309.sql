@@ -1,6 +1,7 @@
 
 
 -- @testpoint: 同一事务中同时操作不同存储方式的对象
+-- @owner: jikang
 
 --step1:建表; expect:成功
 drop table if exists t_table_case0309_1 cascade;

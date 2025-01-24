@@ -1,4 +1,5 @@
 -- @testpoint: alter table partition_clauses  枚举分区表插入'',合理报错
+-- @owner: jikang
 drop table if exists alter_table_tb004;
 create table alter_table_tb004
 (c1 int PRIMARY KEY,

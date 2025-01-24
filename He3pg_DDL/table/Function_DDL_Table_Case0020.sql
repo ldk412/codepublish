@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: alter多次--同个命令执行多次
+-- @owner: jikang
 drop table if exists table_alter_020;
 create table table_alter_020(
 c_id int,

@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: DROP 删除指定的表,预置数据不符合格式则报错
+-- @owner: jikang
 drop table if exists alter_table_tb01;
 create table alter_table_tb01
 (

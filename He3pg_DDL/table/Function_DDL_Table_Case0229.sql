@@ -1,4 +1,5 @@
 -- @testpoint: 创建一个已经存在的表（相同的表名）合理报错
+-- @owner: jikang
 drop table if exists warehouse_t1;
 
 CREATE TABLE warehouse_t1

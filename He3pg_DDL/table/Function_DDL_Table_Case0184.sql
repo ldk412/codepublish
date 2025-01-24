@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: 表与自定义函数
+-- @owner: jikang
 drop table if exists t1;
 CREATE TABLE t1(a int);
 INSERT INTO t1 VALUES(1),(10);

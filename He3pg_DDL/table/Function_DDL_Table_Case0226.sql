@@ -1,4 +1,5 @@
 -- @testpoint: 创建列存表
+-- @owner: jikang
 
 DROP TABLE IF EXISTS warehouse_t10;
 CREATE TABLE warehouse_t10
@@ -19,5 +20,3 @@ CREATE TABLE warehouse_t10
     W_GMT_OFFSET             decimal(5,2)
 ) ;
 DROP TABLE IF EXISTS warehouse_t10;
-
-

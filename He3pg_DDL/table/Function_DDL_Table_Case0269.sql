@@ -1,4 +1,5 @@
 -- @testpoint: 插入索引后，修改列
+-- @owner: jikang
 drop table if exists test_modify cascade;
 create table test_modify(
 c_id int,

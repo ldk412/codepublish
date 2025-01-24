@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: 设置针对每个字段的统计收集目标并添加和删除多列统计信息声明
+-- @owner: jikang
 
 drop table if exists analyze_table_001;
 create table analyze_table_001(c_id int,name varchar(10),time date );

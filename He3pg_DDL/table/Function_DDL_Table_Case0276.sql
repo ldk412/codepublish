@@ -1,4 +1,5 @@
 -- @testpoint: 修改default的值
+-- @owner: jikang
 
 drop table if exists test_modify cascade;
 create table test_modify(
@@ -14,6 +15,7 @@ c_timestamp timestamp
 );
 
 -- @testpoint: 输入非空数据，修改default 为null
+-- @owner: jikang
 insert into test_modify values(1,1,1,1,1,1,1,1,1,1,1,1,1,'1','1','1',sysdate,sysdate);
 
 --alter table test_modify MODIFY (c_id default null, c_integer default null,c_real default null,c_float default null, c_cdouble  default null,c_decimal  default null, c_number default null,c_number1  default null,c_number2  default null,c_numeric  default null,c_char default null, c_varchar default null, c_varchar2  default null,c_raw default null,c_date  default null,c_timestamp  default null,c_clob  default null,c_blob default null);

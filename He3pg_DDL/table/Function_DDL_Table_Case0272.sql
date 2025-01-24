@@ -1,4 +1,5 @@
 -- @testpoint: 修改主键的数据类型为本身类型，改变长度
+-- @owner: jikang
 drop table if exists t1 cascade;
 create table t1(a CHAR,c VARCHAR(10));
 

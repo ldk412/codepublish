@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: alter table修改列类型为其不能转换的类型，合理报错
+-- @owner: jikang
 
 
 drop table if exists table_alter_010;

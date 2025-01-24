@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: 存储过程中drop table，再查询表时不存在，合理报错
+-- @owner: jikang
 drop procedure if exists proc_001;
 drop table if exists table_001;
 create table table_001(id int);

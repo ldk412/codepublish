@@ -1,6 +1,7 @@
 
 
 -- @testpoint: 设置replica identity值为full记录该行中所有列的旧值
+-- @owner: jikang
 
 --step1:建表; expect:成功
 drop table if exists t_table_case0299 cascade;

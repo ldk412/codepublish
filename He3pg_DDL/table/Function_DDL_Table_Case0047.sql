@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: 创建分区表
+-- @owner: jikang
 
 drop table if exists partition_range01;
 create table partition_range01(

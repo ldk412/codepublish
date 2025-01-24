@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: 删除表数据后alter table修改列类型
+-- @owner: jikang
 
 drop table if exists table_alter_017;
 create table table_alter_017(

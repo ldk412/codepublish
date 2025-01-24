@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: create table和LIKE INCLUDING INDEXES参数结合使用
+-- @owner: jikang
 
 DROP TABLE IF EXISTS tab_12;
 drop table if exists long;

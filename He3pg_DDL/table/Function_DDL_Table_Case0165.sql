@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: 创建行存表以及行存表Gist索引
+-- @owner: jikang
 
 drop table if exists tablet4;
 create table tablet4(c box,d path ,e circle);

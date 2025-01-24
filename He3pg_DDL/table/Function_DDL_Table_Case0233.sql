@@ -1,4 +1,5 @@
 -- @testpoint: 设置表的所属模式
+-- @owner: jikang
 
 drop schema if exists myschema1 cascade;
 DROP TABLE IF EXISTS warehouse_t1;

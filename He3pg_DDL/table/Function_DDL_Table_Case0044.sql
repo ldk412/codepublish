@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: 列存表支持删除字段DROP COLUMN，删除后添加数据合理报错
+-- @owner: jikang
 
 drop table if exists table_alter_034;
 create table table_alter_034

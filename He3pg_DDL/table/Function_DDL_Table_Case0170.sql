@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: 创建列存表以及psort索引,不支持报错正常
+-- @owner: jikang
 drop table if exists table_2;
 DROP INDEX if exists table_index2;
 create table table_2(id int,sname char(20),course varchar(20) default 'math',score numeric);

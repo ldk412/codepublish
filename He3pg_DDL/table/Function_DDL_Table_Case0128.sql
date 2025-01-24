@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: 创建列类型为字符类型VARCHAR(n)、CHARACTER VARYING(n)的表，插入数据超过n时合理报错
+-- @owner: jikang
 drop table if exists table_1;
 create table table_1(a varchar(20));
 insert into table_1 values('zhangxiaox');
@@ -16,4 +17,3 @@ insert into table_2 values('张三');
 insert into table_2 values('qwertyuiopqwe');
 select * from table_2;
 drop table if exists table_2;
-

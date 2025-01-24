@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: 修改表并重命名索引，合理报错
+-- @owner: jikang
 drop table if exists table_alter_029;
 CREATE TABLE table_alter_029 (c1 VARCHAR(255),c2 int);
 insert into table_alter_029 values ('ddd',1);

@@ -1,6 +1,7 @@
 
 
 -- @testpoint: 表的字段的名称和类型精确匹配复合类型中的定义
+-- @owner: jikang
 
 --step1:创建复合类型; expect:成功
 drop type if exists type0295 cascade;

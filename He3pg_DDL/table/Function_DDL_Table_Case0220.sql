@@ -1,4 +1,5 @@
 -- @testpoint: 创建表，并在事务结束时检查某字段是否有重复
+-- @owner: jikang
  drop table if exists warehouse_t4;
 CREATE TABLE warehouse_t4
 (
@@ -18,4 +19,3 @@ CREATE TABLE warehouse_t4
     W_GMT_OFFSET             decimal(5,2)
 );
  drop table if exists warehouse_t4;
-

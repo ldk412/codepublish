@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: 创建列存表以及btree索引
+-- @owner: jikang
 drop table if exists table_1;
 DROP INDEX if exists table_1_index1;
 create table table_1(id int,sname char(20),city varchar(20),number numeric);

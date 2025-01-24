@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: 创建列类型是时间日期类型的表
+-- @owner: jikang
 
 SHOW datestyle;
 SET datestyle='YMD';

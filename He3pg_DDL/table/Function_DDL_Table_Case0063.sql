@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: create table和LIKE INCLUDING ALL参数结合使用
+-- @owner: jikang
 
 DROP TABLE IF EXISTS s_longtext;
 CREATE TABLE s_longtext

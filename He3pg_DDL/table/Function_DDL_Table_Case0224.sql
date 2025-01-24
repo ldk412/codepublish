@@ -1,4 +1,5 @@
 -- @testpoint: 创建一个有主键约束的表
+-- @owner: jikang
 
 DROP TABLE IF EXISTS warehouse_t8;
 

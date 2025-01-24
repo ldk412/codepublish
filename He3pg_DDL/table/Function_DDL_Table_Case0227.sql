@@ -1,4 +1,5 @@
 -- @testpoint: 创建局部聚簇存储的列存表
+-- @owner: jikang
 
 
 DROP TABLE IF EXISTS warehouse_t11;

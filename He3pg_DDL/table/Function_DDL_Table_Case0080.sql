@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: 创建带唯一约束的表(列级)
+-- @owner: jikang
 
 DROP TABLE IF EXISTS tab_12;
 CREATE TABLE tab_12

@@ -1,4 +1,5 @@
 -- @testpoint: alter table在对包含重复值的列进行unique约束时合理报错
+-- @owner: jikang
 
 drop table if exists alter_table_tb002;
 create table alter_table_tb002

@@ -1,4 +1,5 @@
 -- @testpoint: not null和partition验证,在插入的分区键未映射到任何表分区时合理报错
+-- @owner: jikang
 drop table if exists ct_as;
 drop table if exists ct_tbl_as;
 create table ct_tbl_as(

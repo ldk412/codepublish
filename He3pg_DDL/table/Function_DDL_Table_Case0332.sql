@@ -1,6 +1,7 @@
 
 
 -- @testpoint: 创建ASTORE表时指定INIT_TD参数,合理报错
+-- @owner: jikang
 
 --step1:创建astore表时指定init_td参数 expect:合理报错
 drop table if exists t_ddl_create_table_0332;

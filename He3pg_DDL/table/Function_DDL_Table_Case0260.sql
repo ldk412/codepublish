@@ -1,4 +1,5 @@
 -- @testpoint: 修改多列中包含不存在的列，合理报错，修改不成功
+-- @owner: jikang
 drop table if exists test_modify cascade;
 create table test_modify(
 c_id int,

@@ -1,4 +1,5 @@
 -- @testpoint: 临时表与union结合
+-- @owner: jikang
 drop table if exists ct_as;
 drop table if exists ct_tbl_as;
 create table ct_tbl_as(
@@ -20,4 +21,3 @@ insert into ct_tbl_as  values(3,32,12,123.63,563.893,852.33,'qhfs','ihgd','wertr
 create temporary table ct_as as (select c_char c1,c_varchar2 c2 from ct_tbl_as) union (select c_char c3,c_varchar2 c4 from ct_tbl_as);
 drop table if exists ct_as;
 drop table if exists ct_tbl_as;
-

@@ -1,6 +1,7 @@
 
 
 -- @testpoint: 给表创建或者删除聚簇索引
+-- @owner: jikang
 
 --step1:建表; expect:成功
 drop table if exists t_table_case0289 cascade;

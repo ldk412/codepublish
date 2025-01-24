@@ -1,6 +1,7 @@
 
 
 -- @testpoint: 给表修改表空间
+-- @owner: jikang
 --step1:建表; expect:成功
 drop table if exists t_table_case0290 cascade;
 create table t_table_case0290(

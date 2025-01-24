@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: 存储过程中truncate table
+-- @owner: jikang
 drop procedure if exists proc_001;
 drop table if exists table_001;
 create table table_001(id int);
@@ -16,8 +17,3 @@ call proc_001();
 select * from table_001;
 drop procedure if exists proc_001;
 drop table if exists table_001;
-
-
-
-
-

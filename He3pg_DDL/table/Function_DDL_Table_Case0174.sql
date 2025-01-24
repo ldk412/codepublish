@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: 表与游标
+-- @owner: jikang
 
 --游标用例准备的表数据
 drop table if exists emp;

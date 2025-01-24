@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: 创建带 NULL 约束的行存表字段约束
+-- @owner: jikang
 
 DROP TABLE IF EXISTS tab_12;
 CREATE TABLE tab_12

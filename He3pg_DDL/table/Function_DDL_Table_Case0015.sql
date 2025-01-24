@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: alter table对表进行多种类型的操作
+-- @owner: jikang
 
 drop table if exists temp_table_alter_015;
 create table temp_table_alter_015(

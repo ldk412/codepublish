@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: 创建表与触发器交互
+-- @owner: jikang
 drop table if exists table_001;
 drop table if exists table_002;
 create table table_001(id int,name varchar(10),sal numeric);

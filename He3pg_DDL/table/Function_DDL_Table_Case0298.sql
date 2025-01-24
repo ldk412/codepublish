@@ -1,6 +1,7 @@
 
 
 -- @testpoint: 设置replica identity值为using index记录命名索引覆盖的列的旧值
+-- @owner: jikang
 
 --step1:建表; expect:成功
 drop table if exists t_table_case0298 cascade;

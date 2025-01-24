@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: 创建一个包含所有数值类型的表
+-- @owner: jikang
 drop table if exists table_1;
 create table table_1(a int,b SMALLINT,c INTEGER,d INTEGER,
 e BIGINT,f NUMERIC(5,4),g DECIMAL(10,3),h numeric(5,2),i SMALLSERIAL,

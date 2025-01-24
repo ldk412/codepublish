@@ -1,4 +1,5 @@
 -- @testpoint: 修改表的所有者
+-- @owner: jikang
 
 DROP USER IF EXISTS joe ;
 DROP TABLE IF EXISTS warehouse_t2;

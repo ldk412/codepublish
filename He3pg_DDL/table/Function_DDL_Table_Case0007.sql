@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: 修改列的约束为主键约束
+-- @owner: jikang
 
 drop table if exists table_alter_007;
 create table table_alter_007(

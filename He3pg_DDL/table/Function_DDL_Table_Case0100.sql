@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: 测试表名长度最大支持63字节
+-- @owner: jikang
 
 drop table if exists qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq;
 

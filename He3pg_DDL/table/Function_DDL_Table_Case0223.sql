@@ -1,4 +1,5 @@
 -- @testpoint: 创建临时表
+-- @owner: jikang
  drop table if exists warehouse_t7;
 CREATE TEMPORARY TABLE warehouse_t7
 (

@@ -1,6 +1,7 @@
 
 
 -- @testpoint: 目标表栏位匹配父表的栏位但多于父表栏位
+-- @owner: jikang
 --step1:建父表和目标表; expect:成功
 drop table if exists t_table_case0293_1 cascade;
 create table t_table_case0293_1(

@@ -1,4 +1,5 @@
 -- @testpoint: 临时表与视图结合,先用查询视图，创建成功后，应该不带not null约束
+-- @owner: jikang
 drop view if exists ct_tbl_as_v;
 drop table if exists ct_tbl_as;
 create table ct_tbl_as(

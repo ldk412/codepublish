@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: truncate table与if exists 结合,合理报错
+-- @owner: jikang
 drop table if exists alter_table_tb03;
 create table alter_table_tb03
 (

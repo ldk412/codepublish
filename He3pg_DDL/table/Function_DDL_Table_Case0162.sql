@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: 创建列存表，列存表GIN索引设置唯一索引时合理报错
+-- @owner: jikang
 drop table if exists table_t1;
  CREATE TABLE table_t1
 (SM_SK           INTEGER               NOT NULL,
@@ -13,6 +14,7 @@ DROP INDEX if exists table_t1_index1;
 drop table if exists table_t1;
 
 -- @testpoint: 创建列存表以及列存表GIN索引不支持唯一部分索引
+-- @owner: jikang
 drop table if exists table_t2;
  CREATE TABLE table_t2
 (SM_SK           INTEGER               NOT NULL,

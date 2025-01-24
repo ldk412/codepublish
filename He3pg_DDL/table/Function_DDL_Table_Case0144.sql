@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: 创建多种数值类型、货币类型、布尔类型的表,不支持的字段类型报错符合预期
+-- @owner: jikang
 drop table if exists table_1;
 create table table_1(a TINYINT,b SMALLINT,c INTEGER,d BINARY_INTEGER,e BIGINT,f money,g BOOLEAN);
 drop table if exists table_1;

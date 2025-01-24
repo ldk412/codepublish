@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: 创建一个有复合主键约束的表
+-- @owner: jikang
 
 DROP TABLE IF EXISTS tab_18;
 CREATE TABLE IF not EXISTS tab_18

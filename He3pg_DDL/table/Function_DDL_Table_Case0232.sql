@@ -1,4 +1,5 @@
 -- @testpoint: 重命名表中指定的列
+-- @owner: jikang
 DROP TABLE IF EXISTS warehouse_t1;
 CREATE TABLE warehouse_t1
 (

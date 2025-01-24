@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: 创建带空约束的表(列级)
+-- @owner: jikang
 DROP TABLE IF EXISTS tab_12;
 CREATE TABLE tab_12
 (id                      numeric(7) ,
@@ -10,4 +11,3 @@ CREATE TABLE tab_12
 insert into tab_12 values(1,'李','小龙','截拳道大师');
 
 drop table if exists tab_12;
-

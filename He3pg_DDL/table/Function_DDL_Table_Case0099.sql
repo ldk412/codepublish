@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: 创建列名中含有中文字和特殊字符的表，合理报错
+-- @owner: jikang
 drop table if exists tab24;
 drop table if exists tab23;
 drop table if exists tab13;

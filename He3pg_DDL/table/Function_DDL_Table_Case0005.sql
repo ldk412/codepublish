@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: alter table修改列的类型范围
+-- @owner: jikang
 
 drop table if exists table_alter_005;
 create table table_alter_005(

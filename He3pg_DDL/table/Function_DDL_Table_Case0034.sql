@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: alter table 删除某列，对应索引及约束均被自动删除，再为该列插入数据时合理报错
+-- @owner: jikang
 
 drop table if exists table_alter_034;
 create table table_alter_034

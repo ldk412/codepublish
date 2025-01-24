@@ -1,4 +1,5 @@
 -- @testpoint: 删除表中数据
+-- @owner: jikang
 DROP TABLE IF EXISTS reason_t2;
 CREATE TABLE reason_t2
 (

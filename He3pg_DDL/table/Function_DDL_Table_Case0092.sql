@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: 列存表的表级PARTIAL CLUSTER KEY约束。
+-- @owner: jikang
 
 
 DROP TABLE IF EXISTS tab_12;
@@ -20,4 +21,3 @@ insert into tab_12 values(2,'zhang','小gou','空手道道大师');
 insert into tab_12 values(3,'wan123','xiaoxiao','跆拳道大师');
 select * from  tab_12;
 drop table if exists tab_12;
-

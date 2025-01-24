@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: 表在存储过程中使用中调用
+-- @owner: jikang
 drop procedure if exists proc_001;
 drop table if exists table_001;
 create table table_001(id int);

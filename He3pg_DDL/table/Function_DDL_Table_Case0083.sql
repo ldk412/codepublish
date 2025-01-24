@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: 创建带 PARTIAL CLUSTER KEY 约束的行存表，合理报错
+-- @owner: jikang
 
 DROP TABLE IF EXISTS tab_12;
 CREATE TABLE tab_12

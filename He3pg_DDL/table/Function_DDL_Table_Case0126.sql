@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: 创建列类型为布尔类型的表
+-- @owner: jikang
 drop table if exists table_1;
 create table table_1(a BOOLEAN,b BOOLEAN,c BOOLEAN,d int);
 insert into table_1 values(true,false,null,1);

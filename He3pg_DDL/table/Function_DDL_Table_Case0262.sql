@@ -1,4 +1,5 @@
 -- @testpoint: 修改的列的数据类型范围不对，合理报错
+-- @owner: jikang
 drop table if exists test_modify cascade;
 create table test_modify(
 c_id int,

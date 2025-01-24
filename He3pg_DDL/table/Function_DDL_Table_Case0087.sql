@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: 创建带非空约束的表(表级合理报错)
+-- @owner: jikang
 
 DROP TABLE IF EXISTS tab_12;
 

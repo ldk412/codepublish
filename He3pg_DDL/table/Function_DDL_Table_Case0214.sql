@@ -1,4 +1,5 @@
 -- @testpoint: create table时复制表结构中一字段类型
+-- @owner: jikang
 
 DROP TABLE IF EXISTS s_ord;
 CREATE TABLE s_ord

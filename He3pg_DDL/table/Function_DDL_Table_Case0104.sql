@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: 创建带DEFERRABLE INITIALLY DEFERRED约束的表，插入重复值合理报错
+-- @owner: jikang
 
 DROP TABLE IF EXISTS tab_18;
 CREATE TABLE IF not EXISTS tab_18
@@ -10,4 +11,3 @@ name              VARCHAR(20)
 insert into tab_18 values(1,'小龙');
 insert into tab_18 values(1,'小牛');
 DROP TABLE IF EXISTS tab_18 CASCADE;
-

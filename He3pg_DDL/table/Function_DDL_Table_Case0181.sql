@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: 表和锁（SHARE ROW EXCLUSIVE）
+-- @owner: jikang
 
 drop table if exists table_2;
 create table table_2(id int,sname char(20),city varchar(20),number numeric);

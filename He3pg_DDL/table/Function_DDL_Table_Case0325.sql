@@ -1,6 +1,7 @@
 
 
 -- @testpoint: 使用rownum查询分区表数据
+-- @owner: jikang
 
 --step1:创建分区表 expect:成功
 drop table if exists t_rownum_partition_0325;

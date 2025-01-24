@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: 创建行存表以及行存表B-tree索支持唯一索引
+-- @owner: jikang
 drop table if exists table_t3;
  CREATE TABLE table_t3
 (SM_SK           INTEGER               NOT NULL,

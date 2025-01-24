@@ -1,4 +1,5 @@
 -- @testpoint: 在创建check约束之后，修改字段的约束，新插入数据违背约束时合理报错
+-- @owner: jikang
 
 --建表
 drop table if exists t1 cascade;

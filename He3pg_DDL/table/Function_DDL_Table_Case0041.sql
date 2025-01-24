@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: 列存表支持修改字段的数据类型
+-- @owner: jikang
 drop table if exists alter_table_tb041;
 create table alter_table_tb041
 (

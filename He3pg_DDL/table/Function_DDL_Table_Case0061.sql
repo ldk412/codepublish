@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: create table和LIKE INCLUDING PARTITION参数结合使用
+-- @owner: jikang
 DROP TABLE IF EXISTS tab_12;
 CREATE TABLE tab_12
 (id                      numeric(7)

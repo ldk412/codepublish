@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: alter table对列存表的非空及空值列进行修改，合理报错
+-- @owner: jikang
 
 
 drop table if exists table_alter_032;

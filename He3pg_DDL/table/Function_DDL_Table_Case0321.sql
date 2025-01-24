@@ -1,6 +1,7 @@
 
 
 -- @testpoint: 创建列存表,分别以字段约束和表级约束给主键/唯一约束指定deferrable/not deferrable,合理报错
+-- @owner: jikang
 
 --step1:建表1,以表级约束给主键指定deferrable expect:合理报错
 drop table if exists t_ddl_constraints_0321_01;

@@ -1,6 +1,7 @@
 
 
 -- @testpoint: 创建段页式表时指定有限额表空间，创建表失败，合理报错
+-- @owner: jikang
 
 --step1:创建表空间，指定限额;expect:成功
 drop tablespace if exists tsp_table_0338;

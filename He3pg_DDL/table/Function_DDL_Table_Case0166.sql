@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: 创建行存表以及行存表Gin索引
+-- @owner: jikang
 drop table if exists table_t3;
 create table table_t3(a int, b text);
 DROP INDEX if exists gin_test;

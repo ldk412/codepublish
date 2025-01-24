@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: 创建带DEFERRABLE INITIALLY IMMEDIATE约束的表，插入重复值合理报错
+-- @owner: jikang
 DROP TABLE IF EXISTS tab_18;
 CREATE TABLE IF not EXISTS tab_18
 (id                      numeric(7)PRIMARY KEY DEFERRABLE INITIALLY IMMEDIATE,

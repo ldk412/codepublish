@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: 创建列类型是浮点类型DOUBLE PRECISION、FLOAT8的表
+-- @owner: jikang
 
 drop table if exists table_1;
 create table table_1(a DOUBLE PRECISION);

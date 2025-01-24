@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: 创建多种数值类型、货币类型的表
+-- @owner: jikang
 drop table if exists table_1;
 create table table_1(a INT,b SMALLINT,c INTEGER,d INTEGER,e BIGINT,f money);
 insert into table_1 values(123,456,852,7895,85,2324.12);

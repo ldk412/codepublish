@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: 创建相同表名的表,合理报错
+-- @owner: jikang
 DROP TABLE IF EXISTS tab_12;
 CREATE TABLE tab_12
 (id                      numeric(7)not null,

@@ -1,6 +1,7 @@
 
 
 -- @testpoint: 在list分区表上创建local索引后,使用order by查询
+-- @owner: jikang
 
 --step1:创建分区表 expect:成功
 drop table if exists t_partition_truncate_0327_01,t_partition_truncate_0327_02 cascade;

@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: 修改所有列的数据类型为 char
+-- @owner: jikang
 drop table if exists table_alter_008;
 create table table_alter_008(
 c_id int, c_integer integer,

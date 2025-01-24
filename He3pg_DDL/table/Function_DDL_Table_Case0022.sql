@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: alter table修改默认空的列为非空，在已有空值时合理报错
+-- @owner: jikang
 --参数
 
 --default ''

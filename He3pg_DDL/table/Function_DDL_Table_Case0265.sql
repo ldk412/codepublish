@@ -1,4 +1,5 @@
 -- @testpoint: 多次修改列的约束为not null
+-- @owner: jikang
 drop table if exists test_modify cascade;
 create table test_modify(
 c_id int,

@@ -1,4 +1,5 @@
 -- @testpoint: create table时复制满足where后面条件的表结构
+-- @owner: jikang
 
 
 DROP TABLE IF EXISTS tools;

@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: 列存表的表级外键约束，不支持合理报错
+-- @owner: jikang
 DROP TABLE IF EXISTS t1 ;
 DROP TABLE IF EXISTS example;
 CREATE TABLE example (

@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: 创建表，并指定该表数据不写入预写日志
+-- @owner: jikang
 
 DROP TABLE IF EXISTS tab_18;
 

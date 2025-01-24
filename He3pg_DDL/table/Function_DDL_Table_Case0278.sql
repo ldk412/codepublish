@@ -1,4 +1,5 @@
 -- @testpoint: 修改default为非空数值
+-- @owner: jikang
 drop table if exists test_modify cascade;
 create table test_modify(
 c_id int, c_integer integer,

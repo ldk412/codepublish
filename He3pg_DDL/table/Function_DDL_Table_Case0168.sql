@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: 创建列存表（ 组合索引）
+-- @owner: jikang
 drop table if exists table_1;
 drop table if exists table_2;
 DROP INDEX if exists table_index;

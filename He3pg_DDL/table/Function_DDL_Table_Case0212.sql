@@ -1,4 +1,5 @@
 -- @testpoint: create table时复制有约束和非空字段的表结构
+-- @owner: jikang
 
 DROP TABLE IF EXISTS s_longtext;
 CREATE TABLE s_longtext

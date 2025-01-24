@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: 修改多列中包含不存在的列,合理报错
+-- @owner: jikang
 
 drop table if exists table_alter_003;
 create table table_alter_003

@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: 创建列存表以及列存表GIN索引
+-- @owner: jikang
 drop table if exists table_t3;
 create table table_t3(a int, b text);
 

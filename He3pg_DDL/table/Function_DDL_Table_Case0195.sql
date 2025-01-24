@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: truncate table 与 CASCADE结合
+-- @owner: jikang
 drop table if exists alter_table_tb03;
 create table alter_table_tb03
 (

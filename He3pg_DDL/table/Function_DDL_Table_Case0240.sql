@@ -1,4 +1,5 @@
 -- @testpoint: 使用非ct_tbl_as表里的列，需要加别名
+-- @owner: jikang
 drop table if exists ct_as;
 drop table if exists ct_tbl_as;
 create table ct_tbl_as(

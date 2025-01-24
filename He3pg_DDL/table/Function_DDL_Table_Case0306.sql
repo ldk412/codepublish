@@ -1,6 +1,7 @@
 
 
 -- @testpoint: 设置一个字段设置存储模式为main，部分字段合理报错
+-- @owner: jikang
 
 --step1:建表; expect:成功
 drop table if exists t_table_case0306 cascade;

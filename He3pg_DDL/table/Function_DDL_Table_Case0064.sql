@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: create table 与 with 子句（FILLFACTOR）
+-- @owner: jikang
 DROP TABLE IF EXISTS tab_12;
 CREATE TABLE tab_12
 (id                      numeric(7)

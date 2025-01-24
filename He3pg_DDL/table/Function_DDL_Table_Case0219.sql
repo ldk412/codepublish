@@ -1,4 +1,5 @@
 -- @testpoint: 创建表，并指定某字段的缺省值为GA
+-- @owner: jikang
 
  drop table if exists warehouse_t3;
  CREATE TABLE warehouse_t3
@@ -19,4 +20,3 @@
     W_GMT_OFFSET             decimal(5,2)
 );
  drop table if exists warehouse_t3;
-

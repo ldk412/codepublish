@@ -1,4 +1,5 @@
 -- @testpoint: 删除表的某个字段
+-- @owner: jikang
 DROP TABLE IF EXISTS re_warhouse cascade;
 CREATE TABLE re_warhouse
 (

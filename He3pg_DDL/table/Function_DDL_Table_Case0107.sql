@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: 创建带EFERRABLE INITIALLY DEFERRED约束的表，设置所有约束在事务提交时检查，有违背约束时合理报错
+-- @owner: jikang
 START TRANSACTION;
 DROP TABLE IF EXISTS tab_18;
 CREATE TABLE IF not EXISTS tab_18

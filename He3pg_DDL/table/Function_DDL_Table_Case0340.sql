@@ -1,6 +1,7 @@
 
 
 -- @testpoint: 枚举类型列删
+-- @owner: jikang
 
 --step1:建表; expect:成功
 drop type if exists color cascade;

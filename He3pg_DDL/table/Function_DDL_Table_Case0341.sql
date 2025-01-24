@@ -1,6 +1,7 @@
 
 
 -- @testpoint: 使用“table of type”作为表中的列，合理报错
+-- @owner: jikang
 
 --step1:创建类型; expect:成功
 create type type_ddl_table_case0341 is table of numeric;

@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: 创建列存表
+-- @owner: jikang
 
 DROP TABLE IF EXISTS s_longtext;
 CREATE TABLE s_longtext

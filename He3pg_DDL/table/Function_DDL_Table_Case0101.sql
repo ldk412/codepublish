@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: 测试列名长度最大支持63字节
+-- @owner: jikang
 
 drop table if exists table_1;
 create table table_1(qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq int);

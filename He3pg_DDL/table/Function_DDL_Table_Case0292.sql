@@ -1,6 +1,7 @@
 
 
 -- @testpoint: 目标表完全匹配父表的所有栏位，查询父表记录包含目标表记录
+-- @owner: jikang
 --step1:建父表和目标表; expect:成功
 drop table if exists t_table_case0292_1 cascade;
 create table t_table_case0292_1(

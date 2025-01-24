@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: drop table CASCADE删除表，在有依赖对象时删除表不加cascade合理报错,预置数据不符合格式则报错
+-- @owner: jikang
 
 drop table if exists alter_table_tb02;
 create table alter_table_tb02

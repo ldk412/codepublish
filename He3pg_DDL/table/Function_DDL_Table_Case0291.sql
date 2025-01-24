@@ -1,6 +1,7 @@
 
 
 -- @testpoint: 在表中增加或者删除了一个OID系统栏位，当前不支持，合理报错
+-- @owner: jikang
 --step1:建表; expect:成功
 drop table if exists t_table_case0291 cascade;
 create table t_table_case0291(

@@ -1,4 +1,5 @@
 -- @testpoint: 定义一个检查约束列
+-- @owner: jikang
 DROP TABLE IF EXISTS warehouse_t12;
 CREATE TABLE warehouse_t12
 (

@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: 创建浮点类型-BINARY_DOUBLE 的表
+-- @owner: jikang
 drop table if exists table_2;
 create table table_2(a BINARY_DOUBLE);
 --eror: column "a" is of type binary_double but expression is of type numeric

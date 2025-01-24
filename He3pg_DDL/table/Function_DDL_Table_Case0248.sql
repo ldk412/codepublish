@@ -1,4 +1,5 @@
 -- @testpoint: 使用非表结果里的列，省略别名
+-- @owner: jikang
 drop table if exists ct_as;
 drop table if exists ct_tbl_as;
 create table ct_tbl_as(

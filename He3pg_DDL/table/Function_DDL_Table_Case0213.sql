@@ -1,4 +1,5 @@
 -- @testpoint: create table时复制有多列约束和不同字段类型的表结构
+-- @owner: jikang
 drop table if exists test;
 drop table if exists tb_1;
 create table test(

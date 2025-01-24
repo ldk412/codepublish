@@ -1,4 +1,5 @@
 -- @testpoint: setup
+-- @owner: jikang
 drop table if exists ct_tbl_as;
 create table ct_tbl_as(
         c_id int, c_int int, c_integer integer,

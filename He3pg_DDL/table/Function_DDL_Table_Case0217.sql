@@ -1,4 +1,5 @@
 -- @testpoint: 创建hash行存表并进行增删改查等操作
+-- @owner: jikang
 
 drop table if exists partition_table_004;
 create table partition_table_004

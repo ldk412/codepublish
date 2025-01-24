@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: delete 删除部分表数据后alter table
+-- @owner: jikang
 
 drop table if exists table_alter_018;
 create table table_alter_018(

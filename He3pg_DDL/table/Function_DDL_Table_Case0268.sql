@@ -1,4 +1,5 @@
 -- @testpoint: 修改所有列的数据类型为 clob
+-- @owner: jikang
 drop table if exists test_modify cascade;
 create table test_modify(
 c_id int,

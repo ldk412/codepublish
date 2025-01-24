@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: truncate 删除表数据后alter table
+-- @owner: jikang
 
 drop table if exists table_alter_019;
 create table table_alter_019(
@@ -33,4 +34,3 @@ SELECT col_description(a.attrelid,a.attnum) as comment,format_type(a.atttypid,a.
 FROM pg_class as c,pg_attribute as a
 where c.relname = 'table_alter_019' and a.attrelid = c.oid and a.attnum>0;
 drop table if exists table_alter_019;
-

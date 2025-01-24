@@ -1,4 +1,5 @@
 -- @testpoint: 创建一个带有70%填充因子的表
+-- @owner: jikang
  drop table if exists warehouse_t5;
 CREATE TABLE warehouse_t5
 (
@@ -18,4 +19,3 @@ CREATE TABLE warehouse_t5
     W_GMT_OFFSET             decimal(5,2)
 ) WITH(fillfactor=70);
  drop table if exists warehouse_t5;
-

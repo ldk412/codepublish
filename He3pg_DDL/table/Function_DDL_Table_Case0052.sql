@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: create 结合if not exists 使用
+-- @owner: jikang
 DROP TABLE IF EXISTS s_longtext;
 CREATE TABLE IF not EXISTS s_longtext
 (id                      int

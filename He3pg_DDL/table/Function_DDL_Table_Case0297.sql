@@ -1,6 +1,7 @@
 
 
 -- @testpoint: 设置replica identity值为default记录主键的列的旧值
+-- @owner: jikang
 
 --step1:建表; expect:成功
 drop table if exists t_table_case0297 cascade;

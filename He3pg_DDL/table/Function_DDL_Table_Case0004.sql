@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: alter table 修改列时不包含类型,合理报错
+-- @owner: jikang
 
 drop table if exists table_alter_004;
 create table table_alter_004

@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: alter table 修改列的唯一属性，在有重复值时合理报错
+-- @owner: jikang
 drop table if exists alter_table_tb002;
 create table alter_table_tb002
 (

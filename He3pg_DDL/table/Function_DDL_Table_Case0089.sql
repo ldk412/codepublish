@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: 创建带DEFAULT约束的表(列级),默认值和数据类型不匹配合理报错
+-- @owner: jikang
 DROP TABLE IF EXISTS tab_11;
 --ERROR:  invalid input syntax for type numeric: "aaa"
 CREATE TABLE tab_11
@@ -8,5 +9,3 @@ CREATE TABLE tab_11
  filename                  VARCHAR(255),
  text                       VARCHAR(2000)
  );
-
-

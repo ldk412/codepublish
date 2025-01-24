@@ -1,4 +1,5 @@
 -- @testpoint: 列存修改字段类型，为raw、blob时合理报错
+-- @owner: jikang
 drop table if exists test_modify;
 
 create table test_modify(

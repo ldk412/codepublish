@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: 列存表支持添加字段ADD COLUMN
+-- @owner: jikang
 drop table if exists alter_table_tb040;
 create table alter_table_tb040
 (
@@ -16,8 +17,3 @@ ALTER TABLE alter_table_tb040 ADD  COLUMN  c4 char(20);
 insert into alter_table_tb040 values('21','','sss','qaz');
 select * from alter_table_tb040;
 drop table if exists alter_table_tb040;
-
-
-
-
-

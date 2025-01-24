@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: 创建列类型为字符类型text的表,
+-- @owner: jikang
 drop table if exists table_2;
 create table table_2(a TEXT);
 insert into table_2 values('qwweerth');

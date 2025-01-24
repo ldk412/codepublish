@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: 表和锁（ACCESS SHARE）
+-- @owner: jikang
 drop table if exists table_1;
 create table table_1(id int,sname char(20),city varchar(20),number numeric);
 insert into table_1 values(1,'joe','a',12323455646);

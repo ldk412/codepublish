@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: alter table为列添加check约束，插入数据违背该约束时合理报错
+-- @owner: jikang
 
 
 drop table if exists table_alter_014;

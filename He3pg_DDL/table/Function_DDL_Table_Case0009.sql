@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: 表中插入数据，对char、varchar类型可以相互进行MODIFY 操作,超长时合理报错
+-- @owner: jikang
 drop table if exists table_alter_009;
 create table table_alter_009(a CHAR,c VARCHAR(10));
 alter table table_alter_009 alter  column a type VARCHAR(60);

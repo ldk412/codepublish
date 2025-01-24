@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: 列存表支持更改表名称
+-- @owner: jikang
 drop table if exists table_alter_043;
 create table table_alter_043
 (id int,name char(20),class char(10),course char(20)default '数学',score float(1)

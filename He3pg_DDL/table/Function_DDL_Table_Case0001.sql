@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: alter table 修改有空值的列为not null,合理报错
+-- @owner: jikang
 drop table if exists table_alter_001;
 create table table_alter_001
 (

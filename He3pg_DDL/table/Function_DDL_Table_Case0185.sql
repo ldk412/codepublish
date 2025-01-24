@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: 表与聚合函数
+-- @owner: jikang
 drop table if exists temp_table_003;
 create TEMPORARY table temp_table_003 (id int,name char(20),class char(10),course char(20),score float(1));
 

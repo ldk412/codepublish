@@ -1,6 +1,7 @@
 
 
 -- @testpoint: 验证使用like..including建表时，复制压缩类型的值
+-- @owner: jikang
 
 --step1:创建表;expect:成功
 drop table if exists t_table_0288_1;

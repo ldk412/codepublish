@@ -1,6 +1,7 @@
 
 
 -- @testpoint: 不同schema创建相同名称的表
+-- @owner: jikang
 
 --step1:创建schema expect:成功
 drop schema if exists s_ddl_table_0319 cascade;

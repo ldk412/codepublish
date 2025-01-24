@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: create table时指定关键字NOCOMPRESS则不对表进行压缩
+-- @owner: jikang
 
 drop table if exists tab_10;
 CREATE TABLE tab_10(

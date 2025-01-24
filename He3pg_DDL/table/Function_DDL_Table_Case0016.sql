@@ -1,5 +1,6 @@
--- @owner: jikang
+
 -- @testpoint: 表中插入数据，alter table为列添加check约束，插入数据违背该约束时合理报错
+-- @owner: jikang
 drop table if exists table_alter_016;
 create table table_alter_016 (c1 int,ad VARCHAR(4000) NULL,ad1 VARCHAR(4000) NULL);
 insert into table_alter_016(ad) values ('unconfirmed');
