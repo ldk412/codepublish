@@ -1,3 +1,4 @@
---@testpoint:设置当前会话的字符编码为UTF8
-ALTER SESSION SET NAMES 'UTF8';
+-- @owner: linruichao
+-- @testpoint: 设置当前会话的字符编码为UTF8
 
+set session client_encoding TO 'UTF8';

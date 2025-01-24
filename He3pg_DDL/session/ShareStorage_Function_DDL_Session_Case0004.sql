@@ -1,2 +1,4 @@
---@testpoint:设置所处的时区
+-- @owner: linruichao
+-- @testpoint: 设置所处的时区
+
 SET SESSION TIME ZONE LOCAL ;

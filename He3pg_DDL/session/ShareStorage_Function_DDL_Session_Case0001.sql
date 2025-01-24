@@ -1,3 +1,4 @@
---@testpoint:切换到默认用户
+-- @owner: linruichao
+-- @testpoint: 切换到默认用户
 
-ALTER SESSION SET SESSION AUTHORIZATION default;
+SET SESSION AUTHORIZATION default;
