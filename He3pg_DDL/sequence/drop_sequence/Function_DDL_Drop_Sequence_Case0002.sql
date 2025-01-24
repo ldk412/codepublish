@@ -1,4 +1,6 @@
 -- @testpoint: 删除序列名带模式
+-- @owner:ruanxiaodong
+
 --创建模式
 drop schema if exists t_schema;
 create schema t_schema;

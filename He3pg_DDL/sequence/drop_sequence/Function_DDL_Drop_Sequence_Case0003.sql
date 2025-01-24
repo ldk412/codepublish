@@ -1,4 +1,4 @@
-
+-- @owner:ruanxiaodong
 --  @testpoint:使用drop同时删除多个序列名
 --创建两个序列
 drop SEQUENCE if exists t_serial2;

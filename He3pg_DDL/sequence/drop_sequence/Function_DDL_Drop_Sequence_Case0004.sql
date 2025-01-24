@@ -1,4 +1,4 @@
-
+-- @owner:ruanxiaodong
 --  @testpoint:序列和表关联，删除序列分别添加CASCADE和不添加CASCADE，注意提示不同
 --创建Book表
 drop table if exists book;
