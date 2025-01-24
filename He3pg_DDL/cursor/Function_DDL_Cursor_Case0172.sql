@@ -1,0 +1,22 @@
+--  @owner: liangxiaohai
+--  @testpoint:开启事务移动游标位置，结果集为空，移动游标到下一行；
+
+-- 前置条件
+DROP TABLE IF EXISTS cur_test_172;
+CREATE TABLE cur_test_172 (
+    c_id INT,
+    c_num INT,
+    c_name VARCHAR(10),
+    c_city VARCHAR(10),
+    c_add VARCHAR(20)
+);
+
+-- 结果集为空，移动游标到下一行，可移动，提取数据为空
+START TRANSACTION;
+DECLARE cursor172 CURSOR FOR SELECT * FROM cur_test_172 ORDER BY 1;
+MOVE NEXT IN cursor172;
+FETCH FROM cursor172;
+CLOSE cursor172;
+COMMIT;
+
+DROP TABLE cur_test_172;
