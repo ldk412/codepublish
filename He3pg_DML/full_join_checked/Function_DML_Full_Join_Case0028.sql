@@ -1,6 +1,5 @@
---  @owner:opentestcase005
---  @date:2020/11/13
 --  @testpoint:两张表使用natural full join查询
+-- @owner: fanfada
 --建表1
 drop table if exists person;
 create table person(personcode int,personname varchar(20),addresscode int);

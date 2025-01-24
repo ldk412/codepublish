@@ -1,8 +1,12 @@
 
-
 --  @testpoint:alter验证表名大小写敏感
-ALTER TABLE false_1 drop v cascade;
-alter table FALSE_1 ADD V INT;
-ALTER TABLE false_1 add v int;
-alter table FALSE_1 MODIFY A CHAR(10);
-alter table false_1 MODIFY a CHAR(10);
+-- @owner: yuchen
+
+drop table if EXISTS false_1 CASCADE;
+create table false_1(A int,b CHAR(10));
+
+--expect:成功
+ALTER TABLE false_1 drop a cascade;
+alter table FALSE_1 ADD a INT;
+
+drop table if EXISTS false_1 CASCADE;

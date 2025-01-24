@@ -1,4 +1,6 @@
+-- @owner: zhangshuai3
 --  @testpoint:创建枚举类型,标签名为空字符串，合理报错
+
 --标签名为空，合理报错
 drop type if exists bugstatus;
 CREATE TYPE bugstatus AS ENUM ('');

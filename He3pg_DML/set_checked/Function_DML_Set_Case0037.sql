@@ -1,25 +1,18 @@
---  @owner:opentestcase005
---  @date:2020/11/3
---  @testpoint:set session 命令和set local命令设置配置参数allocate_mem_cost（user类型）
---查看参数allocate_mem_cost，默认为0
-show allocate_mem_cost;
---set session to命令设置参数allocate_mem_cost为DBL_MAX最大值
-set session allocate_mem_cost to 1E+308;
---查看参数allocate_mem_cost值
-show allocate_mem_cost;
---恢复默认值
-reset allocate_mem_cost;
---查看参数allocate_mem_cost值恢复默认值0
-show allocate_mem_cost;
 
---set session =命令设置参数allocate_mem_cost为DBL_MAX最大值
-set session allocate_mem_cost = 1E+308;
---查看参数allocate_mem_cost值
-show allocate_mem_cost;
---恢复默认值为0
-reset allocate_mem_cost;
+--  @testpoint:创建主键约束，字段约束方式INITIALLY IMMEDIATE，SET CONSTRAINTS设置约束检查行为
+-- @owner: yuchen
 
---set local命令设置allocate_mem_cost参数，
-set local allocate_mem_cost = 1E+308;
---查看参数allocate_mem_cost值，set local命令不生效，依然是默认值0
-show allocate_mem_cost;
+--建表同时定义主键约束
+drop table if exists t4;
+create table t4 (id int primary key INITIALLY immediate,name varchar(40));
+--查看约束名字
+select conname,condeferrable,condeferred from pg_constraint where conrelid = (select oid from pg_class where relname='t4');
+--插入数据，合理报错
+insert into t4 values(3,'a'),(3,'b');
+--开启事务
+start transaction;
+--设置当前事务检查行为的约束条件(设置事务结尾检查，合理报错，主键约束不能延迟检查)
+SET CONSTRAINTS t4_pkey DEFERRED;
+end;
+--删表
+drop table t4;

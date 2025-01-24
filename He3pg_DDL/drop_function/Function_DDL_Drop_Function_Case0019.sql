@@ -1,10 +1,11 @@
-
+-- @owner: lvweijie
 -- @testpoint: 删除函数，添加模式名删除（模式名已存在）
 
 drop FUNCTION if EXISTS u_testfun89(c_int int);
 CREATE FUNCTION u_testfun89 ( INOUT c_int int) RETURNS int  AS $$
         BEGIN
-                RETURN (c_int);
+                c_int := c_int;
+                RETURN;
         END;
 $$ LANGUAGE plpgsql;
 /

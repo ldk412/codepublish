@@ -1,4 +1,4 @@
-
+-- @owner: linruichao
 -- @testpoint: 将某一表的数据通过merge into插入到包含外键约束的表中（插入数据不满足外键约束的条件),合理报错
 
 --step1:创建表并在表内插入数据;expect:成功

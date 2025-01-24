@@ -1,6 +1,8 @@
+-- @owner: linruichao
 -- @testpoint: 设置所属的模式
+
 drop schema if exists dm;
 CREATE SCHEMA dm;
-ALTER SESSION SET CURRENT_SCHEMA TO dm;
-ALTER SESSION SET CURRENT_SCHEMA TO public;
+SET search_path TO dm;
+SET search_path TO public;
 drop schema dm;

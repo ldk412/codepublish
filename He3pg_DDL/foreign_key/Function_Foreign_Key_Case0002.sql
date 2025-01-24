@@ -1,4 +1,4 @@
-
+-- @owner: linruichao
 -- @testpoint: 测试在不同父表约束下建立外键，合理报错
 
 drop table if exists student;

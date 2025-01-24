@@ -1,6 +1,7 @@
 
 
 -- @testpoint: 删除主键之后，再次更新unique约束
+-- @owner: yuchen
 
 drop table if exists t1;
 create table t1(a int);

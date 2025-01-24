@@ -1,27 +1,30 @@
---  @testpoint: column_name：行存普通表各数据类型1列：successs
+-- @owner: linruichao
+-- @testpoint: column_name：行存普通表各数据类型1列：successs
+
 DROP TABLE if EXISTS test_index_table_057 CASCADE;
-create temporary table test_index_table_057(
-name1 TINYINT,
-name2 BIGINT,
-name3 NUMERIC,
-name7 FLOAT,
-name8 BINARY_DOUBLE,
-name9 DEC,
-name10 BOOLEAN,
-name12 CHAR,
-name13 CLOB,
-name14 TEXT,
-name15 BLOB,
-name16 RAW,
-name17 BYTEA,
-name18 DATE,
-name19 INTERVAL,
-name20 reltime,
-name21 cidr,
-name22 bit,
-name23 tsvector,
-name24 tsquery
+CREATE TEMPORARY TABLE test_index_table_057 (
+    name1 SMALLINT,
+    name2 BIGINT,
+    name3 NUMERIC,
+    name7 FLOAT,
+    name8 DOUBLE PRECISION,
+    name9 DEC,
+    name10 BOOLEAN,
+    name12 CHAR,
+    name13 TEXT,
+    name14 TEXT,
+    name15 BYTEA,
+    name16 BYTEA,
+    name17 BYTEA,
+    name18 DATE,
+    name19 INTERVAL,
+    name20 TIMESTAMP,
+    name21 CIDR,
+    name22 BIT,
+    name23 TSVECTOR,
+    name24 TSQUERY
 );
+
 --建索引 btree
 drop index if exists index_057_01,index_057_02,index_057_03,index_057_07,index_057_08,index_057_09,index_057_10;
 drop index if exists index_057_12,index_057_13,index_057_14,index_057_15;
@@ -82,8 +85,6 @@ create index index_057_24 on test_index_table_057 using gin(to_tsvector('english
 
 --查询索引
 select relname from pg_class where relname like 'index_057_%' order by relname asc;
-
-
 
 --清理数据
 DROP TABLE if EXISTS test_index_table_057 CASCADE;

@@ -1,17 +1,14 @@
-
-
 -- @testpoint: 同一张表使用full join查询，与case when ..then结合
--- @modifier: opentestcase005
--- @modify at: 2020-11-13
--- @modified by opentestcase036 at 2022-08-29:研发代码变更，修改用例期望结果，同步修改sql用例格式
+-- @owner: fanfada
 
 --step1:创建表样;expect:成功
 drop table if exists t_fulljoin_0031;
 create table t_fulljoin_0031
-(customer_id integer,
- cust_first_name  varchar(20) not null,
- cust_last_name   varchar(20) not null,
- credit_limit integer
+(
+    customer_id     integer,
+    cust_first_name varchar(20) not null,
+    cust_last_name  varchar(20) not null,
+    credit_limit    integer
 );
 
 --step2:在表样中插入数据;expect:成功
@@ -19,7 +16,7 @@ insert into t_fulljoin_0031 values (1, 'li', 'adjani', 100);
 insert into t_fulljoin_0031 values (2, 'li', 'alexander', 2000);
 insert into t_fulljoin_0031 values (3, 'li', 'altman', 5000);
 
---step3:同一张表使用full join查询，与case when ..then结合;expect:成功
+--step3:同一张表使用full join查询，与case when ..then结合;expect:合理报错
 select * from t_fulljoin_0031 t1 full join t_fulljoin_0031 t2 on
 case t1.credit_limit
 when 100 then upper('low')

@@ -1,4 +1,4 @@
--- @owner：chenyingrui
+-- @owner chenyingrui
 -- @testpoint: create user 创建用户并禁用其登陆权限
 
 --step1:create user 创建用户并禁用其登陆权限;expect成功

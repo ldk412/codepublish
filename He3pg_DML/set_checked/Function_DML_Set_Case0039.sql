@@ -1,14 +1,19 @@
---  @owner:opentestcase005
---  @date:2020/11/3
---  @testpoint:set session 和set local命令设置配置参数block_size（internal类型），合理报错
---查看block_size的默认值
-show block_size;
---set session to命令设置block_size参数，合理报错,为固定参数，用户无法修改此参数，只能查看
-set session block_size to 8190;
---set local 命令设置block_size参数，合理报错,为固定参数，用户无法修改此参数，只能查看
-set local block_size to 8191;
 
---set session =命令设置block_size参数，合理报错,为固定参数，用户无法修改此参数，只能查看
-set session block_size = 8192;
---set local =命令设置block_size参数，合理报错,为固定参数，用户无法修改此参数，只能查看
-set local block_size = 8191;
+--  @testpoint:创建唯一约束，字段约束方式INITIALLY IMMEDIATE，SET CONSTRAINTS设置约束检查行为
+-- @owner: yuchen
+
+--建表同时定义主键约束
+drop table if exists t4;
+create table t4 (id int unique INITIALLY IMMEDIATE,name varchar(40));
+--查看约束名字
+select conname,condeferrable,condeferred from pg_constraint where conrelid = (select oid from pg_class where relname='t4');
+--插入数据，合理报错
+insert into t4 values(3,'a'),(3,'b');
+--开启事务
+start transaction;
+--设置当前事务检查行为的约束条件(设置事务结尾检查，合理报错)
+SET CONSTRAINTS t4_id_key DEFERRED;
+--提交事务
+commit;
+--删表
+drop table t4;

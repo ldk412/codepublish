@@ -1,4 +1,4 @@
--- @owner：chenyingrui
+-- @owner chenyingrui
 -- @testpoint: create user创建用户指定不符合默认密码规范密码，合理报错
 
 --step1:create user创建用户指定不符合默认密码规范密码;expect合理报错

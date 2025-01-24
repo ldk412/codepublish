@@ -1,12 +1,19 @@
 
-
---  @testpoint: 创建索引，验证索引名大小写敏感
+--  @testpoint: 删除索引验证索引的大小写
+-- @owner: yuchen
 drop table if exists false_2 cascade;
 create table false_2(a int,b int);
 
-create index ee on false_2(a);
-create index EE on false_2(A);
 create index wms ON false_2(B);
-create index wms ON false_2(b);
 
-drop table if exists false_2 cascade;
+create index yy on FALSE_2(a);
+
+--expect:成功
+drop index  WMS;
+--expect:失败
+drop index wms;
+--expect:成功
+drop index yy;
+--expect:失败
+drop index YY;
+drop table false_2 cascade;

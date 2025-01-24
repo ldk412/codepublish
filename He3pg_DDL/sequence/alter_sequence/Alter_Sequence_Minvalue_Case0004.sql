@@ -1,3 +1,4 @@
+-- @owner:ruanxiaodong
 
 -- @testpoint:4.异常测试:非常规字段测试，部分测试点合理报错
 
@@ -6,13 +7,13 @@ drop sequence if exists seqopengauss_alter_sequence_minvalue_case0004_1;
 create sequence seqopengauss_alter_sequence_minvalue_case0004_1 minvalue 1 increment -2 start 3 maxvalue 3;
 
 --step2:查看序列当前最小值;expect:成功(1 row)
-select min_value from seqopengauss_alter_sequence_minvalue_case0004_1;
+SELECT min_value FROM pg_sequences WHERE schemaname = 'public' AND sequencename =  'seqopengauss_alter_sequence_minvalue_case0004_1';
 
 --step3:使用非常规字段修改序列最小值;expect:报错:ERROR
 alter sequence seqopengauss_alter_sequence_minvalue_case0004_1 minvalue aaaa;
 
 --step4:查看序列当前最小值;expect:成功(1 row)
-select min_value from seqopengauss_alter_sequence_minvalue_case0004_1;
+SELECT min_value FROM pg_sequences WHERE schemaname = 'public' AND sequencename =  'seqopengauss_alter_sequence_minvalue_case0004_1';
 
 --step5:清理环境;expect:成功
 drop sequence seqopengauss_alter_sequence_minvalue_case0004_1;

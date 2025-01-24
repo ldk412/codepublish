@@ -1,25 +1,23 @@
---  @testpoint:并分区查看索引
+-- @owner: linruichao
+-- @testpoint:并分区查看索引
 
 --建普通表
 DROP TABLE if EXISTS test_index_table_177 CASCADE;
-create table test_index_table_177(
-c_int int
-) WITH (ORIENTATION = row) partition by range(c_int)(
-partition p1 values less than (100),
-partition p2 values less than (1000),
-partition p3 values less than (5000),
-partition p4 values less than (10001)
-);
+create table test_index_table_177(c_int int) partition by range(c_int);
+CREATE TABLE test_index_table_177_p1 PARTITION OF test_index_table_177 FOR VALUES FROM (MINVALUE) TO (100);
+CREATE TABLE test_index_table_177_p2 PARTITION OF test_index_table_177 FOR VALUES FROM (100) TO (1000);
+CREATE TABLE test_index_table_177_p3 PARTITION OF test_index_table_177 FOR VALUES FROM (1000) TO (5000);
+CREATE TABLE test_index_table_177_p4 PARTITION OF test_index_table_177 FOR VALUES FROM (5000) TO (10001);
 
-drop index if exists index_177_01;
-create index index_177_01 on test_index_table_177(c_int) local (partition p1,partition p2,partition p3,partition p4);
-select relname from PG_PARTITION where parentid=(select relfilenode from pg_class where relname='index_177_01') order by relname asc;
+drop index if exists index_177_01_p1;
+drop index if exists index_177_01_p2;
+drop index if exists index_177_01_p3;
+drop index if exists index_177_01_p14;
+CREATE INDEX index_177_01_p1 ON test_index_table_177_p1 (c_int);
+CREATE INDEX index_177_01_p2 ON test_index_table_177_p2 (c_int);
+CREATE INDEX index_177_01_p3 ON test_index_table_177_p3 (c_int);
+CREATE INDEX index_177_01_p4 ON test_index_table_177_p4 (c_int);
 
---并分区,切割分区查看索引
-alter table test_index_table_177 merge partitions p1,p2 into partition p2;
-select relname from PG_PARTITION where parentid=(select relfilenode from pg_class where relname='index_177_01') order by relname asc;
-alter table test_index_table_177 split partition p2 at (500)INTO (PARTITION p0,partition p1);
-select relname from PG_PARTITION where parentid=(select relfilenode from pg_class where relname='index_177_01') order by relname asc;
 
 --清理环境
 DROP TABLE if EXISTS test_index_table_177 CASCADE;

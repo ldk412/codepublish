@@ -1,9 +1,10 @@
-
---  @testpoint:删除函数添加CASCADE参数且添加函数参数
+-- @owner: lvweijie
+-- @testpoint:删除函数添加CASCADE参数且添加函数参数
 drop FUNCTION if EXISTS u_testfun76(c_int int)cascade;
 CREATE FUNCTION u_testfun76 ( INOUT c_int int) RETURNS int  AS $$
         BEGIN
-                RETURN (c_int);
+                c_int:=c_int;
+                RETURN;
         END;
 $$ LANGUAGE plpgsql;
 /

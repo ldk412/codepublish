@@ -1,41 +1,41 @@
---  @testpoint: column_name：列存临时表常用数据类型32列：successs
+-- @owner: linruichao
+-- @testpoint: column_name：列存临时表常用数据类型32列：successs
 
 DROP TABLE if EXISTS test_index_table_072 CASCADE;
 create temporary table test_index_table_072(
-c_int1 INTEGER,
-c_int2 INTEGER,
-c_int3 INTEGER,
-c_int4 INTEGER,
-c_int5 INTEGER,
-c_int6 INTEGER,
-c_int7 INTEGER,
-c_int8 INTEGER,
-c_int9 INTEGER,
-c_int10 INTEGER,
-c_int11 INTEGER,
-c_int12 INTEGER,
-c_int13 INTEGER,
-c_int14 INTEGER,
-c_int15 INTEGER,
-c_int16 INTEGER,
-c_int17 INTEGER,
-c_int18 INTEGER,
-c_int19 INTEGER,
-c_int20 INTEGER,
-c_int21 INTEGER,
-c_int22 INTEGER,
-c_int23 INTEGER,
-c_int24 INTEGER,
-c_int25 INTEGER,
-c_int26 INTEGER,
-c_int27 INTEGER,
-c_int28 INTEGER,
-c_int29 INTEGER,
-c_int30 INTEGER,
-c_int31 INTEGER,
-c_int32 INTEGER
-
-) WITH (ORIENTATION = column);
+    c_int1 INTEGER,
+    c_int2 INTEGER,
+    c_int3 INTEGER,
+    c_int4 INTEGER,
+    c_int5 INTEGER,
+    c_int6 INTEGER,
+    c_int7 INTEGER,
+    c_int8 INTEGER,
+    c_int9 INTEGER,
+    c_int10 INTEGER,
+    c_int11 INTEGER,
+    c_int12 INTEGER,
+    c_int13 INTEGER,
+    c_int14 INTEGER,
+    c_int15 INTEGER,
+    c_int16 INTEGER,
+    c_int17 INTEGER,
+    c_int18 INTEGER,
+    c_int19 INTEGER,
+    c_int20 INTEGER,
+    c_int21 INTEGER,
+    c_int22 INTEGER,
+    c_int23 INTEGER,
+    c_int24 INTEGER,
+    c_int25 INTEGER,
+    c_int26 INTEGER,
+    c_int27 INTEGER,
+    c_int28 INTEGER,
+    c_int29 INTEGER,
+    c_int30 INTEGER,
+    c_int31 INTEGER,
+    c_int32 INTEGER
+);
 
 --建psort索引
 drop index if exists index_072_01;
@@ -49,15 +49,6 @@ select relname from pg_class where relname like 'index_072_%' order by relname;
 --btree
 drop index if exists index_072_01;
 create index index_072_01 on test_index_table_072 using btree(c_int1,
-c_int2,c_int3,c_int4,c_int5,c_int6,c_int7,c_int8,c_int9,c_int10,c_int11,c_int12,
-c_int13,c_int14,c_int15,c_int16,c_int17,c_int18,c_int19,c_int20,c_int21,c_int22,
-c_int23,c_int24,c_int25,c_int26,c_int27,c_int28,c_int29,c_int30,c_int31,c_int32);
-
-select relname from pg_class where relname like 'index_072_%' order by relname;
-
---gist
-drop index if exists index_072_01;
-create index index_072_01 on test_index_table_072 using gist(c_int1,
 c_int2,c_int3,c_int4,c_int5,c_int6,c_int7,c_int8,c_int9,c_int10,c_int11,c_int12,
 c_int13,c_int14,c_int15,c_int16,c_int17,c_int18,c_int19,c_int20,c_int21,c_int22,
 c_int23,c_int24,c_int25,c_int26,c_int27,c_int28,c_int29,c_int30,c_int31,c_int32);

@@ -1,7 +1,5 @@
---
-
+-- @owner: linruichao
 -- @testpoint: 分区表建立全局索引，观察标结果，执行insert，观察有无core
-
 
 --问题现象：
 --step1建立分区表；执行step3建立全局索引；执行step4查看表结构，发现表结构中主键部分不正常；
@@ -13,57 +11,70 @@ drop table if exists ppinpltable9;
 --step1：创建分区表
 CREATE TABLE "ppinpltable9"
 (
-ppid INTEGER,
-"dateDATEdatedate714_0" date NOT NULL,
-"ncharacter885_1" nchar (14),
-"CLOBCLOBCLOB246_2" clob,
-"decimal890_3" decimal,
-"booleanbooleanBOOLboolean843_4" boolean,
-"smallintSMALLINT518_5" smallint,
-"TIMESTAMPtimestamptimestamptimestamp765_6" timestamp,
-"CLOBclobCLOBclob534_7" clob,
-"DOUBLE328_8" double precision,
-"TIMESTAMP357_9" timestamp,
-"REAL228_10" real,
-"SMALLINTSMALLINTsmallintsmallint745_11" smallint,
-"SMALLINT293_12" smallint,
-"timetimeTIME882_13" time,
-"DECIMAL101_14" decimal (63, 18),
-"SMALLINT773_15" smallint,
-"SMALLINTsmallint671_16" smallint,
-"TEXTtextTEXTtext323_17" text,
-"TIMESTAMPtimestampTIMESTAMP732_18" timestamp,
-"numericNUMERICnumeric490_19" numeric,
-"money426_20" money,
-"date441_21" date,
-"BIGINT237_22" bigint DEFAULT 8128835378055686095,
-"BIGINTbigintBIGINT621_23" bigint,
-"TEXTtexttexttext271_24" text,
-"SMALLINTsmallint174_25" smallint,
-"smallint512_26" smallint,
-"smallint745_27" smallint,
-"textTEXTTEXT244_28" text,
-"realREALREALREAL684_29" real,
-"MONEYMONEYMONEYMONEY871_30" money,
-"texttexttexttext872_31" text,
-PRIMARY KEY ("decimal890_3", ppid)
-)
-partition by range ("decimal890_3")
-(
-partition ppinpltable9_p00 values less than (161598736302326399948202856599.439681373564204963539679602634),
-partition ppinpltable9_p01 values less than (223363534602004020248098583082.317131991673875536805327796526),
-partition ppinpltable9_p02 values less than (233117082505546579469559672263.544195388315269828481289675547),
-partition ppinpltable9_p03 values less than (299941348871954690399863541609.981695707267184710649795744662),
-partition ppinpltable9_p04 values less than (378262220880104290889832194914.525222584294101523199060529271),
-partition ppinpltable9_p05 values less than (540297354780443270313045669901.379316186611650584935439181599),
-partition ppinpltable9_p06 values less than (573606660275897347607514871078.801381098277795604377195910473),
-partition ppinpltable9_p07 values less than (MAXVALUE)
-);
+    "ppid" INTEGER,
+    "dateDATEdatedate714_0" DATE NOT NULL,
+    "ncharacter885_1" CHAR(14),
+    "CLOBCLOBCLOB246_2" TEXT,
+    "decimal890_3" NUMERIC,
+    "booleanbooleanBOOLboolean843_4" BOOLEAN,
+    "smallintSMALLINT518_5" SMALLINT,
+    "TIMESTAMPtimestamptimestamptimestamp765_6" TIMESTAMP,
+    "CLOBclobCLOBclob534_7" TEXT,
+    "DOUBLE328_8" DOUBLE PRECISION,
+    "TIMESTAMP357_9" TIMESTAMP,
+    "REAL228_10" REAL,
+    "SMALLINTSMALLINTsmallintsmallint745_11" SMALLINT,
+    "SMALLINT293_12" SMALLINT,
+    "timetimeTIME882_13" TIME,
+    "DECIMAL101_14" NUMERIC(63, 18),
+    "SMALLINT773_15" SMALLINT,
+    "SMALLINTsmallint671_16" SMALLINT,
+    "TEXTtextTEXTtext323_17" TEXT,
+    "TIMESTAMPtimestampTIMESTAMP732_18" TIMESTAMP,
+    "numericNUMERICnumeric490_19" NUMERIC,
+    "money426_20" NUMERIC,
+    "date441_21" DATE,
+    "BIGINT237_22" BIGINT DEFAULT 8128835378055686095,
+    "BIGINTbigintBIGINT621_23" BIGINT,
+    "TEXTtexttexttext271_24" TEXT,
+    "SMALLINTsmallint174_25" SMALLINT,
+    "smallint512_26" SMALLINT,
+    "smallint745_27" SMALLINT,
+    "textTEXTTEXT244_28" TEXT,
+    "realREALREALREAL684_29" REAL,
+    "MONEYMONEYMONEYMONEY871_30" NUMERIC,
+    "texttexttexttext872_31" TEXT,
+    PRIMARY KEY ("decimal890_3", "ppid")
+) PARTITION BY RANGE ("decimal890_3");
+CREATE TABLE "ppinpltable9_p00" PARTITION OF "ppinpltable9"
+    FOR VALUES FROM (MINVALUE) TO (161598736302326399948202856599.439681373564204963539679602634);
+
+CREATE TABLE "ppinpltable9_p01" PARTITION OF "ppinpltable9"
+    FOR VALUES FROM (161598736302326399948202856599.439681373564204963539679602634) TO (223363534602004020248098583082.317131991673875536805327796526);
+
+CREATE TABLE "ppinpltable9_p02" PARTITION OF "ppinpltable9"
+    FOR VALUES FROM (223363534602004020248098583082.317131991673875536805327796526) TO (233117082505546579469559672263.544195388315269828481289675547);
+
+CREATE TABLE "ppinpltable9_p03" PARTITION OF "ppinpltable9"
+    FOR VALUES FROM (233117082505546579469559672263.544195388315269828481289675547) TO (299941348871954690399863541609.981695707267184710649795744662);
+
+CREATE TABLE "ppinpltable9_p04" PARTITION OF "ppinpltable9"
+    FOR VALUES FROM (299941348871954690399863541609.981695707267184710649795744662) TO (378262220880104290889832194914.525222584294101523199060529271);
+
+CREATE TABLE "ppinpltable9_p05" PARTITION OF "ppinpltable9"
+    FOR VALUES FROM (378262220880104290889832194914.525222584294101523199060529271) TO (540297354780443270313045669901.379316186611650584935439181599);
+
+CREATE TABLE "ppinpltable9_p06" PARTITION OF "ppinpltable9"
+    FOR VALUES FROM (540297354780443270313045669901.379316186611650584935439181599) TO (573606660275897347607514871078.801381098277795604377195910473);
+
+CREATE TABLE "ppinpltable9_p07" PARTITION OF "ppinpltable9"
+    FOR VALUES FROM (573606660275897347607514871078.801381098277795604377195910473) TO (MAXVALUE);
+
 --step2：查询表结构
 --\d ppinpltable9
 --step3: 创建全局索引
-CREATE INDEX "ppinpltable9_idx3628" ON "ppinpltable9" ("dateDATEdatedate714_0" DESC NULLS FIRST, "decimal890_3") GLOBAL;
-CREATE INDEX "ppinpltable9_idx7163" ON "ppinpltable9" ("dateDATEdatedate714_0" NULLS FIRST, "decimal890_3") GLOBAL;
+CREATE INDEX "ppinpltable9_idx3628" ON "ppinpltable9" ("dateDATEdatedate714_0" DESC NULLS FIRST, "decimal890_3");
+CREATE INDEX "ppinpltable9_idx7163" ON "ppinpltable9" ("dateDATEdatedate714_0" NULLS FIRST, "decimal890_3");
 --step4：查询表结构
 --\d ppinpltable9
 select indkey from pg_index where indexrelid = (select oid from pg_class where relname = (SELECT conname FROM pg_constraint INNER JOIN pg_class ON pg_constraint.conrelid = pg_class.oid WHERE pg_class.relname = 'ppinpltable9' AND pg_constraint.contype = 'p'));

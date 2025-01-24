@@ -1,5 +1,6 @@
 
 -- @testpoint: update语句中的子查询中使用EXISTS子句
+-- @owner: yuchen
 
 --建表
 drop table if exists all_datatype_tbl;

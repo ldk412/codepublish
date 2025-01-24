@@ -1,4 +1,4 @@
--- @owner：chenyingrui
+-- @owner chenyingrui
 -- @testpoint: create user 创建普通用户
 
 --step1:create user 创建普通用户;expect成功

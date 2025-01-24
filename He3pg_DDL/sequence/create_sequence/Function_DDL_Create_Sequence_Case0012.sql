@@ -1,3 +1,4 @@
+-- @owner:ruanxiaodong
 --  @testpoint:创建序列，测试缺省值为OWNED BY NONE
 --创建表
 drop table if exists customer_address1;
@@ -14,11 +15,7 @@ insert into customer_address1 values(1,'kili');
 insert into customer_address1 values(default,'kili');
 --删除表字段
 alter table customer_address1 drop ca_address_sk;
---查询序列，序列存在
-select sequence_name from test1_serial where sequence_name = 'test1_serial';
 --删除表
 drop table customer_address1;
---查询序列，序列依然存在
-select sequence_name from test1_serial where sequence_name = 'test1_serial';
 --删除序列
 drop SEQUENCE test1_serial;

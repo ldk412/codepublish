@@ -1,4 +1,4 @@
--- @owner：chenyingrui
+-- @owner chenyingrui
 -- @testpoint: create user if not exists创建用户名长度超过63字符，用户名自动截断
 
 --step1:create user 创建用户名长度超过63字符;expect:用户名自动截断

@@ -1,13 +1,13 @@
+-- @owner chenyingrui
+-- @testpoint: 创建用户组,测试是否为具备登陆权限-具备
 
---  @testpoint:创建用户组,指定RESOURCE POOL
---通过系统表pg_resource_pool，查询resource pool名称
-select respool_name from pg_resource_pool;
---创建用户组，指定RESOURCE POOL
-drop group if exists test_group9;
-create group test_group9 with RESOURCE POOL 'default_pool' PASSWORD 'Xiaxia@123';
---查看用户所能够使用的resource pool
-select rolname,rolrespool from pg_authid where rolname = 'test_group9';
---修改用户的resource pool不属于系统表pg_resource_pool，合理报错
-alter group test_group9 with RESOURCE POOL 'default_pools';
---删除group
-drop group test_group9;
+--step1:创建用户组,添加login;expect:成功
+drop group if exists g_group_0011_1;
+create group g_group_0011_1 with password 'xiaxia@123' login;
+
+--step2:通过系统表查询是否具备登陆权限;expect:成功
+select rolname,rolcanlogin from pg_authid where rolname = 'g_group_0011_1';
+
+
+--step3:清理环境;expect:成功
+drop group g_group_0011_1;

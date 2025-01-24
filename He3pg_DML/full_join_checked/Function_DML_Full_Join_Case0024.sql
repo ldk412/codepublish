@@ -1,7 +1,5 @@
-
-
 -- @testpoint: 两张表使用CROSS JOIN查询,使用on条件连接,合理报错
--- @modified by opentestcase036 2022/09/27 报错信息变更同步修改用例格式
+-- @owner: fanfada
 
 --step1:创建表样;expect:成功
 drop table if exists t_full_join_0024_01;
@@ -26,7 +24,10 @@ insert into t_full_join_0024_02 values(4,'深圳');
 insert into t_full_join_0024_02 values(5,'上海');
 
 --step5:表1和表2使用CROSS JOIN查询,有条件连接;expect:合理报错
-select * from t_full_join_0024_01 per cross join t_full_join_0024_02 ad on per.addresscode = ad.addresscode order by personcode;
+select *
+from t_full_join_0024_01 per
+         cross join t_full_join_0024_02 ad on per.addresscode = ad.addresscode
+order by personcode;
 
 --step6:清理环境;expect:成功
 drop table if exists t_full_join_0024_01;

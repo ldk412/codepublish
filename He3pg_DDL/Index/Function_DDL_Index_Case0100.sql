@@ -1,16 +1,16 @@
---  @testpoint:where:引用表中未被索引的列
+-- @owner: linruichao
+-- @testpoint:where:引用表中未被索引的列
 
 DROP TABLE if EXISTS test_index_table_100 CASCADE;
-create table test_index_table_100(
-c_float1 float,
-c_int int
-) WITH (ORIENTATION = row) ;
+create table test_index_table_100(c_float1 float,c_int int);
 
-begin
-    for i in 0..100000 loop
-        insert into test_index_table_100 values(i,i);
-    end loop;
-end;
+DO $$
+    BEGIN
+        FOR i IN 1..100000 LOOP
+            INSERT INTO test_index_table_100 VALUES(i);
+        END LOOP;
+    END;
+$$;
 /
 
 --建索引

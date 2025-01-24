@@ -1,5 +1,4 @@
--- @owner: opentestcase002
--- @date: 2020-7-6
+-- @owner: huangwei
 -- @testpoint: 序列名为63位
 
 --step1:创建序列校验名称;expect:成功

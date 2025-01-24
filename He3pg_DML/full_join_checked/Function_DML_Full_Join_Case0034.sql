@@ -1,6 +1,5 @@
-
-
 -- @testpoint: 同一张表使用full join查询，与CASE when ..then结合，条件为条件为in，合理报错
+-- @owner: fanfada
 --step1:建表;expect:成功
 drop table if exists t_join0034;
 create table t_join0034

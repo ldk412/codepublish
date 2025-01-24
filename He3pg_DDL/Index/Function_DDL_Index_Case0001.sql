@@ -1,4 +1,6 @@
+-- @owner: linruichao
 -- @testpoint: create index:模式名为0位:success
+
 --不引用模式建表
 drop table if exists test_index_schema_01 cascade;
 create table test_index_schema_01(id int);
@@ -6,8 +8,8 @@ create table test_index_schema_01(id int);
 DO $$
     BEGIN
         FOR i IN 1..10000 LOOP
-                INSERT INTO test_index_schema_01 VALUES(i);
-            END LOOP;
+            INSERT INTO test_index_schema_01 VALUES(i);
+        END LOOP;
     END;
 $$;
 /

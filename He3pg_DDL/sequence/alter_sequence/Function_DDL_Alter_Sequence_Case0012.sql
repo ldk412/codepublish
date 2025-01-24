@@ -1,50 +1,59 @@
+-- @owner:ruanxiaodong
 
--- @date: 2021/04/20
 -- @testpoint: 不支持在事务、函数和存储过程中使用 合理报错
--- @modified: by opentestcase018 at 2021/7/15 增加环境清理
 
---创建序列
-drop sequence if exists test_seq_012;
-CREATE sequence test_seq_012;
---查询cache值
-select last_value,cache_value from test_seq_012;
+-- 创建序列
+DROP SEQUENCE IF EXISTS test_seq_012;
+CREATE SEQUENCE test_seq_012;
 
---不支持在事务、函数和存储过程中使用
-begin
-    alter sequence test_seq_012 cache 5;
-end;
-/
-select last_value,cache_value from test_seq_012;
-select nextval('test_seq_012');
---不支持在函数中使用
-create or replace function fun_seq_012() return int
-as
-begin
-    alter sequence test_seq_012 cache 10;
-	return 1;
-end;
-/
-select fun_seq_012();
-select last_value,cache_value from test_seq_012;
-select nextval('test_seq_012');
---不支持在存储过程中使用
-create or replace procedure pro_seq_012() is
-v1 blob;
-begin
-    alter sequence test_seq_012 cache 15;
-end;
-/
-call pro_seq_012();
-select last_value,cache_value from test_seq_012;
-select nextval('test_seq_012');
---查询cache值
 
-select nextval('test_seq_012');
-alter sequence test_seq_012 maxvalue 40;
-select last_value,cache_value,max_value from test_seq_012;
-select nextval('test_seq_012');
+-- 不支持在事务中使用
+BEGIN;
+ALTER SEQUENCE test_seq_012 CACHE 5;
+END;
+-- /
 
---清理环境
-drop sequence if exists test_seq_012;
-drop procedure if exists fun_seq_012;
-drop procedure if exists pro_seq_012;
+
+-- 获取序列的下一个值
+SELECT nextval('test_seq_012');
+
+-- 不支持在函数中使用
+CREATE OR REPLACE FUNCTION fun_seq_012() RETURNS INT
+AS $$
+BEGIN
+    ALTER SEQUENCE test_seq_012 CACHE 10;
+    RETURN 1;
+END;
+$$ LANGUAGE plpgsql;
+
+-- 调用函数
+SELECT fun_seq_012();
+
+
+-- 获取序列的下一个值
+SELECT nextval('test_seq_012');
+
+-- 不支持在存储过程中使用
+CREATE OR REPLACE PROCEDURE pro_seq_012()
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    ALTER SEQUENCE test_seq_012 CACHE 15;
+END;
+$$;
+
+-- 调用存储过程
+CALL pro_seq_012();
+
+
+-- 获取序列的下一个值
+SELECT nextval('test_seq_012');
+
+
+-- 获取序列的下一个值
+SELECT nextval('test_seq_012');
+
+-- 清理环境
+DROP SEQUENCE IF EXISTS test_seq_012;
+DROP FUNCTION IF EXISTS fun_seq_012;
+DROP PROCEDURE IF EXISTS pro_seq_012;

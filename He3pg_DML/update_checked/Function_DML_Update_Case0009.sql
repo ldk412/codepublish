@@ -1,5 +1,6 @@
 
 -- @testpoint: update语句中，子查询使用别名，修改成功
+-- @owner: yuchen
 
 --建表
 drop table if exists  all_datatype_tbl;
@@ -15,7 +16,3 @@ select * from all_datatype_tbl ;
 update all_datatype_tbl t1 set (c_integer,c_varchar) = (select c_integer c1,c_varchar c2 from all_datatype_tbl t2 where  t1.c_integer=t2.c_integer+1);
 --删表
 drop table all_datatype_tbl;
-
-
-
-

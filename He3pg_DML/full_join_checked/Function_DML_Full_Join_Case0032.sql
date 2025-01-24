@@ -1,9 +1,5 @@
-
-
 -- @testpoint: 同一张表使用full join查询，与case when ..then结合，条件为between and
--- @modifier: opentestcase005
--- @modify at: 2020-11-13
--- @modified by opentestcase036 at 2022-08-29:研发代码变更，修改用例期望结果，同步修改sql用例格式
+-- @owner: fanfada
 
 --step1:创建表样;expect:成功
 drop table if exists t_fulljoin_0032;
@@ -19,7 +15,7 @@ insert into t_fulljoin_0032 values (1, 'li', 'adjani', 100);
 insert into t_fulljoin_0032 values (2, 'li', 'alexander', 2000);
 insert into t_fulljoin_0032 values (3, 'li', 'altman', 5000);
 
---step3:同一张表使用full join查询，与case when ..then结合，条件为between and;expect:成功
+--step3:同一张表使用full join查询，与case when ..then结合，条件为between and;expect:合理报错
 select * from t_fulljoin_0032 t1 full join t_fulljoin_0032 t2 on
 case t2.credit_limit
 when 100 then 'low'

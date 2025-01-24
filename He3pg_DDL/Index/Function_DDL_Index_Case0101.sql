@@ -1,18 +1,20 @@
---  @testpoint: where:引用表中所有列
+-- @owner: linruichao
+-- @testpoint: where:引用表中所有列
 
 DROP TABLE if EXISTS test_index_table_101 CASCADE;
 create table test_index_table_101(
-c_float1 float,
-c_int int,
-c_varchar varchar,
-c_text text
-) WITH (ORIENTATION = row) ;
-
-begin
-    for i in 0..1000 loop
-        insert into test_index_table_101 values(i,i);
-    end loop;
-end;
+    c_float1 float,
+    c_int int,
+    c_varchar varchar,
+    c_text text
+);
+DO $$
+    BEGIN
+        FOR i IN 1..1000 LOOP
+                INSERT INTO test_index_table_101 values(i,i);
+            END LOOP;
+    END;
+$$;
 /
 
 --建索引

@@ -1,4 +1,4 @@
--- @owner：chenyingrui
+-- @owner chenyingrui
 -- @testpoint: create user 创建超级用户
 
 --step1:create user 创建超级用户;expect成功

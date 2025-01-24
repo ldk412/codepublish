@@ -1,4 +1,7 @@
 -- @testpoint: ANALYZE TABLE (表的多列统计信息)
+-- @owner: fanfada
+
+
 drop table if exists analyze_001;
 create table analyze_001
 (
@@ -20,5 +23,3 @@ select * from pg_statistic where starelid = (select oid from pg_class where reln
 analyze analyze_001;
 
 drop table if exists analyze_001;
-
-

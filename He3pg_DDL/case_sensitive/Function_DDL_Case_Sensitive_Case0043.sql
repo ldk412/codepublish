@@ -1,10 +1,16 @@
 
-
---  @testpoint: 创建索引，验证表名字段名
+--  @testpoint: --通过视图查看索引验证索引的大小写
+-- @owner: yuchen
 drop table if exists false_2 cascade;
 create table false_2(a int,b int);
 
-create index yy on FALSE_2(a);
-create index YY on false_2(B);
+--expect:成功
+create index wms ON false_2(B);
+--expect:失败
+create index wms ON false_2(b);
+
+
+select * from pg_indexes WHERE INDEXNAME='wms';
+select * from pg_indexes WHERE INDEXNAME='WMS';
 
 drop table if exists false_2 cascade;

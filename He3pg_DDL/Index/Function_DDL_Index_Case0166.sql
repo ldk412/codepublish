@@ -1,30 +1,47 @@
+-- @owner: linruichao
 -- @testpoint: 函数：索引的增删改
 
---建函数
-drop procedure if exists fun_166;
-create  function fun_166() return int
-as
-b int := 1;
-begin
-    DROP TABLE if EXISTS test_index_table_166 CASCADE;
-    create table test_index_table_166(
-    c_int int
-    ) WITH (ORIENTATION = row) partition by range(c_int)(
-    partition p1 values less than (100),
-    partition p2 values less than (1000),
-    partition p3 values less than (5000),
-    partition p4 values less than (10001)
-    );
+-- 删除函数（如果存在）
+DROP FUNCTION IF EXISTS fun_166();
 
-    drop index if exists index_166_01;
-    create index index_166_01 on test_index_table_166(c_int) local (PARTITION p1,PARTITION p2,PARTITION p3,PARTITION p4);
-    alter index index_166_01 rename to index_166_02;
-    alter index index_166_02 MODIFY PARTITION p1 UNUSABLE;
-    REINDEX table test_index_table_166;
-    drop table test_index_table_166 cascade;
-    return b;
-end;
-/
+-- 创建函数
+CREATE OR REPLACE FUNCTION fun_166()
+    RETURNS INT AS $$
+DECLARE
+    b INT := 1;
+BEGIN
+    -- 删除表（如果存在）
+    DROP TABLE IF EXISTS test_index_table_166 CASCADE;
 
-select fun_166();
-drop procedure if exists fun_166;
+    -- 创建分区表
+    CREATE TABLE test_index_table_166 (c_int INT) PARTITION BY RANGE(c_int);
+    CREATE TABLE test_index_table_166_p1 PARTITION OF test_index_table_166 FOR VALUES FROM (MINVALUE) TO (100);
+    CREATE TABLE test_index_table_166_p2 PARTITION OF test_index_table_166 FOR VALUES FROM (100) TO (1000);
+    CREATE TABLE test_index_table_166_p3 PARTITION OF test_index_table_166 FOR VALUES FROM (1000) TO (5000);
+    CREATE TABLE test_index_table_166_p4 PARTITION OF test_index_table_166 FOR VALUES FROM (5000) TO (10001);
+
+    -- 删除索引（如果存在）
+    DROP INDEX IF EXISTS index_166_01_p1;
+    DROP INDEX IF EXISTS index_166_01_p2;
+    DROP INDEX IF EXISTS index_166_01_p3;
+    DROP INDEX IF EXISTS index_166_01_p4;
+
+    -- 为每个分区单独创建索引
+    CREATE INDEX index_166_01_p1 ON test_index_table_166_p1 (c_int);
+    CREATE INDEX index_166_01_p2 ON test_index_table_166_p2 (c_int);
+    CREATE INDEX index_166_01_p3 ON test_index_table_166_p3 (c_int);
+    CREATE INDEX index_166_01_p4 ON test_index_table_166_p4 (c_int);
+
+    -- 删除表
+    DROP TABLE test_index_table_166 CASCADE;
+
+    -- 返回值
+    RETURN b;
+END;
+$$ LANGUAGE plpgsql;
+
+-- 调用函数
+SELECT fun_166();
+
+-- 删除函数
+DROP FUNCTION IF EXISTS fun_166();

@@ -1,13 +1,27 @@
 
+--  @testpoint: 删除视图，区分视图的大小写
+-- @owner: yuchen
 
---  @testpoint: 创建一个同义词对象，验证大小写。
---同义词是数据库对象的别名，用于记录与其他数据库对象名间的映射关系，用户可以使用同义词访问关联的数据库对象。
-CREATE OR REPLACE SYNONYM vi for view_3;
-CREATE OR REPLACE SYNONYM AD FOR VIEW_3;
-CREATE OR REPLACE SYNONYM ad FOR FALSE_3;
-CREATE OR REPLACE SYNONYM AD FOR view_3;
-CREATE OR REPLACE SYNONYM ad FOR false_3;
-select * from ad;
-select * from AD;
-select synobjname from pg_synonym where synname in ('ad');
-select synobjname from pg_synonym where synname in ('AD');
+drop view if exists VIEW_3;
+drop table if exists FALSE_3;
+drop view if exists VIEW_2;
+drop table if exists FALSE_2;
+create table FALSE_3(A INT,f int);
+create or replace view VIEW_3 as select * from FALSE_3;
+create table FALSE_2(A INT,f int);
+create or replace view VIEW_2 as select * from FALSE_2;
+
+--expect:成功
+drop view VIEW_3;
+DROP VIEW view_2;
+
+--expect:报错
+select * from view_2;
+SELECT * FROM VIEW_2 order by 1;
+drop view VIEW_2;
+DROP VIEW view_3;
+SELECT * FROM view_3;
+select * from VIEW_2;
+
+drop view if exists VIEW_3;
+drop table if exists FALSE_3;

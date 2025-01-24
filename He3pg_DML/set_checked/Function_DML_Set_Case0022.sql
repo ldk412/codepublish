@@ -1,11 +1,16 @@
 
-
--- @testpoint: 使用set session... SCHEMA 'schema'命令设置当前模式，设置schema为不存在的模式，合理报错
-
---查询是否存在名为myschema1的模式
- select schema_name from information_schema.schemata where schema_name ='myschema1';
- --设置schema为不存在的schema，合理报错
- set session SCHEMA 'myschema1';
- --查看current_schema的值，还是默认public，实际默认schema变为空
- select current_schema;
-
+--  @testpoint:SET CONSTRAINTS语句，指定约束名不存在，合理报错
+-- @owner: yuchen
+--建表
+drop table if exists t4;
+create table t4 (id int unique DEFERRABLE,name varchar(40));
+--查看约束名字
+select conname,condeferrable,condeferred from pg_constraint where conrelid = (select oid from pg_class where relname='t4');
+--开启事务
+ start transaction;
+ --设置约束检查条件为IMMEDIATE（约束名不存在）
+ SET CONSTRAINTS t4_id_key1 IMMEDIATE;
+ --结束事务
+ end;
+ --删表
+ drop table t4;

@@ -1,31 +1,45 @@
+-- @owner: lvweijie
+-- @testpoint:删除重载函数不带函数参数，合理报错
 
---  @testpoint:删除重载函数不带函数参数，合理报错
-drop FUNCTION if EXISTS  package_func_overload1(col int, col2  int);
-create function  package_func_overload1(col int, col2  int)
+-- 删除可能存在的函数，指定参数类型
+DROP FUNCTION IF EXISTS package_func_overload1(int, int);
+-- 创建第一个重载函数
+CREATE FUNCTION package_func_overload1(col int, col2 int)
 RETURNS int
-    AS 'select $1 + $2;'
-    LANGUAGE SQL
-    RETURNS NULL ON NULL INPUT
-    package;
-/
+AS $$
+    SELECT $1 + $2;
+$$
+LANGUAGE SQL
+RETURNS NULL ON NULL INPUT;
 
-select proname,propackage from pg_proc where proname='package_func_overload1';
---创建同名函数
-drop FUNCTION if EXISTS  package_func_overload1(col int, col2 smallint);
-create function  package_func_overload1(col int, col2 smallint)
+-- 查询函数信息
+SELECT proname, prolang, prosrc
+FROM pg_proc
+WHERE proname = 'package_func_overload1';
+
+-- 删除可能存在的函数，指定参数类型
+DROP FUNCTION IF EXISTS package_func_overload1(int, smallint);
+-- 创建第二个重载函数
+CREATE FUNCTION package_func_overload1(col int, col2 smallint)
 RETURNS int
-    AS 'select $1 + $2;'
-    LANGUAGE SQL
-    RETURNS NULL ON NULL INPUT
-    package;
-/
- select proname,propackage from pg_proc where proname='package_func_overload1';
---调用函数
-call package_func_overload1(1, 1);
-call package_func_overload1(1, 1000);
---删除重载函数不带参数,合理报错
-drop function package_func_overload1;
---删除函数带参数
-drop FUNCTION package_func_overload1(col int, col2  int);
-drop FUNCTION package_func_overload1(col int, col2 smallint);
+AS $$
+    SELECT $1 + $2;
+$$
+LANGUAGE SQL
+RETURNS NULL ON NULL INPUT;
 
+-- 再次查询函数信息
+SELECT proname, prolang, prosrc
+FROM pg_proc
+WHERE proname = 'package_func_overload1';
+
+-- 调用函数，使用 SELECT 语句
+SELECT package_func_overload1(1, 1);
+SELECT package_func_overload1(1, 1000);
+
+-- 删除重载函数不带参数，会合理报错
+DROP FUNCTION package_func_overload1;
+
+-- 删除函数带参数
+DROP FUNCTION package_func_overload1(int, int);
+DROP FUNCTION package_func_overload1(int, smallint);

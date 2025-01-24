@@ -1,3 +1,4 @@
+-- @owner:ruanxiaodong
 --  @testpoint:创建序列，OWNED BY测试
 --创建与表关联的序列
 drop table if exists customer_address;

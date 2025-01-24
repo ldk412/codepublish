@@ -1,10 +1,8 @@
---  @testpoint: where:引用表中不存在的列
+-- @owner: linruichao
+-- @testpoint: where:引用表中不存在的列
 
 DROP TABLE if EXISTS test_index_table_099 CASCADE;
-create table test_index_table_099(
-c_float1 float
-) WITH (ORIENTATION = row) ;
-
+create table test_index_table_099(c_float1 float)  ;
 
 --建btree索引:5-5
 drop index if exists index_099_01;

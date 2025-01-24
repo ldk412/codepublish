@@ -1,26 +1,22 @@
---  @testpoint: DROP CASCADE:各索引类型+表
+-- @owner: linruichao
+-- @testpoint: DROP CASCADE:各索引类型+表
 
 --建分区表
 DROP TABLE if EXISTS test_index_table_155_01 CASCADE;
-create table test_index_table_155_01(
-c_int int
-) WITH (ORIENTATION = row) partition by range(c_int)(
-partition p1 values less than (100),
-partition p2 values less than (1000),
-partition p3 values less than (5000),
-partition p4 values less than (10001)
-);
+create table test_index_table_155_01(c_int int) partition by range(c_int);
+CREATE TABLE test_index_table_155_01_p1 PARTITION OF test_index_table_155_01 FOR VALUES FROM (MINVALUE) TO (100);
+CREATE TABLE test_index_table_155_01_p2 PARTITION OF test_index_table_155_01 FOR VALUES FROM (100) TO (1000);
+CREATE TABLE test_index_table_155_01_p3 PARTITION OF test_index_table_155_01 FOR VALUES FROM (1000) TO (5000);
+CREATE TABLE test_index_table_155_01_p4 PARTITION OF test_index_table_155_01 FOR VALUES FROM (5000) TO (10001);
+
 
 --建分区表
 DROP TABLE if EXISTS test_index_table_155_02 CASCADE;
-create table test_index_table_155_02(
-c_int int
-) WITH (ORIENTATION = row) partition by range(c_int)(
-partition p1 values less than (100),
-partition p2 values less than (1000),
-partition p3 values less than (5000),
-partition p4 values less than (10001)
-);
+create table test_index_table_155_02(c_int int) partition by range(c_int);
+CREATE TABLE test_index_table_155_02_p1 PARTITION OF test_index_table_155_02 FOR VALUES FROM (MINVALUE) TO (100);
+CREATE TABLE test_index_table_155_02_p2 PARTITION OF test_index_table_155_02 FOR VALUES FROM (100) TO (1000);
+CREATE TABLE test_index_table_155_02_p3 PARTITION OF test_index_table_155_02 FOR VALUES FROM (1000) TO (5000);
+CREATE TABLE test_index_table_155_02_p4 PARTITION OF test_index_table_155_02 FOR VALUES FROM (5000) TO (10001);
 
 --建索引
 create unique index index_155_01 on test_index_table_155_01(c_int);

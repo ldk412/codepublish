@@ -1,9 +1,8 @@
---  @testpoint: set：psort，btree，gist不支持GIN_PENDING_LIST_LIMIT
+-- @owner: linruichao
+-- @testpoint: set：psort，btree，gist不支持GIN_PENDING_LIST_LIMIT
 
 DROP TABLE if EXISTS test_index_table_126 CASCADE;
-create table test_index_table_126(
-c_float1 float
-) WITH (ORIENTATION = column) ;
+create table test_index_table_126(c_float1 float);
 
 --建psort+gist索引
 drop index if exists index_126_01;
@@ -15,9 +14,9 @@ alter index index_126_01 set (GIN_PENDING_LIST_LIMIT='64KB');
 
 DROP TABLE if EXISTS test_index_table_126 CASCADE;
 create table test_index_table_126(
-c_float1 float,
-c_point point
-) WITH (ORIENTATION = row) ;
+    c_float1 float,
+    c_point point
+);
 
 --建btree+gist索引
 drop index if exists index_126_01;

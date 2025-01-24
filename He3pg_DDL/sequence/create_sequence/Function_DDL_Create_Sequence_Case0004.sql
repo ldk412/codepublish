@@ -1,9 +1,8 @@
+-- @owner:ruanxiaodong
 --  @testpoint:创建序列，步长测试
 --testpoint1:创建序列，指定步长为正数
 drop SEQUENCE if exists test_seq1;
 create SEQUENCE test_seq1 INCREMENT 2;
---查看步长信息
-select sequence_name,increment_by from test_seq1 where sequence_name = 'test_seq1';
 --调用函数一次（1）
 select nextval('test_seq1');
 --调用函数两次（3）

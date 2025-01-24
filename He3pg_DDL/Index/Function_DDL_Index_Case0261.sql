@@ -1,5 +1,4 @@
---
-
+-- @owner: linruichao
 -- @testpoint: 建立gist索引时开启buffering参数
 
 --step1:创建表 expect:成功

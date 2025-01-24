@@ -1,15 +1,11 @@
+-- @owner chenyingrui
+-- @testpoint:创建用户组，添加option选项，设置为非sysadmin用户;成功
 
---  @testpoint:创建用户组，添加option选项，测试用户是否具有审计管理属性
---创建group，添加AUDITADMIN
-drop group if exists test_group5;
-create group test_group5 with AUDITADMIN PASSWORD 'Xiaxia@123';
---查询test_group4是否具有审计管理属性
-select rolname,rolauditadmin from pg_authid where rolname = 'test_group5';
---创建group，添加NOAUDITADMIN
-drop group if exists test_group6;
-create group test_group6 with NOAUDITADMIN PASSWORD 'Xiaxia@123';
---查询test_group4是否具有审计管理属性
-select rolname,rolauditadmin from pg_authid where rolname = 'test_group6';
+--创建用户组，添加NOSYSADMIN
+drop group if exists test_group2;
+create group test_group2 with PASSWORD 'Xiaxia@123' nosuperuser ;
+--通过系统表查询是否为管理员
+select rolname,rolsuper from pg_authid where rolname = 'test_group2';
 --删除group
-drop group test_group5;
-drop group test_group6;
+
+drop group test_group2;

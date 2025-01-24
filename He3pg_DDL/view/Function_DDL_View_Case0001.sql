@@ -1,4 +1,6 @@
+-- @owner: zhangshuai3
 -- @testpoint: 创建视图,包括基本数据类型
+
 --建表,使用常用基本数据类型
 drop table if exists table_view_001 cascade;
 create table table_view_001
@@ -43,15 +45,15 @@ insert into table_view_001
 values (1, 2, 20, 123456.122331, default, default, default, 10.365456, 123456.1234, 321.321,
         123.123654, 25.98,
         'yes', '数据库', '学习数据库', '测试呀', '视图', 'a',
-        '11-20-2020', '21:21:21', '21:21:21 pst',
+        '2020-11-20', '21:21:21', '21:21:21 pst',
         '2010-12-12', '2013-12-11 pst', '10 years 6 months', point '(2.0,0)', box '((0,0),(1,1))',
         path '((1,0),(0,1),(-1,0))', circle '((0,0),10)',
         '192.168.1.14', b'1011111100', to_tsvector('english', 'the fat rats'), to_tsquery('fat:ab & cats'),
         'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11',
         '{
-        "f1": 1,
-        "f2": true,
-        "f3": "hi"
+          "f1": 1,
+          "f2": true,
+          "f3": "hi"
         }');
 --创建视图，添加or replace选项
 create or replace view temp_view_001 as
@@ -61,7 +63,8 @@ from table_view_001;
 select *
 from temp_view_001;
 
-select * from table_view_001;
+select *
+from table_view_001;
 --删除视图
 drop view temp_view_001;
 --删表

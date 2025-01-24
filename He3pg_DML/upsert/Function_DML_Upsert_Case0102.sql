@@ -1,0 +1,20 @@
+--@owner:huangwei
+--  @testpoint:建表时分别指定唯一约束，主键约束，主键和唯一约束都冲突的情况下，使用insert..nothing语句
+
+
+--预置条件enable_upsert_to_merge为off
+drop table if exists mykey_4c;
+--建表指定id为主键约束，name为唯一约束
+create table mykey_4c
+(
+   name varchar(20) unique ,
+   id int primary key ,
+   address varchar(50)
+) ;
+
+--使用insert语句常规插入两条数据，主键列，唯一列均不重复，插入两条数据
+insert into mykey_4c values('tiya',99,'daqing'),('tiya1',100,'beijing');
+select * from mykey_4c;
+--使用insert..nothing语句主键和唯一约束都重复,直接返回
+ insert into mykey_4c values('tiya',99,'yunnan')ON CONFLICT (id) DO  nothing;
+ drop table mykey_4c;

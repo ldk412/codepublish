@@ -1,19 +1,21 @@
-
-
 -- @testpoint: join...on语句，条件为between和not in，查询成功
--- @modifier: opentestcase005
--- @modify at: 2020-11-13
--- @modified by: opentestcase001 at 2021/7/16,增加清理环境语句
+-- @owner: fanfada
+
+
 --建表
 drop table if exists all_datatype_table;
-create table all_datatype_table(id int not null,c_intger integer,c_char char(10))
-PARTITION BY RANGE (c_intger)
+create table all_datatype_table
 (
-partition P_20180121 values less than (2018),
-partition P_20190122 values less than (2019),
-partition P_20200123 values less than (2020),
-partition P_max values less than (2050)
-);
+    id       int not null,
+    c_intger integer,
+    c_char   char(10)
+)PARTITION BY RANGE (c_intger);
+
+CREATE TABLE P_20241 PARTITION OF all_datatype_table FOR VALUES FROM (MINVALUE) TO (2018);
+CREATE TABLE P_20242 PARTITION OF all_datatype_table FOR VALUES FROM (2018) TO (2019);
+CREATE TABLE P_20243 PARTITION OF all_datatype_table FOR VALUES FROM (2019) TO (2020);
+CREATE TABLE P_20244 PARTITION OF all_datatype_table FOR VALUES FROM (2020) TO (2050);
+
 --插入数据
 insert into all_datatype_table values(1,1000,1000);
 insert into all_datatype_table values(2,2000,1000);

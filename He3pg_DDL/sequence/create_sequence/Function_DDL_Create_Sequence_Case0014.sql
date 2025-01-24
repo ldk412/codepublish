@@ -1,3 +1,4 @@
+-- @owner:ruanxiaodong
 --  @testpoint:使用自定义序列（Sequence）向表插入数据
 --创建Book表
 drop table if exists book;

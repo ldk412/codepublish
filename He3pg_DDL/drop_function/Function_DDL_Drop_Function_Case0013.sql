@@ -1,5 +1,5 @@
-
---  @testpoint:添加cascade参数，删除函数，函数体返回依赖表
+-- @owner: lvweijie
+-- @testpoint:添加cascade参数，删除函数，函数体返回依赖表
 --建表
 DROP TABLE IF EXISTS sales3;
 create table sales3(itemno integer,quantity integer,price numeric);
@@ -15,7 +15,7 @@ WHERE itemno = p_itemno;
 END;
 $$ LANGUAGE plpgsql;
 /
-call extended_sales3(101);
+SELECT extended_sales3(101);
 
 
 drop FUNCTION extended_sales3(p_itemno IN integer) cascade;

@@ -1,14 +1,18 @@
+-- @owner: linruichao
 -- @testpoint:  char长度：3900+3901
 
 --建普通表
 DROP TABLE if EXISTS test_index_table_179 CASCADE;
 create table test_index_table_179(c_char3900 char(3900),c_char3901 char(3901) );
 
-begin
-    for i in 0..1000 loop
+DO $$
+DECLARE
+    i INT;
+BEGIN
+    FOR i IN 0..1000 LOOP
         insert into test_index_table_179 values(i,i);
-    end loop;
-end;
+    END LOOP;
+END $$;
 /
 
 drop index if exists index_179_01;

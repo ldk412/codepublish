@@ -1,3 +1,4 @@
+-- @owner:ruanxiaodong
 
 -- @testpoint:5.异常测试：测试修改序列下一个值为非常规字段,部分测试点正常报错
 

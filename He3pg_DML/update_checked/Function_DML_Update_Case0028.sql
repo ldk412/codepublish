@@ -1,23 +1,25 @@
 
 
--- @testpoint: 修改表，别名不符合标识符命名规范,合理报错
-
-
---step1:建表;expect:成功
-drop table if exists t_update_0028;
-create table t_update_0028(id int,name varchar(10));
-
---step2:插入数据;expect:成功
-insert into t_update_0028 values(1,'hello'),(2,'world'),(3,'hello1');
-
---step3:修改表数据,指定别名由数字开头;expect:合理报错
-update t_update_0028 as 1_update01$ set id = 5 where name = 'world';
-
---step4:修改表数据,别名以()开头,省略as选项;expect:合理报错
-update t_update_0028 as ()_update01$ set id = 5 where name = 'world';
-
---step5:修改表数据，别名以汉字开头，未报错，修改成功(和pg一致)
-update t_update_0028 as 修改_update01$ set id = 5 where name = 'world';
-
---step6:清理环境;expect:成功
-drop table t_update_0028;
+-- @testpoint: 修改数据，设置新值为default
+-- @owner: yuchen
+--建表1
+drop table if exists t_update01;
+create table t_update01(id int,name varchar(10));
+--插入数据
+insert into t_update01 values(1,'hello'),(2,'world'),(3,'hello1');
+--修改数据,修改id列3条数据为空值
+update t_update01 set id = default where 1=1;
+--查询
+select * from t_update01;
+--建表2，id列指定默认值
+drop table if exists t_update02;
+create table t_update02(id int default 10,name varchar(10));
+--插入数据
+insert into t_update02 values(1,'hello'),(2,'world'),(3,'hello1');
+--修改id列的值均为default
+update t_update02 set id = default where 1=1;
+--查询，id列均为10
+select * from t_update01;
+--删表
+drop table t_update01;
+drop table t_update02;

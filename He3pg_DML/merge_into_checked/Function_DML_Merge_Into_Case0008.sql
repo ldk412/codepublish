@@ -1,35 +1,36 @@
--- @testpoint: 目标表不存在，源表存在进行merge into操作,合理报错
---step1:创建源表并插入数据; expect:成功
-drop table if exists t_mergeinto_08_01;
-create table t_mergeinto_08_01
-(
-    product_id   integer,
-    product_name varchar(60),
-    category     varchar(60)
-);
-insert into t_mergeinto_08_01
-values (1502, 'olympus camera', 'electrncs');
-insert into t_mergeinto_08_01
-values (1601, 'lamaze', 'toys');
-insert into t_mergeinto_08_01
-values (1666, 'harry potter', 'toys');
-insert into t_mergeinto_08_01
-values (1700, 'wait interface', 'books');
-
-merge into t_mergeinto_08_02 as t2
-using t_mergeinto_08_01 as t1
-on t2.product_id = t1.product_id
-when matched and t2.product_name != 'play gym' then
-    update
-    set t2.product_name = t1.product_name,
-        t2.category     = t1.category
-when not matched and t1.category = 'books' then
-    insert (product_id, product_name, category)
-    values (t1.product_id, t1.product_name, t1.category);
-select *
-from t_mergeinto_08_01
-order by product_id;
 
 
---step3:清理环境删除表; expect:成功
-drop table t_mergeinto_08_01;
+-- @testpoint: 目标表和源表都为临时表，进行merge into操作
+-- @owner: yuchen
+--step1: 创建目标表和源表以及各自的临时表并插入数据 ;expect: 成功
+drop table if exists t_mergeinto_14_01;
+drop table if exists t_mergeinto_14_02;
+drop table if exists t_mergeinto_14_03;
+drop table if exists t_mergeinto_14_04;
+create table t_mergeinto_14_01(product_id integer,product_name varchar(60),
+category varchar(60));
+insert into t_mergeinto_14_01 values (1501, 'vivitar 35mm', 'electrncs');
+insert into t_mergeinto_14_01 values (1502, 'olympus is50', 'electrncs');
+insert into t_mergeinto_14_01 values (1600, 'play gym', 'toys');
+insert into t_mergeinto_14_01 values (1601, 'lamaze', 'toys');
+insert into t_mergeinto_14_01 values (1666, 'harry potter', 'dvd');
+create table t_mergeinto_14_02(product_id integer,product_name varchar(60),
+category varchar(60));
+insert into t_mergeinto_14_02 values (1502, 'olympus camera', 'electrncs');
+insert into t_mergeinto_14_02 values (1601, 'lamaze', 'toys');
+insert into t_mergeinto_14_02 values (1666, 'harry potter', 'toys');
+insert into t_mergeinto_14_02 values (1700, 'wait interface', 'books');
+create temp table t_mergeinto_14_03 as select * from t_mergeinto_14_01;
+create temp table t_mergeinto_14_04 as select * from t_mergeinto_14_02;
+--step2: 进行merge into 操作; expect: 成功
+merge into t_mergeinto_14_03 t3   using t_mergeinto_14_04 t4
+ on (t3.product_id = t4.product_id)
+when matched then
+  update set t3.product_name = t4.product_name, t3.category = t4.category;
+--step3: 查询更新后的结果 ;expect: 成功
+select * from t_mergeinto_14_03 order by product_id;
+--step4: 清理环境删除表 ; expect: 成功
+drop table t_mergeinto_14_01;
+drop table t_mergeinto_14_02;
+drop table t_mergeinto_14_03;
+drop table t_mergeinto_14_04;

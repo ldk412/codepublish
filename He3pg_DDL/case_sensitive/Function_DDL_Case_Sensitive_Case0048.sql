@@ -1,9 +1,12 @@
 
+--  @testpoint: 创建数据库验证大小写
+-- @owner: yuchen
 
---  @testpoint: 创建表空间，验证表空间名大小写
-CREATE TABLESPACE space1 RELATIVE LOCATION 'tablespace/tablespace_1';
-CREATE TABLESPACE SPACE1 RELATIVE LOCATION 'tablespace/tablespace_2';
-
---清理环境
-DROP TABLESPACE space1;
-DROP TABLESPACE SPACE1;
+--expect:成功
+CREATE DATABASE TEST_SENSITIVE;
+--expect:失败
+CREATE DATABASE test_sensitive;
+--expect:成功
+drop database TEST_SENSITIVE;
+--expect:失败
+drop database test_sensitive;

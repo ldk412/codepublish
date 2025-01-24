@@ -1,8 +1,30 @@
 
+--  @testpoint: 创建触发器验证名称大小写
+-- @owner: yuchen
 
---  @testpoint: 子查询验证表名大小写
-CREATE TABLESPACE SPACE1 RELATIVE LOCATION 'tablespace/tablespace_1';
-Select spcname From PG_TABLESPACE where spcname='space1';
-Select spcname From PG_TABLESPACE where spcname='SPACE1';
---清理环境
-DROP TABLESPACE space1;
+--创建源表及触发表
+DROP TABLE IF EXISTS test_trigger_src_tbl CASCADE;
+DROP TABLE IF EXISTS test_trigger_des_tbl CASCADE;
+CREATE TABLE test_trigger_src_tbl(id1 INT, id2 INT, id3 INT);
+CREATE TABLE test_trigger_des_tbl(id1 INT, id2 INT, id3 INT);
+
+--创建触发器函数
+CREATE OR REPLACE FUNCTION tri_insert_func() RETURNS TRIGGER AS
+$$
+DECLARE
+BEGIN
+  INSERT INTO test_trigger_des_tbl VALUES(NEW.id1, NEW.id2, NEW.id3);
+    RETURN NEW;
+      END
+$$ LANGUAGE PLPGSQL;
+/
+--expect:成功
+--创建INSERT触发器
+CREATE TRIGGER insert_trigger BEFORE INSERT ON test_trigger_src_tbl FOR EACH ROW EXECUTE PROCEDURE tri_insert_func();
+/
+--expect:失败
+CREATE TRIGGER INSERT_TRIGGER BEFORE INSERT ON test_trigger_src_tbl FOR EACH ROW EXECUTE PROCEDURE tri_insert_func();
+/
+
+DROP TABLE IF EXISTS test_trigger_src_tbl CASCADE;
+DROP TABLE IF EXISTS test_trigger_des_tbl CASCADE;

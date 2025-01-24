@@ -1,4 +1,5 @@
 -- @testpoint: 创建列为tab1_unique的测试表，并修改其约束为unique，再次更新唯一约束列,约束名已存在，合理报错
+-- @owner: yuchen
 
 drop table if exists tab1;
 create table tab1(tab1_unique  int);

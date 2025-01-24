@@ -1,5 +1,6 @@
 
 -- @testpoint: update语句中的子查询使用聚合函数
+-- @owner: yuchen
 
 --建表
 drop table if exists all_datatype_tbl;

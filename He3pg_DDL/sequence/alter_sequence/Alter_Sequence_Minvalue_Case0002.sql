@@ -1,3 +1,4 @@
+-- @owner:ruanxiaodong
 
 -- @testpoint:2.测试修改字段最小值，由小改大
 
@@ -6,7 +7,7 @@ drop sequence if exists seqopengauss_alter_sequence_minvalue_case0002_1;
 create sequence seqopengauss_alter_sequence_minvalue_case0002_1 minvalue -1 increment -2 start 3 maxvalue 3;
 
 --step2:查看序列当前最小值;expect:成功(1 row)
-select min_value from seqopengauss_alter_sequence_minvalue_case0002_1;
+SELECT min_value FROM pg_sequences WHERE schemaname = 'public' AND sequencename =  'seqopengauss_alter_sequence_minvalue_case0002_1';
 
 --step3:激活当前序列;expect:成功(1 row)
 select nextval('seqopengauss_alter_sequence_minvalue_case0002_1');
@@ -27,7 +28,7 @@ select setval('seqopengauss_alter_sequence_minvalue_case0002_1',3);
 alter sequence seqopengauss_alter_sequence_minvalue_case0002_1 minvalue 1;
 
 --step9:查看序列当前最小值;expect:成功(1 row)
-select min_value from seqopengauss_alter_sequence_minvalue_case0002_1;
+SELECT min_value FROM pg_sequences WHERE schemaname = 'public' AND sequencename =  'seqopengauss_alter_sequence_minvalue_case0002_1';
 
 --step10:验证修改是否生效;expect:成功(1 row)
 select nextval('seqopengauss_alter_sequence_minvalue_case0002_1');

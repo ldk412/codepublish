@@ -1,3 +1,4 @@
+-- @owner:ruanxiaodong
 --  @testpoint:修改序列的归属列
 --创建一个名为serial的递增序列，从101开始
 drop SEQUENCE if exists a_serial;

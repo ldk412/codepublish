@@ -1,16 +1,17 @@
---  @owner:opentestcase005
---  @date:2020/9/4
---  @testpoint:事务外，使用set..local SCHEMA 'schema'命令，设置schema为已存在的模式不会生效
---创建schema
- drop schema if exists myschema;
- create schema myschema;
- --set local SCHEMA为myschema
- set local SCHEMA 'myschema';
- --查询当前schema，还是public
- select current_schema;
 
- --set local schema为myschema，schema小写
- set local schema 'myschema';
- --查询当前schema，还是public
- select current_schema;
-  drop schema myschema;
+--  @testpoint:使用SET CONSTRAINTS语句，设置无效检查约束，合理报错
+-- @owner: yuchen
+--建表同时定义检查约束
+drop table if exists t4;
+create table t4 (id int check (id >5),name varchar(40));
+--查看约束名字
+select conname,condeferrable,condeferred from pg_constraint where conrelid = (select oid from pg_class where relname='t4');
+--开启事务
+start transaction;
+--设置当前事务检查行为的约束条件，合理报错
+SET CONSTRAINTS t4_id_check DEFERRABLE;
+SET CONSTRAINTS t4_id_check immediately;
+--关闭事务
+end;
+--删表
+drop table t4;

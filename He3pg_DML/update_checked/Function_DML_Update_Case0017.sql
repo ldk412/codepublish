@@ -1,5 +1,6 @@
 
 -- @testpoint: 子查询中使用between and、not like、not null、in、EXISTS的组合
+-- @owner: yuchen
 
 --建表
 drop table if exists all_datatype_tbl;
@@ -17,7 +18,3 @@ and t1.c_varchar is not null and t1.c_integer in(2,3,4) and EXISTS(select * from
 select * from all_datatype_tbl order by 1;
 --删表
 drop table all_datatype_tbl;
-
-
-
-

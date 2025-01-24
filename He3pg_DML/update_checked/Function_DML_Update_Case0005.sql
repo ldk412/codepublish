@@ -1,4 +1,5 @@
 -- @testpoint: 同时更新表的多个字段，字段数量与更新值数量不符，合理报错
+-- @owner: yuchen
 
 --建表
 drop table if exists  all_datatype_tbl;

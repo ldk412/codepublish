@@ -1,0 +1,26 @@
+-- @testpoint: Hash分区表结合 with 子句（FILLFACTOR）有效值
+-- @owner: fanfada
+
+--step1：创建hash分区表结合fillfactor=10 expect：成功
+drop table if exists t_partition_hash_0063_01;
+-- 创建主表，并启用填充因子
+create table t_partition_hash_0063_01
+(
+    id           INTEGER,
+    use_filename VARCHAR(20),
+    filename     VARCHAR(255),
+    text         VARCHAR(2000)
+) partition by hash (id);
+
+-- 创建分区 p1
+create table t_partition_hash_0063_01_p1 partition of t_partition_hash_0063_01 for values with (modulus 2, remainder 0);
+
+-- 创建分区 p2
+create table t_partition_hash_0063_01_p2 partition of t_partition_hash_0063_01 for values with (modulus 2, remainder 1);
+
+
+--step2：插入数据 expect：成功插入一条数据
+insert into t_partition_hash_0063_01 values(1,'李','李四','数学老师');
+
+--step3：清理环境 expect：成功
+drop table if exists t_partition_hash_0063_01;

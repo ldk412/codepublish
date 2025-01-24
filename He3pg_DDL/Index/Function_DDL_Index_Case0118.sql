@@ -1,12 +1,9 @@
---
-
+-- @owner: linruichao
 -- @testpoint: RENAME TO：修改索引名称为索引同义词名称,合理报错
 
 --创建表
 DROP TABLE if EXISTS test_index_table_118 CASCADE;
-create table test_index_table_118(
-c_int int
-) WITH (ORIENTATION = row) ;
+create table test_index_table_118(c_int int);
 
 --建索引
 drop index if exists index_118_01;

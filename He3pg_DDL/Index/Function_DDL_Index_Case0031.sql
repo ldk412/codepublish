@@ -1,9 +1,10 @@
+-- @owner: linruichao
 -- @testpoint: 列存gin组合索引31：success
+
 --列存表对GIN索引支持仅限于对于tsvector类型的支持，即创建列存GIN索引入参需要为to_tsvector函数（的返回值）。此方法为GIN索引比较普遍的使用方式。
 --创建列存表
 DROP TABLE if EXISTS test_index_table_031 CASCADE;
-
-CREATE TABLE test_index_table_031 (id int, body text, title text, last_mod_date date) with (ORIENTATION = column) ;
+CREATE TABLE test_index_table_031 (id int, body text, title text, last_mod_date date);
 
 INSERT INTO test_index_table_031 VALUES(1, 'China, officially the People''s Republic of China (PRC), located in Asia, is the world''s most populous state.', 'China', '2010-1-1');
 INSERT INTO test_index_table_031 VALUES(2, 'America is a rock band, formed in England in 1970 by multi-instrumentalists Dewey Bunnell, Dan Peek, and Gerry Beckley.', 'America', '2010-1-1');
@@ -19,8 +20,8 @@ INSERT INTO test_index_table_031 VALUES(11, 'Brazil, officially the Federative R
 INSERT INTO test_index_table_031 VALUES(12, 'Canada is a country in the northern half of North America.', 'Canada', '2010-1-1');
 INSERT INTO test_index_table_031 VALUES(13, 'Mexico, officially the United Mexican States, is a federal republic in the southern part of North America.', 'Mexico', '2010-1-1');
 
-
 EXPLAIN SELECT id, body, title FROM test_index_table_031 WHERE to_tsvector('english', body) @@ to_tsquery('english', 'america');
+
 --查看参数，设置索引
 --GUC参数default_text_search_config指定了默认的文本搜索配置
 SHOW default_text_search_config;

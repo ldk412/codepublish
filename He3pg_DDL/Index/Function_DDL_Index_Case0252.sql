@@ -1,5 +1,5 @@
+-- @owner: linruichao
 -- @testpoint: 创建临时表使用concurrently创建索引
-
 
 SET ENABLE_SEQSCAN=off;
 RESET ENABLE_INDEXSCAN;

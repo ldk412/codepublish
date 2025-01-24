@@ -1,3 +1,4 @@
+-- @owner: zhangshuai3
 -- @testpoint: 对视图进行dml操作
 
 --step1:建表;expect:成功
@@ -29,5 +30,6 @@ update temp_view_003
 set id = id + 2
 where name = 'hello';
 --step7:清理环境;expect:成功
-delete from temp_view_003;
+delete
+from temp_view_003;
 drop table table_view_003 cascade;

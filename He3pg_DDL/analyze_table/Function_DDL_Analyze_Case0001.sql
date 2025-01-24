@@ -1,4 +1,7 @@
 -- @testpoint: ANALYZE  TABLE (全表)
+-- @owner: fanfada
+
+
 drop table if exists analyze_001;
 create table analyze_001
 (

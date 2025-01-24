@@ -1,7 +1,8 @@
+-- @owner: linruichao
 -- @testpoint:  USING method：行存表gin索引20：success
+
 --建表
 DROP TABLE if EXISTS test_index_table_020 CASCADE;
-
 CREATE TABLE test_index_table_020 (id int, body text, title text, last_mod_date date);
 
 INSERT INTO test_index_table_020 VALUES(1, 'China, officially the People''s Republic of China (PRC), located in Asia, is the world''s most populous state.', 'China', '2010-1-1');
@@ -18,8 +19,8 @@ INSERT INTO test_index_table_020 VALUES(11, 'Brazil, officially the Federative R
 INSERT INTO test_index_table_020 VALUES(12, 'Canada is a country in the northern half of North America.', 'Canada', '2010-1-1');
 INSERT INTO test_index_table_020 VALUES(13, 'Mexico, officially the United Mexican States, is a federal republic in the southern part of North America.', 'Mexico', '2010-1-1');
 
-
 SELECT id, body, title FROM test_index_table_020 WHERE to_tsvector('english', body) @@ to_tsquery('english', 'america');
+
 --查看参数，设置索引
 --GUC参数default_text_search_config指定了默认的文本搜索配置
 SHOW default_text_search_config;

@@ -1,3 +1,4 @@
+-- @owner:ruanxiaodong
 
 -- @testpoint:测试序列属性组合修改
 

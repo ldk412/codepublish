@@ -1,18 +1,32 @@
 
+--  @testpoint: --创建普通约束区别大小写
+-- @owner: yuchen
 
---  @testpoint: --创建UNIQUE约束区别大小写
-drop table if exists false_2 cascade;
+drop table if exists false_2;
 create table false_2(a int,b int);
+--expect:成功
+alter table false_2 add constraint WMS check(B<100);
+--expect:失败
+alter table false_2 add constraint WMS check(b<100);
+--expect:成功
+alter table false_2 add constraint zz check(a<100);
+--expect:失败
+alter table false_2 add constraint ZZ check(A<100);
+SELECT conname,contype,condeferrable,condeferred,convalidated FROM PG_CONSTRAINT WHERE conname in ('wms','zz') order by conname;
+SELECT conname,contype,condeferrable,condeferred,convalidated FROM PG_CONSTRAINT WHERE conname in ('WMS','ZZ') order by conname;
+SELECT conname,contype,condeferrable,condeferred,convalidated FROM PG_CONSTRAINT WHERE conname='WMS';
+SELECT conname,contype,condeferrable,condeferred,convalidated FROM PG_CONSTRAINT WHERE conname='wms';
 
-insert into false_2 values(1,2),(2,3),(3,4),(4,5);
-alter table false_2 drop constraint yy;
-alter table false_2 add constraint yy unique(a);
-alter table false_2 add constraint YY unique(A);
-alter table false_2 add constraint zz unique(B);
-alter table false_2 add constraint zz unique(b);
-
-alter table false_2 drop constraint yy;
-alter table false_2 drop constraint YY;
-alter table false_2 drop constraint ZZ;
-alter table false_2 drop constraint zZ;
+--expect:成功
+alter table false_2 drop constraint wms;
+--expect:失败
+alter table false_2 drop constraint WMS;
+--expect:成功
 alter table false_2 drop constraint zz;
+--expect:失败
+alter table false_2 drop constraint ZZ;
+
+SELECT conname,contype,condeferrable,condeferred,convalidated FROM PG_CONSTRAINT WHERE conname in ('wms','zz') order by conname;
+SELECT conname,contype,condeferrable,condeferred,convalidated FROM PG_CONSTRAINT WHERE conname in ('WMS','ZZ') order by conname;
+
+drop table if exists false_2;

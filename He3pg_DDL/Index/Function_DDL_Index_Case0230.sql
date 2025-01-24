@@ -1,4 +1,5 @@
---  @testpoint:使用concurrently删除gin gist索引
+-- @owner: linruichao
+-- @testpoint:使用concurrently删除gin gist索引
 
 -- create table
 DROP TABLE IF EXISTS ddl_index_case0230;
