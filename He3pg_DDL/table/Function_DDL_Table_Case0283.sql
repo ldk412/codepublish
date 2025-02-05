@@ -5,5 +5,6 @@
 
 drop table if exists test cascade;
 create table test(id int);
-alter table test modify (id not null, id null);
+alter table test alter id set not null,
+    alter id set default null;
 drop table if exists test cascade;

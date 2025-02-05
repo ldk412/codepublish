@@ -12,9 +12,9 @@ where c.relname = 't1' and a.attrelid = c.oid and a.attnum>0;
 
 --添加约束后修改字段信息：修改成功
 alter table t1 add constraint cc check(ad in ('confirmed','unconfirmed'));
-alter table t1 modify ad null;
-alter table t1 modify ad not null;
-alter table t1 modify ad int;
+alter table t1 alter column ad set default null;
+alter table t1 alter column ad set not null;
+alter table t1 alter column ad type int;
 
 --查询字段类型
 SELECT col_description(a.attrelid,a.attnum) as comment,format_type(a.atttypid,a.atttypmod) as type,a.attname as name, a.attnotnull as notnull

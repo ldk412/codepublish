@@ -9,7 +9,7 @@ create temporary table t_local_temp_0324_01(id serial not null,
         name varchar(50),
         foo integer,
         primary key (id),
-        constraint t_local_temp_0324_01 unique(name));
+        constraint t_local_temp_un_0324_01 unique(name));
 
 --step2:创建global temp表,使用serial列 expect:成功
 drop table if exists t_local_temp_0324_02;
@@ -20,4 +20,5 @@ create global temporary table t_local_temp_0324_02(id serial not null,
         constraint t_local_temp_un_0324_02 unique(name));
 
 --step3:清理环境 expect:成功
+drop table if exists t_local_temp_0324_01;
 drop table if exists t_local_temp_0324_02;

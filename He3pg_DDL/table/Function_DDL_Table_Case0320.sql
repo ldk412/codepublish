@@ -6,7 +6,7 @@
 
 --step1:创建列存表,插入数据;expect:成功
 drop table if exists t_column_table_0286;
-create table t_column_table_0286(a1 int, b1 int, c1 int, d1 int,e1 text,f1 date) with (orientation=column) ;
+create table t_column_table_0286(a1 int, b1 int, c1 int, d1 int,e1 text,f1 date)  ;
 
 insert into t_column_table_0286 values
 (1, 1, 1, 1,'A10Z','2000-03-01'),
@@ -30,7 +30,7 @@ insert into t_column_table_0286 values
 insert into t_column_table_0286 select generate_series(1, 100)%98, generate_series(1, 100)%20, generate_series(1, 100)%13, generate_series(1, 100)%6,'A'||(generate_series(11,20))||'Z', date'2000-03-01'+generate_series(11,20);
 
 --step2:子查询外层having引用子链接中的目标列;expect:成功
-select 1 from (select transaction_timestamp() as aa from t_column_table_0286 where f1 <=to_date('2010-01-02') and c1 > 12 or statement_timestamp() >=current_timestamp and rownum < 6 group by c1) t1
+select 1 from (select transaction_timestamp() as aa from t_column_table_0286 where f1 <='2010-01-02' and c1 > 12 or statement_timestamp() >=current_timestamp and rownum < 6 group by c1) t1
 group by t1.aa having t1.aa <=transaction_timestamp();
 
 --step3:清理环境;expect:成功

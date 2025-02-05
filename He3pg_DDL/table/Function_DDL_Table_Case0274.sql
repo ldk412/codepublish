@@ -3,5 +3,5 @@
 drop table if exists t1 cascade;
 create table t1(a varchar(5),c VARCHAR(10));
 insert into t1 values('12345');
-alter table t1 modify(a VARCHAR(3));
+alter table t1 alter column a type VARCHAR(3);
 drop table if exists t1 cascade;

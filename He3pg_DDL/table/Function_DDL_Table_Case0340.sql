@@ -1,5 +1,3 @@
-
-
 -- @testpoint: 枚举类型列删
 -- @owner: jikang
 

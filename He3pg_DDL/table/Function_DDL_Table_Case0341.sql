@@ -1,6 +1,4 @@
-
-
--- @testpoint: 使用“table of type”作为表中的列，合理报错
+-- @testpoint: 使用“table of type”作为表中的列，PG不支持该语法，合理报错
 -- @owner: jikang
 
 --step1:创建类型; expect:成功

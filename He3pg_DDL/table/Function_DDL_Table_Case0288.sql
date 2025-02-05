@@ -8,17 +8,12 @@ drop table if exists t_table_0288_1;
 create table t_table_0288_1(
 c1 int,
 c2 int,
-c3 NVARCHAR2(10),
+c3 VARCHAR(10),
 c4 REGOPER,
 c5 REGOPERATOR,
 c6 REGPROC,
 c7 REGPROCEDURE,
 c8 REGCLASS
-)with(
-compresstype=2,compress_level=20,compress_chunk_size=1024,
-compress_prealloc_chunks=5,
-compress_byte_convert=true,
-compress_diff_convert=true
 );
 
 --step2:创建表;expect:成功

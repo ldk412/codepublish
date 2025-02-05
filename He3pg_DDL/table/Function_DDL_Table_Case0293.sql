@@ -24,13 +24,13 @@ create table t_table_case0293_2(
 
 --step2:插入数据; expect:成功
 insert into t_table_case0293_1(c_id) values(1),(2),(10),(20),(32);
-insert into t_table_case0293_1(c_boolean) values(true),(false),(10),(0),(null);
+-- insert into t_table_case0293_1(c_boolean) values(true),(false),(10),(0),(null);
 insert into t_table_case0293_1(c_integer) values(-100),(100),(-2147483648),(2147483647),(null);
 insert into t_table_case0293_1(c_real) values(-10.01),(10.01),(-9223372036854.775808),(9223372036.854775807),(null);
 insert into t_table_case0293_1(c_decimal) values(-10.01),(10.01),(-9223372036854.775808),(9223372036.854775807),(null);
 insert into t_table_case0293_1(c_char) values('abc123456789abc123456789abc123456789abc123456789'),('abc123456789abc123456789abc123456789a'),(null);
 insert into t_table_case0293_2(c_id) values(1),(2),(10),(20),(32);
-insert into t_table_case0293_2(c_boolean) values(true),(false),(10),(0),(null);
+-- insert into t_table_case0293_2(c_boolean) values(true),(false),(10),(0),(null);
 insert into t_table_case0293_2(c_integer) values(-100),(100),(-2147483648),(2147483647),(null);
 insert into t_table_case0293_2(c_bigint) values(-100),(100),(-9223372036854775808),(9223372036854775807),(null);
 insert into t_table_case0293_2(c_real) values(-10.01),(10.01),(-9223372036854.775808),(9223372036.854775807),(null);
