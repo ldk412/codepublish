@@ -30,6 +30,9 @@ public class OwnerFileCounter {
             while (matcher.find()) {
                 String owner = matcher.group(1).trim();
                 ownerCountMap.put(owner, ownerCountMap.getOrDefault(owner, 0) + 1);
+                if (owner.equals("jikang")) {
+                    System.out.println(file);
+                }
             }
         }
         reader.close();
