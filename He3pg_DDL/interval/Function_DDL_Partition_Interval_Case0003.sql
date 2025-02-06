@@ -1,5 +1,4 @@
 --@owner:huangwei
--- @date: 2021-02-18
 -- @testpoint: 分区名长度超过63进行截取
 -- 删除表（如果存在）
 DROP TABLE IF EXISTS partition_table_001;
