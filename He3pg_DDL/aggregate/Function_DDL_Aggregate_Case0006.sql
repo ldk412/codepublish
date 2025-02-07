@@ -1,6 +1,5 @@
-
 -- @testpoint: 状态值的初始设置为null
---step1:状态值的初始设置为null; expect:成功
+--step1:状态值的初始设置为null; expect:合理报错
 drop aggregate if exists avg_case0006(float8) cascade;
 create aggregate avg_case0006
 (

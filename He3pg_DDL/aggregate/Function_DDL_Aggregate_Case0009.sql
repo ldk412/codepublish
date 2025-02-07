@@ -1,4 +1,3 @@
-
 -- @testpoint: 修改聚合函数名符合规范
 
 --step1:创建聚合函数; expect:成功

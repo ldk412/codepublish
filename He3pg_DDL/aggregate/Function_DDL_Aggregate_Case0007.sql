@@ -1,4 +1,3 @@
-
 -- @testpoint: 通过call方式调用创建的聚合函数,合理报错
 
 --step1:创建聚合函数; expect:成功

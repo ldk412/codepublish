@@ -2,8 +2,8 @@
 -- @testpoint: 所属者没有任何权限修改聚合函数名，合理报错
 
 --step1:创建用户; expect:成功
-drop user if exists u_aggregate_case0015 cascade;
-create user u_aggregate_case0015 password 'zxc@1234!';
+drop user if exists u_aggregate_case0015;
+create user u_aggregate_case0015 with password 'zxc@1234!';
 
 --step2:创建聚合函数; expect:成功
 drop aggregate if exists avg_case0015_01(float8) cascade;

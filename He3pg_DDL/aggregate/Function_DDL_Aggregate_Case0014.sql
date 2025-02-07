@@ -1,8 +1,7 @@
-
 -- @testpoint: 修改自定义函数的所属者，所属者不存在，合理报错
 
 --step1:创建用户; expect:成功
-drop user if exists u_aggregate_case0014 cascade;
+drop user if exists u_aggregate_case0014;
 create user u_aggregate_case0014  password 'zxc@1234!';
 
 --step2:创建聚合函数; expect:成功
