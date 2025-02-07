@@ -1,3 +1,5 @@
+-- @testpoint: Regress, Function, DDL_ABSTIME
+-- @owner: wuxiaofeng
 drop table if exists ABSTIME_TBL;
 create table ABSTIME_TBL (f1 abstime);
 
