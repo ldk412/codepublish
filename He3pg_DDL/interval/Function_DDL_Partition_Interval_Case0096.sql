@@ -1,5 +1,4 @@
 --@owner:huangwei
--- @date: 2021-03-02
 -- @testpoint: interval分区,ALTER TABLE DROP PARTITION分区不存在时合理报错
 drop table if exists my_ptb1;
 

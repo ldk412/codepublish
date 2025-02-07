@@ -1,4 +1,5 @@
 -- @testpoint: 修改自定义函数的所属者，所属者存在
+-- @owner: fanfada
 
 --step1:创建用户; expect:成功
 drop user if exists u_aggregate_case0013;

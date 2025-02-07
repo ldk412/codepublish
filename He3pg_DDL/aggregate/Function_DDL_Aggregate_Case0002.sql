@@ -1,4 +1,5 @@
 -- @testpoint: 聚合函数命名不符合标识符名命规范，合理报错
+-- @owner: fanfada
 
 --step1:创建聚合函数命名符合规范; expect:成功
 drop aggregate if exists agg_$0002(float8) cascade;

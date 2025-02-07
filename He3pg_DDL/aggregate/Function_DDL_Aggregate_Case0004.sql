@@ -1,4 +1,5 @@
 -- @testpoint: 创建一个聚合函数,输入类型符合要求
+-- @owner: fanfada
 
 --step1:创建一个聚合函数,输入类型符合要求; expect:成功
 drop aggregate if exists avg_case0004(float8) cascade;

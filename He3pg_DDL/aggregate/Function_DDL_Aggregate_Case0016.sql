@@ -1,8 +1,8 @@
-
 -- @testpoint: 所属者对函数所在模式有CREATE权限此时修改聚合函数名
+-- @owner: fanfada
 
 --step1:创建用户; expect:成功
-drop user if exists u_aggregate_case0016 cascade;
+drop user if exists u_aggregate_case0016;
 create user u_aggregate_case0016 password 'zxc@1234!';
 
 --step2:创建聚合函数; expect:成功
@@ -23,7 +23,7 @@ grant create on schema public to u_aggregate_case0016;
 alter aggregate avg_case0016_01(float8) owner to u_aggregate_case0016;
 
 --step5:设置当前用户为u_aggregate_case0016; expect:成功
-set role u_aggregate_case0016 password 'zxc@1234!';
+set role u_aggregate_case0016;
 
 --step6:查看当前会话用户，当前用户; expect:成功
 select session_user, current_user;

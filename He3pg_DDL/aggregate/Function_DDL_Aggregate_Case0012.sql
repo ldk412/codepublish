@@ -1,4 +1,5 @@
 -- @testpoint: 修改自定义函数的模式且模式不存在，合理报错
+-- @owner: fanfada
 
 --step1:创建模式; expect:成功
 drop schema if exists sch_aggregate_case0012_01;

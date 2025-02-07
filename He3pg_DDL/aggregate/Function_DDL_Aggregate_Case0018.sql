@@ -1,8 +1,8 @@
-
 -- @testpoint: 新所有者拥有该函数所属模式的CREATE权限
+-- @owner: fanfada
 
 --step1:创建用户; expect:成功
-drop user if exists u_aggregate_case0018 cascade;
+drop user if exists u_aggregate_case0018;
 create user u_aggregate_case0018 password 'zxc@1234!';
 
 --step2:创建模式; expect:成功
@@ -27,7 +27,7 @@ grant create on schema sch_aggregate_case0018 to u_aggregate_case0018;
 alter aggregate avg_case0018(float8) owner to u_aggregate_case0018;
 
 --step6:设置当前用户为u_aggregate_case0018; expect:成功
-set role u_aggregate_case0018 password 'zxc@1234!';
+set role u_aggregate_case0018;
 
 --step7:查看当前会话用户，当前用户; expect:成功
 select session_user, current_user;

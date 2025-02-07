@@ -1,5 +1,5 @@
-
 -- @testpoint: 创建sfunc函数参数数量与新聚合函数一致,合理报错
+-- @owner: fanfada
 
 --step1:创建sfunc函数参数数量与新聚合函数一致; expect:合理报错
 drop aggregate if exists a_aggregate_case0025(float8) cascade;

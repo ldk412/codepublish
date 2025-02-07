@@ -1,5 +1,4 @@
 --@owner:huangwei
--- @date: 2021-02-24
 -- @testpoint: 分区,支持UNLOGGED表
 
 

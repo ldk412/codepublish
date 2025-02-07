@@ -5,8 +5,10 @@ import java.util.regex.*;
 
 public class OwnerFileCounter {
     private Map<String, Integer> ownerCountMap = new HashMap<>();
-    private List<String> developerList = new ArrayList<>(Arrays.asList("fanfada", "jikang", "liangxiaohai", "guochongtao", "zhangshuai3", "yuchen", "huangwei", "lvweijie", "ruanxiaodong", "chenyingrui"));
-
+    private List<String> developerList = new ArrayList<>(
+            Arrays.asList("fanfada", "jikang", "liangxiaohai", "guochongtao", "zhangshuai3", "yuchen", "huangwei", "lvweijie", "ruanxiaodong", "chenyingrui",
+                    "zhangwenlin", "xuhaixia", "zhangtao", "chaiziqi", "zhouwen", "chenxumei", "lijing", "zhongshikang", "jiamin", "liangjingwen",
+                    "lidiankun", "sunhuiying", "zhangrongzhen", "wuxiaofeng"));
     public void traverseDirectory(String folderPath) throws IOException {
         Path path = Paths.get(folderPath);
         Files.walk(path)
@@ -30,9 +32,6 @@ public class OwnerFileCounter {
             while (matcher.find()) {
                 String owner = matcher.group(1).trim();
                 ownerCountMap.put(owner, ownerCountMap.getOrDefault(owner, 0) + 1);
-                if (owner.equals("jikang")) {
-                    System.out.println(file);
-                }
             }
         }
         reader.close();

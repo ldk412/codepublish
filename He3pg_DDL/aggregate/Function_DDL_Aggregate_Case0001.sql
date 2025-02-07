@@ -1,4 +1,5 @@
 -- @testpoint: 结合自定义函数使用，合理报错
+-- @owner: fanfada
 
 --step1:创建一个自定义函数 expect:成功
 drop function if exists f_aggregate_case0029;

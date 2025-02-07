@@ -1,5 +1,4 @@
--- @owner: opentestcase024
--- @date: 2021/8/3
+-- @owner: fanfada
 -- @testpoint: upsert子查询结果行列限制及语法格式限制，不符合要求，合理报错
 
 --创建upeset及子查询表，插入数据

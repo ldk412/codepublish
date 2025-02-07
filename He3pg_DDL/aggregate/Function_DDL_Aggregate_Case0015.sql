@@ -1,5 +1,5 @@
-
 -- @testpoint: 所属者没有任何权限修改聚合函数名，合理报错
+-- @owner: fanfada
 
 --step1:创建用户; expect:成功
 drop user if exists u_aggregate_case0015;
@@ -20,7 +20,7 @@ select avg_case0015_01(8);
 alter aggregate avg_case0015_01(float8) owner to u_aggregate_case0015;
 
 --step4:设置当前用户为u_aggregate_case0015; expect:成功
-set role u_aggregate_case0015 password 'zxc@1234!';
+set role u_aggregate_case0015;
 
 --step5:查看当前会话用户，当前用户; expect:成功
 select session_user, current_user;

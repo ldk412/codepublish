@@ -1,5 +1,3 @@
--- @owner: qumin20145
--- @date: 2020-06-15
 -- @testpoint: DQL语法，覆盖长字符串
 -- @owner: yuchen
 

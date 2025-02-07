@@ -1,5 +1,5 @@
-
 -- @testpoint: 创建一个零参聚合函数
+-- @owner: fanfada
 
 --step1:创建一个零参聚合函数 expect:成功
 drop aggregate if exists a_aggregate_case0020(*) cascade;

@@ -1,4 +1,5 @@
 -- @testpoint: 创建一个聚合函数,输入类型为小写any,合理报错
+-- @owner: fanfada
 
 --step1:创建一个聚合函数,输入类型为小写any; expect:合理报错
 drop aggregate if exists agg_0003_1(float8) cascade;

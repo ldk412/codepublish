@@ -1,4 +1,5 @@
 -- @testpoint: 状态转换函数与入参不符，合理报错
+-- @owner: fanfada
 
 --step1:创建一个聚合函数,状态转换函数与入参不符; expect:合理报错
 drop aggregate if exists avg_case0005(float8) cascade;

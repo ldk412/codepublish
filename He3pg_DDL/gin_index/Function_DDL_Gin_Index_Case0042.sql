@@ -1,5 +1,4 @@
--- @owner: opentestcase055
--- @date: 2020/8/13
+-- @owner: fanfada
 -- @testpoint: create gin index: 多字段索引(4)
 
 SET ENABLE_SEQSCAN=off;
@@ -12,10 +11,11 @@ show ENABLE_BITMAPSCAN;
 
 -- column table
 DROP TABLE IF EXISTS test_gin_2;
-CREATE TABLE test_gin_2 (id INT, first_name text, last_name text, test1 text, test2 text) WITH (ORIENTATION = COLUMN);
+CREATE TABLE test_gin_2 (id INT, first_name text, last_name text, test1 text, test2 text);
 
 --row table
-DROP TABLE IF EXISTS test_gin_row1;DROP TABLE IF EXISTS test_gin_row2;
+DROP TABLE IF EXISTS test_gin_row1;
+DROP TABLE IF EXISTS test_gin_row2;
 CREATE TABLE test_gin_row2 (id INT, first_name text, last_name text, test1 text, test2 text);
 
 --create gin index

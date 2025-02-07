@@ -1,4 +1,5 @@
 -- @testpoint: 修改聚合函数名符合规范
+-- @owner: fanfada
 
 --step1:创建聚合函数; expect:成功
 drop aggregate if exists avg_case0009_01(float8) cascade;

@@ -1,8 +1,8 @@
-
 -- @testpoint: 新所有者没有该函数所属模式的CREATE权限,合理报错
+-- @owner: fanfada
 
 --step1:创建用户; expect:成功
-drop user if exists u_aggregate_case0019 cascade;
+drop user if exists u_aggregate_case0019;
 create user u_aggregate_case0019 password 'zxc@1234!';
 
 --step2:创建模式; expect:成功
@@ -20,11 +20,15 @@ create aggregate avg_case0019(float8)
 );
 select avg_case0019(8);
 
+select avg_case0019(value)
+from (values (8), (10), (12), (14)) as numbers(value);
+
+
 --step4:修改自定义函数的所属者; expect:成功
 alter aggregate avg_case0019(float8) owner to u_aggregate_case0019;
 
 --step5:设置当前用户为u_aggregate_case0019; expect:成功
-set role u_aggregate_case0019 password 'zxc@1234!';
+set role u_aggregate_case0019;
 
 --step6:查看当前会话用户，当前用户; expect:成功
 select session_user, current_user;

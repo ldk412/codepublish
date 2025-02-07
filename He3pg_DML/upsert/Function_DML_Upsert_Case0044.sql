@@ -1,5 +1,4 @@
 --@owner:huangwei
---  @date:2020/8/18
 --  @testpoint:使用insert...update语句插入一条数据,主键列数据已存在，其他列数据已存在，update主键列，合理报错
 
 

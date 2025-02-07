@@ -1,4 +1,4 @@
--- @owner: opentestcase002
+-- @owner: fanfada
 -- @testpoint: 查询临时表，使用listagg聚合函数
 
 --建表
