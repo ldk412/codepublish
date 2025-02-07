@@ -2,13 +2,21 @@ import java.io.*;
 import java.nio.file.*;
 import java.util.*;
 import java.util.regex.*;
+import java.util.stream.Collectors;
 
 public class OwnerFileCounter {
     private Map<String, Integer> ownerCountMap = new HashMap<>();
     private List<String> developerList = new ArrayList<>(
-            Arrays.asList("fanfada", "jikang", "liangxiaohai", "guochongtao", "zhangshuai3", "yuchen", "huangwei", "lvweijie", "ruanxiaodong", "chenyingrui",
-                    "zhangwenlin", "xuhaixia", "zhangtao", "chaiziqi", "zhouwen", "chenxumei", "lijing", "zhongshikang", "jiamin", "liangjingwen",
-                    "lidiankun", "sunhuiying", "zhangrongzhen", "wuxiaofeng"));
+            Arrays.asList("fanfada", "jikang", "liangxiaohai", "guochongtao", "zhangshuai3", "yuchen", "huangwei", "lvweijie", "ruanxiaodong", "chenyingrui", "linruichao",
+                    "zhangwenlin", "wuxiaofeng", "xuhaixia", "zhangtao1", "chenxumei", "chaiziqi", "zhouwen", "lijing3", "jiamin", "zhongshikang",
+                    "lidiankun", "sunhuiying", "zhangrongzhen", "liangjingwen"));
+
+    {
+        for (String developer : developerList) {
+            ownerCountMap.put(developer, 0);
+        }
+    }
+
     public void traverseDirectory(String folderPath) throws IOException {
         Path path = Paths.get(folderPath);
         Files.walk(path)
@@ -35,19 +43,30 @@ public class OwnerFileCounter {
             }
         }
         reader.close();
+//        //descending sort
+//        ownerCountMap = ownerCountMap.entrySet()
+//                .stream()
+//                .sorted((entry1, entry2) -> entry2.getValue().compareTo(entry1.getValue()))  // Öµ½µÐòÅÅÐò
+//                .collect(Collectors.toMap(
+//                        Map.Entry::getKey,
+//                        Map.Entry::getValue,
+//                        (e1, e2) -> e1,
+//                        LinkedHashMap::new
+//                ));
     }
 
     public void printOwnerStatistics() {
         Integer count = 0;
+        List<Integer> res = new ArrayList<>();
         System.out.println("Owner Statistics:");
         for (Map.Entry<String, Integer> entry : ownerCountMap.entrySet()) {
             if (developerList.contains(entry.getKey())) {
                 count += entry.getValue();
             }
             System.out.println("Owner: " + entry.getKey() + " -> " + entry.getValue() + " files");
+            res.add(entry.getValue());
         }
-
-        System.out.println("Modified counts: " + count.toString());
+        System.out.println("Modified counts: " + res.stream().mapToInt(Integer::intValue).sum());
     }
 
     public static void main(String[] args) {
