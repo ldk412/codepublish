@@ -63,7 +63,7 @@ public class OwnerFileCounter {
             if (developerList.contains(entry.getKey())) {
                 count += entry.getValue();
             }
-            System.out.println("Owner: " + entry.getKey() + " -> " + entry.getValue() + " files");
+            System.out.printf("Owner: %-20s -> %-5d files\n", entry.getKey(), entry.getValue());
             res.add(entry.getValue());
         }
         System.out.println("Modified counts: " + res.stream().mapToInt(Integer::intValue).sum());
