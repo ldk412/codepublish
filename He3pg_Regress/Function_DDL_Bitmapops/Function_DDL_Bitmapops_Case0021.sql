@@ -1,5 +1,5 @@
 -- @testpoint: Regress, Function, DDL_Bitmapops
--- @owner: Lidiankun
+-- @owner: lidiankun
 
 --测试用例21: 清理测试环境
 --Step 1:

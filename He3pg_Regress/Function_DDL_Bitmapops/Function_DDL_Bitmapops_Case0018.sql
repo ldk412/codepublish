@@ -1,5 +1,5 @@
 -- @testpoint: Regress, Function, DDL_Bitmapops
--- @owner: Lidiankun
+-- @owner: lidiankun
 
 --测试用例18: 测试位图扫描在NOT EXISTS子查询中的行为。预期结果：成功
 --Step 1: 创建测试表并插入数据

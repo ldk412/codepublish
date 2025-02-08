@@ -1,5 +1,5 @@
 -- @testpoint: Regress, Function, DDL_Bitmapops
--- @owner: Lidiankun
+-- @owner: lidiankun
 
 --测试用例2: 测试位图 OR 操作。预期结果：成功
 --Step 1: 使用相同的测试表和数据

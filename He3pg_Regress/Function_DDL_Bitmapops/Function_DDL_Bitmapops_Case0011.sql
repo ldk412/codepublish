@@ -1,5 +1,5 @@
 -- @testpoint: Regress, Function, DDL_Bitmapops
--- @owner: Lidiankun
+-- @owner: lidiankun
 
 --测试用例11: 测试位图扫描在临时表中的行为。预期结果：成功
 --Step 1: 创建临时表并插入数据
