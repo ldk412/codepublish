@@ -4,8 +4,10 @@ import java.util.*;
 
 public class generateSCHD {
     public static void main(String[] args) {
+        //Enter the absolute path to the test case folder
         String rootDirectory = "D:/AWorkProjects/TestCommitFile/he3db_pg_public/He3pg_DML";
-        String outputFilePath = "output.txt";
+        //The path to the output file
+        String outputFilePath = "output.schd";
         File rootDir = new File(rootDirectory);
         List<String> result = new ArrayList<>();
         listFilesInDirectory(rootDir, "", result);
@@ -23,7 +25,6 @@ public class generateSCHD {
             }
         }
     }
-
     public static void writeToFile(String outputFilePath, List<String> result) {
         try (BufferedWriter writer = Files.newBufferedWriter(Paths.get(outputFilePath))) {
             for (String line : result) {
