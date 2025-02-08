@@ -26,5 +26,6 @@ CREATE TRIGGER after_ins_stmt_trig
     FOR EACH STATEMENT
 EXECUTE FUNCTION trigger_func('after_ins_stmt');
 
--- 插入数据
-INSERT INTO main_table (a, b) VALUES (1, 10),(2, 20),(3, 30);
+-- 插入数据，使用 ON CONFLICT 子句处理冲突（预期成功）
+INSERT INTO main_table (a, b) VALUES (1, 10), (2, 20), (3, 30)
+ON CONFLICT (a) DO UPDATE SET b = EXCLUDED.b;
