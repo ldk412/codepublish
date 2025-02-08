@@ -1,18 +1,33 @@
 -- @testpoint: Regress, Function, Subselect
--- @owner: zhangwenlin 
--- 测试 IN 使用 UniquePath 时的唯一性语义，成功
-create temp table ta (id int primary key, val int);
-
-insert into ta values(1,1```sql
+-- @owner: zhangwenlin
+-- 创建表tenk1
+DROP TABLE IF EXISTS tenk1;
+CREATE TABLE tenk1 (
+                       unique1		int4,
+                       unique2		int4,
+                       two			int4,
+                       four		int4,
+                       ten			int4,
+                       twenty		int4,
+                       hundred		int4,
+                       thousand	int4,
+                       twothousand	int4,
+                       fivethous	int4,
+                       tenthous	int4,
+                       odd			int4,
+                       even		int4,
+                       stringu1	name,
+                       stringu2	name,
+                       string4		name
 );
-insert into ta values(2,2);
 
-create temp table tb (id int primary key, aval int);
+-- 测试涉及 PARAM_EXEC 参数的查询，成功
+SELECT * FROM (
+                  SELECT min(unique1) FROM tenk1 AS a
+                  WHERE NOT EXISTS (SELECT 1 FROM tenk1 AS b WHERE b.unique2 = 10000)
+              ) ss;
 
-insert into tb values(1,1);
-insert into tb values(2,2);
-insert into tb values(3,1);
 
--- 测试 IN 使用 UniquePath 时的唯一性语义，成功
-SELECT * FROM ta WHERE id IN
-    (SELECT aval FROM tb WHERE aval = 1);
+
+-- 清理测试数据
+DROP TABLE IF EXISTS tenk1

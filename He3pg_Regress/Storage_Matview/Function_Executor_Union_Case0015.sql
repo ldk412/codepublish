@@ -1,0 +1,16 @@
+-- @testpoint: Regress, Function, Executor_Union
+-- @owner: zhongshikang 
+-- 测试依赖关系阻止删除
+DROP TABLE mvtest_t; -- 预期失败：存在依赖关系
+-- 错误：
+--  ERROR:  cannot drop table mvtest_t because other objects depend on it
+--  DETAIL:  view mvtest_tv depends on table mvtest_t
+--  view mvtest_tvv depends on view mvtest_tv
+--  materialized view mvtest_tvvm depends on view mvtest_tvv
+--  view mvtest_tvvmv depends on materialized view mvtest_tvvm
+--  materialized view mvtest_bb depends on view mvtest_tvvmv
+--  materialized view mvtest_mvschema.mvtest_tvm depends on view mvtest_tv
+--  materialized view mvtest_tvmm depends on materialized view mvtest_mvschema.mvtest_tvm
+--  materialized view mvtest_tm depends on table mvtest_t
+--  materialized view mvtest_tmm depends on materialized view mvtest_tm
+--  HINT:  Use DROP ... CASCADE to drop the dependent objects too.
