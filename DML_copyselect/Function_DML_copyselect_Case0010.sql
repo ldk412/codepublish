@@ -1,0 +1,11 @@
+-- @testpoint: Regress, Function, DML_copyselect
+-- @owner: xuhaixia 
+-- 测试 UNION SELECT，成功
+COPY (SELECT t FROM test1 WHERE id = 1 UNION SELECT * FROM v_test1 ORDER BY 1) TO STDOUT;
+-- 输出：
+-- a
+-- v_a
+-- v_b
+-- v_c
+-- v_d
+-- v_e
