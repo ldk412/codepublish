@@ -58,4 +58,5 @@ FROM orderstest ord;
 
 SELECT * FROM orders_view;
 
+-- 清理测试数据
 DROP TABLE orderstest CASCADE;

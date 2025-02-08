@@ -1,0 +1,30 @@
+-- @testpoint: Regress, Function, Misc_Functions
+-- @owner: lijing3
+--测试 num_nulls() 函数
+-- 测试单个参数为 NULL
+SELECT num_nulls(NULL); -- 预期结果：1
+
+-- 测试单个非 NULL 参数
+SELECT num_nulls('1'); -- 预期结果：0
+
+-- 测试显式类型转换的 NULL 参数
+SELECT num_nulls(NULL::text); -- 预期结果：1
+
+-- 测试多个参数，部分为 NULL
+SELECT num_nulls(NULL::text, NULL::int); -- 预期结果：2
+
+-- 测试多个参数，部分为 NULL 和非 NULL
+SELECT num_nulls(1, 2, NULL::text, NULL::point, '', int8 '9', 1.0 / NULL); -- 预期结果：2
+
+-- 测试变长参数数组
+SELECT num_nulls(VARIADIC '{1,2,NULL,3}'::int[]); -- 预期结果：1
+
+-- 测试变长参数文本数组
+SELECT num_nulls(VARIADIC '{"1","2","3","4"}'::text[]); -- 预期结果：0
+
+-- 测试变长参数，生成的数组
+SELECT num_nulls(VARIADIC ARRAY(SELECT CASE WHEN i <> 40 THEN i END FROM generate_series(1, 100) i)); -- 预期结果：1
+
+-- 特殊情况：空数组
+SELECT num_nulls(VARIADIC NULL::text[]); -- 预期结果：1
+SELECT num_nulls(VARIADIC '{}'::int[]); -- 预期结果：0

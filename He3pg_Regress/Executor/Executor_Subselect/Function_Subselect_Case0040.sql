@@ -5,6 +5,13 @@ create temp table parts (
     partnum     text,
     cost        float8
 );
+DROP TABLE IF EXISTS  INT4_TBL;
+CREATE TABLE INT4_TBL(f1 int4);
+INSERT INTO INT4_TBL(f1) VALUES ('   0  ');
+INSERT INTO INT4_TBL(f1) VALUES ('123456     ');
+INSERT INTO INT4_TBL(f1) VALUES ('    -123456');
+
+
 
 create temp table shipped (
     ttype       char(2),
@@ -40,3 +47,7 @@ select * from shipped_view;
 select f1, ss1 as relabel from
     (select *, (select sum(f1) from int4_tbl b where f1 >= a.f1) as ss1
      from int4_tbl a) ss;
+
+
+-- 清理测试数据
+DROP TABLE IF EXISTS  INT4_TBL;
