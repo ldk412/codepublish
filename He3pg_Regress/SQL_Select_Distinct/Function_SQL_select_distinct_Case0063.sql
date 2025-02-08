@@ -1,0 +1,44 @@
+-- @testpoint: Regress, Function, SQL_select_distinct, 执行 DISTINCT 查询（多表 JOIN，多列）
+-- @owner: zhouwen 
+--step1：创建表并插入数据；expect：成功
+DROP TABLE IF EXISTS table_a;
+DROP TABLE IF EXISTS table_c;
+
+CREATE TABLE table_a (
+    id SERIAL PRIMARY KEY,
+    column1 TEXT,
+    column2 TEXT,
+    column3 TEXT,
+    column4 TEXT,
+    column5 TEXT
+);
+
+CREATE TABLE table_c (
+    id1 INT,
+    id2 INT,
+    id3 INT,
+    column1 TEXT,
+    column2 TEXT,
+    PRIMARY KEY (id1, id2, id3)
+);
+
+INSERT INTO table_a (column1, column2, column3, column4, column5) VALUES
+('A1', 'Value1', 'X1', 'Y1', 'Z1'),
+('A1', 'Value2', 'X1', 'Y2', 'Z2'),
+('A2', 'Value1', 'X2', 'Y1', 'Z1'),
+('A2', 'Value2', 'X2', 'Y2', 'Z2');
+
+INSERT INTO table_c (id1, id2, id3, column1, column2) VALUES
+(1, 1, 1, 'C1', 'Value1'),
+(1, 1, 2, 'C1', 'Value2'),
+(1, 2, 1, 'C2', 'Value1'),
+(1, 2, 2, 'C2', 'Value2');
+
+--step2：执行 DISTINCT 查询（多表 JOIN，多列）；expect：成功
+EXPLAIN SELECT DISTINCT a.column1, c.id1 FROM table_a a JOIN table_c c ON a.id = c.id1;
+SELECT DISTINCT a.column1, c.id1 FROM table_a a JOIN table_c c ON a.id = c.id1;
+
+--step3：清理环境；expect：成功
+DROP TABLE table_a;
+DROP TABLE table_c;
+--
