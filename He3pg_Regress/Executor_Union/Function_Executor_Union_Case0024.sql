@@ -1,0 +1,14 @@
+-- @testpoint: Regress, Function, Executor_Union
+-- @owner: zhongshikang
+
+-- 创建表，预期成功
+drop table if exists INT8_TBL;
+CREATE TABLE INT8_TBL(q1 int8, q2 int8);
+INSERT INTO INT8_TBL VALUES('  123   ','  456');
+INSERT INTO INT8_TBL VALUES('123   ','4567890123456789');
+INSERT INTO INT8_TBL VALUES('4567890123456789','123');
+INSERT INTO INT8_TBL VALUES(+4567890123456789,'4567890123456789');
+INSERT INTO INT8_TBL VALUES('+4567890123456789','-4567890123456789');
+
+-- 检查7.1版本引入的新语法，验证嵌套子查询的解析和执行，预期成功
+(((((select * from int8_tbl)))));
