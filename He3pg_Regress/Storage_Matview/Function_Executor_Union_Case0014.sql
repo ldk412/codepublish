@@ -1,0 +1,12 @@
+-- @testpoint: Regress, Function, Executor_Union
+-- @owner: zhongshikang 
+-- 测试物化视图与普通视图的连接查询
+SELECT type, m.totamt AS mtot, v.totamt AS vtot FROM mvtest_tm m LEFT JOIN mvtest_tv v USING (type) ORDER BY type;
+-- 预期：成功执行，查询到结果
+-- 结果：
+--  type | mtot | vtot
+-- ------+------+------
+--  x    |    5 |    5
+--  y    |   12 |   12
+--  z    |   24 |   24
+-- (3 rows)

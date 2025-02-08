@@ -1,5 +1,5 @@
 -- @testpoint: Regress, Function, DDL_Bitmapops
--- @owner: Lidiankun
+-- @owner: lidiankun
 
 --测试用例5: 测试位图扫描在大表上的性能。预期结果：成功
 --Step 1: 创建测试表并插入大量数据

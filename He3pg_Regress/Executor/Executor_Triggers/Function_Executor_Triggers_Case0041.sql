@@ -1,0 +1,4 @@
+-- @testpoint: Regress, Function, Executor_Triggers
+-- @owner: liangjingwen 
+-- 插入数据并测试触发器（预期成功）
+INSERT INTO main_table (a) VALUES (123), (456);

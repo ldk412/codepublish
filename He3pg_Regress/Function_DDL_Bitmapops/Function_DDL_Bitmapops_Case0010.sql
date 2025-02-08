@@ -1,5 +1,5 @@
 -- @testpoint: Regress, Function, DDL_Bitmapops
--- @owner: Lidiankun
+-- @owner: lidiankun
 
 --测试用例10: 测试位图扫描在分区表中的行为。预期结果：成功
 --Step 1: 创建分区表并插入数据

@@ -2,7 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/.idea/he3db_pg_public.iml" filepath="$PROJECT_DIR$/.idea/he3db_pg_public.iml" />
+      <module fileurl="file://$PROJECT_DIR$/he3db_pg_public.iml" filepath="$PROJECT_DIR$/he3db_pg_public.iml" />
     </modules>
   </component>
 </project>

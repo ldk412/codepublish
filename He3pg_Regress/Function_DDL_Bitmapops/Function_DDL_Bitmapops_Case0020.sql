@@ -1,5 +1,5 @@
 -- @testpoint: Regress, Function, DDL_Bitmapops
--- @owner: Lidiankun
+-- @owner: lidiankun
 
 --测试用例20: 测试位图扫描在子查询中的NULL处理。预期结果：成功
 --Step 1: 创建测试表并插入数据
