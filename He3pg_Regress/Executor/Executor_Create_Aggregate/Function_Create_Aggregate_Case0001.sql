@@ -14,5 +14,3 @@ CREATE AGGREGATE newavg (
 );
 -- 清理测试环境
 DROP SCHEMA aggregate_test CASCADE;
-
--- 清理测试环境
