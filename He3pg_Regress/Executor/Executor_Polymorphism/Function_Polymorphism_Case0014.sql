@@ -1,0 +1,6 @@
+-- @testpoint: Regress, Function, Polymorphism
+-- @owner: lijing3 
+-- 创建聚合函数，预期成功
+DROP AGGREGATE IF EXISTS myaggp01a(*);
+CREATE AGGREGATE myaggp01a(*) (SFUNC = stfnp, STYPE = int4[],
+  FINALFUNC = ffp, INITCOND = '{}');
