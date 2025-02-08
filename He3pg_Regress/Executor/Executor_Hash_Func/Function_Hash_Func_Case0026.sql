@@ -1,6 +1,6 @@
 -- @testpoint: Regress, Function, Hash_Func
 -- @owner: zhangwenlin
--- 创建测试数据: 创建SCHEMA aggregate_test;
+-- 创建测试数据: 创建SCHEMA hashfunctest;
 DROP SCHEMA IF EXISTS hashfunctest CASCADE;
 CREATE SCHEMA hashfunctest;
 -- 设置搜索路径
