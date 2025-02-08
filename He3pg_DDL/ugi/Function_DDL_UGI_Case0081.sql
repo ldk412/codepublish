@@ -1,4 +1,4 @@
--- @owner: ruanxiadong
+-- @owner: ruanxiaodong
 -- @testpoint: 验证【范围】分区表【drop partition】时，update global index关键字对【btree】类型【普通索引】的重建作用
 
 --创建分区表，插入样例数据，建立全局索引
