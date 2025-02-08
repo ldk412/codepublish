@@ -1,0 +1,11 @@
+-- @testpoint: Regress, Function, DQL_type_santity
+-- @owner: jikang 
+-- 测试用例15：检查类型模例程的参数是否正确
+-- 预期结果：查询结果为空，表示没有问题
+SELECT p1.oid, p1.typname, p2.oid, p2.proname
+FROM pg_type AS p1, pg_proc AS p2
+WHERE p1.typmodout = p2.oid AND NOT
+    (p2.pronargs = 1 AND
+     p2.proargtypes[0] = 'int4'::regtype AND
+     p2.prorettype = 'cstring'::regtype AND NOT p2.proretset);
+-- 预期结果：(0 rows)
