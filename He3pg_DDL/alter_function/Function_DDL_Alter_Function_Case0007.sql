@@ -12,7 +12,7 @@ $$ LANGUAGE plpgsql;
 drop schema if EXISTS hs cascade;
 create schema hs;
 --修改函数模式
-    ALTER FUNCTION u_testfun55(c_int int) SET SCHEMA hs;
+ALTER FUNCTION u_testfun55(c_int int) SET SCHEMA hs;
 --查询函数信息
 select proargnames,proname from pg_proc where proname='u_testfun55';
 --清理环境

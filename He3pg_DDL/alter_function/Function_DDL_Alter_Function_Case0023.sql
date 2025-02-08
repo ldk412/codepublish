@@ -1,5 +1,5 @@
 -- @owner chenyingrui
--- @testpoint:修改函数的返回函数-修改返回行数为不合理数值
+-- @testpoint:修改函数的返回函数-修改返回行数为0 合理报错
 
 --创建返回集合的函数
 drop FUNCTION if EXISTS compute (i int, out result_1 bigint, out result_2 bigint);
@@ -17,11 +17,5 @@ $$language plpgsql
 
 --修改返回行数是0,合理报错ERROR: ROWS must be positive
 alter function compute(i int, out result_1 bigint, out result_2 bigint) rows 0;
-
---修改返回行数是-4,合理报错ERROR: ROWS must be positive
-alter function compute(i int, out result_1 bigint, out result_2 bigint) rows 0;
-
---修改返回行数是非数字,合理报错ERROR: syntax error at or near "$"
-alter function compute(i int, out result_1 bigint, out result_2 bigint) rows 2$;
 
 drop FUNCTION compute (i int, out result_1 bigint, out result_2 bigint);

@@ -1,5 +1,5 @@
 -- @owner chenyingrui
--- @testpoint:向用户组中添加用户
+-- @testpoint:向用户组中添加两个用户
 
 --创建用户组
 drop group if exists test_group9;
