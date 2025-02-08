@@ -1,7 +1,6 @@
 -- @testpoint: Regress, Function, Subselect
--- @owner: zhangwenlin 
--- 测试涉及 PARAM_EXEC 参数的查询，成功
-SELECT * FROM (
-  SELECT max(unique1) FROM tenk1 AS a
-  WHERE EXISTS (SELECT 1 FROM tenk1 AS b WHERE b.thousand = a.unique2)
-) ss;
+-- @owner: zhangwenlin
+CREATE TEMP TABLE hash_partition_test (id int PRIMARY KEY);
+INSERT INTO hash_partition_test VALUES (1), (2), (3), (4), (5);
+-- 测试哈希分区的查询，预期失败：哈希分区不支持此操作
+SELECT * FROM hash_partition_test WHERE id IN (SELECT id FROM hash_partition_test WHERE id > 3); -- fail
