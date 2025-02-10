@@ -13,5 +13,5 @@
 -- INSERT INTO INT2_TBL(f1) VALUES ('123 dt'); -- 非数字
 -- INSERT INTO INT2_TBL(f1) VALUES (''); -- 空字符串
 -- 预期结果：插入失败，报错
-测试用例4：验证数据查询
+
 

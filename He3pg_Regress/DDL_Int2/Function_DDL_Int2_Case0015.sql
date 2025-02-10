@@ -7,5 +7,5 @@
 SELECT '' AS five, i.f1, i.f1 / int2 '2' AS x FROM INT2_TBL i;
 SELECT '' AS five, i.f1, i.f1 / int4 '2' AS x FROM INT2_TBL i;
 -- 预期结果：查询成功，返回满足条件的数据
-测试用例16：验证特殊边界值
+
 

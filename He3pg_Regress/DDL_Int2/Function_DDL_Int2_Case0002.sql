@@ -10,5 +10,5 @@ INSERT INTO INT2_TBL(f1) VALUES ('    -1234');
 INSERT INTO INT2_TBL(f1) VALUES ('32767');
 INSERT INTO INT2_TBL(f1) VALUES ('-32767');
 -- 预期结果：所有插入的数据均能成功插入
-测试用例3：插入无效整数值（预期失败）
+
 

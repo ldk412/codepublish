@@ -6,5 +6,5 @@
 -- Step1：创建表
 CREATE TABLE INT2_TBL(f1 int2);
 -- 预期结果：表创建成功
-测试用例2：插入有效整数值
+
 

@@ -7,5 +7,5 @@
 SELECT '' AS two, i.* FROM INT2_TBL i WHERE i.f1 < int2 '0';
 SELECT '' AS two, i.* FROM INT2_TBL i WHERE i.f1 < int4 '0';
 -- 预期结果：查询成功，返回满足条件的数据
-测试用例8：验证小于等于操作
+
 
