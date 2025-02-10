@@ -1,0 +1,50 @@
+-- @testpoint: Regress, Function, DQL_Select_Distinct
+-- @owner: zhangrongzhen 
+-- 测试用例5：测试 SELECT DISTINCT 查询，成功
+SELECT DISTINCT two, string4, ten
+FROM onek
+ORDER BY two, string4, ten;
+-- 预期结果：
+--  two | string4 | ten 
+-- -----+---------+-----
+--    0 | AAAAxx  |   0
+--    0 | AAAAxx  |   2
+--    0 | AAAAxx  |   4
+--    0 | AAAAxx  |   6
+--    0 | AAAAxx  |   8
+--    0 | HHHHxx  |   0
+--    0 | HHHHxx  |   2
+--    0 | HHHHxx  |   4
+--    0 | HHHHxx  |   6
+--    0 | HHHHxx  |   8
+--    0 | OOOOxx  |   0
+--    0 | OOOOxx  |   2
+--    0 | OOOOxx  |   4
+--    0 | OOOOxx  |   6
+--    0 | OOOOxx  |   8
+--    0 | VVVVxx  |   0
+--    0 | VVVVxx  |   2
+--    0 | VVVVxx  |   4
+--    0 | VVVVxx  |   6
+--    0 | VVVVxx  |   8
+--    1 | AAAAxx  |   1
+--    1 | AAAAxx  |   3
+--    1 | AAAAxx  |   5
+--    1 | AAAAxx  |   7
+--    1 | AAAAxx  |   9
+--    1 | HHHHxx  |   1
+--    1 | HHHHxx  |   3
+--    1 | HHHHxx  |   5
+--    1 | HHHHxx  |   7
+--    1 | HHHHxx  |   9
+--    1 | OOOOxx  |   1
+--    1 | OOOOxx  |   3
+--    1 | OOOOxx  |   5
+--    1 | OOOOxx  |   7
+--    1 | OOOOxx  |   9
+--    1 | VVVVxx  |   1
+--    1 | VVVVxx  |   3
+--    1 | VVVVxx  |   5
+--    1 | VVVVxx  |   7
+--    1 | VVVVxx  |   9
+

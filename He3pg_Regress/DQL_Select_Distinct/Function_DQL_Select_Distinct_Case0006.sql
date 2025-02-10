@@ -1,0 +1,28 @@
+-- @testpoint: Regress, Function, DQL_Select_Distinct
+-- @owner: zhangrongzhen 
+-- 测试用例6：测试 SELECT DISTINCT 查询，成功
+SELECT DISTINCT p.age FROM person* p ORDER BY age DESC;
+-- 预期结果：
+--  age 
+-- -----
+--   98
+--   88
+--   78
+--   68
+--   60
+--   58
+--   50
+--   48
+--   40
+--   38
+--   34
+--   30
+--   28
+--   25
+--   24
+--   23
+--   20
+--   19
+--   18
+--    8
+
