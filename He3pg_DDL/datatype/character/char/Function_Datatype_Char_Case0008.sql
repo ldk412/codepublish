@@ -1,9 +1,5 @@
--- @owner: opentestcase035
--- @date: 2020-6-6
+-- @owner: fanfada
 -- @testpoint: 插入中文字符，超出字节设定长度，合理报错
--- @modifier: opentestcase001
--- @modify at: 2020-11-05
-
 DO $$
     DECLARE
       V_C char(1000);

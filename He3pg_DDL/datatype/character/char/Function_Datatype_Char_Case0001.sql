@@ -1,9 +1,5 @@
--- @owner: opentestcase035
--- @date: 2020-6-6
+-- @owner: fanfada
 -- @testpoint: 插入正常值(中、英文字符，数字)
--- @modifier: opentestcase001
--- @modify at: 2020-11-05
-
 
 DROP TABLE IF EXISTS test_char_01;
 CREATE TABLE test_char_01 (stringv char(20));

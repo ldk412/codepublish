@@ -1,9 +1,5 @@
--- @owner: opentestcase035
--- @date: 2020-6-6
+-- @owner: fanfada
 -- @testpoint: 插入拼接英文字符串超出设定长度，合理报错
--- @modifier: opentestcase001
--- @modify at: 2020-11-05
-
 DO $$
     DECLARE
         V_C VARCHAR(800) := '';

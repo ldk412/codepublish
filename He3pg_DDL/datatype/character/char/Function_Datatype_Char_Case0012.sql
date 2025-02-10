@@ -1,9 +1,5 @@
--- @owner: opentestcase035
--- @date: 2020-6-29
+-- @owner: fanfada
 -- @testpoint: 插入超出默认字节长度值，合理报错
--- @modifier: opentestcase001
--- @modify at: 2020-11-05
-
 
 drop table if exists test_char_12;
 create table test_char_12 (name char);

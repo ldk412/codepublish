@@ -1,9 +1,5 @@
--- @owner: opentestcase035
--- @date: 2020-6-6
+-- @owner: fanfada
 -- @testpoint: 插入正常值，超出字节长度设定，合理报错
--- @modifier: opentestcase001
--- @modify at: 2020-11-05
-
 DO $$
     DECLARE
         V_C text := '';

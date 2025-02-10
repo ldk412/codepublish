@@ -1,9 +1,5 @@
--- @owner: opentestcase035
--- @date: 2020-6-6
+-- @owner: fanfada
 -- @testpoint: 插入特殊字符
--- @modifier: opentestcase001
--- @modify at: 2020-11-05
-
 
 DROP TABLE IF EXISTS type_char13;
 CREATE TABLE type_char13 (stringv char(20));

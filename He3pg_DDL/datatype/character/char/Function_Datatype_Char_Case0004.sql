@@ -1,9 +1,5 @@
--- @owner: opentestcase035
--- @date: 2020-6-6
+-- @owner: fanfada
 -- @testpoint: 插入正常值，字节长度设为合理范围
--- @modifier: opentestcase001
--- @modify at: 2020-11-05
-
 
 DO $$
     DECLARE

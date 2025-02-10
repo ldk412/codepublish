@@ -1,9 +1,5 @@
--- @owner: opentestcase035
--- @date: 2020-6-6
+-- @owner: fanfada
 -- @testpoint: 插入截取函数及拼接英文字符串结合测试
--- @modifier: opentestcase001
--- @modify at: 2020-11-05
-
 DO $$
     DECLARE
         V_C VARCHAR(800) := '';
