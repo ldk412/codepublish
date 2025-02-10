@@ -8,7 +8,7 @@ public class OwnerFileCounter {
     private Map<String, Integer> ownerCountMap = new HashMap<>();
     private List<String> developerList = new ArrayList<>(
             Arrays.asList("fanfada", "jikang", "liangxiaohai", "guochongtao", "zhangshuai3", "yuchen", "huangwei", "lvweijie", "ruanxiaodong", "chenyingrui", "linruichao",
-                    "zhangwenlin", "wuxiaofeng", "xuhaixia", "zhangtao1", "chenxumei", "chaiziqi", "zhouwen", "lijing3", "jiamin", "zhongshikang",
+                    "zhangwenlin", "wuxiaofeng", "xuhaixia", "zhangtao", "chenxumei", "chaiziqi", "zhouwen", "lijing3", "jiamin", "zhongshikang",
                     "lidiankun", "sunhuiying", "zhangrongzhen", "liangjingwen"));
 
     {

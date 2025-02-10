@@ -3,7 +3,7 @@
 
 DO $$
     DECLARE
-      V_C nchar(8001);
+      V_C nchar(8001) := '';
     BEGIN
       DROP TABLE IF EXISTS test_nchar_06;
       CREATE TABLE test_nchar_06 (stringv nchar(8000));

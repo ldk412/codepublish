@@ -4,7 +4,7 @@
 
 DO $$
     DECLARE
-      V_C character(8001);
+      V_C character(8001) := '';
     BEGIN
       drop table if exists test_character_06;
       create table test_character_06 (name character(8000));
