@@ -1,11 +1,12 @@
 -- @testpoint: Regress, Function, Tablesample
--- @owner: zhangwenlin 
+-- @owner: zhangwenlin
+ROLLBACK;
 -- 开始事务，成功
 BEGIN;
 
--- 声明游标，成功
-DECLARE tablesample_cur CURSOR FOR
-  SELECT id FROM test_tablesample TABLESAMPLE SYSTEM (50) REPEATABLE (0);
+-- 声明游标，使用 SCROLL 选项，成功
+DECLARE tablesample_cur SCROLL CURSOR FOR
+    SELECT id FROM test_tablesample TABLESAMPLE SYSTEM (50) REPEATABLE (0);
 
 -- 从游标中获取数据，成功
 FETCH FIRST FROM tablesample_cur;
