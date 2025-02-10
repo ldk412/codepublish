@@ -11,6 +11,7 @@ BEGIN
   RAISE NOTICE '%', format('%I.%I', r[1], r[2]);
 END;
 $$;
+/
 -- Step2：解析带引号的标识符
 DO $$
 DECLARE r text[];
@@ -19,6 +20,7 @@ BEGIN
   RAISE NOTICE '%', format('%I.%I', r[1], r[2]);
 END;
 $$;
+/
 -- Step3：解析普通标识符
 SELECT parse_ident('foo.boo');
 -- Step4：解析非法格式的标识符（预期失败）
