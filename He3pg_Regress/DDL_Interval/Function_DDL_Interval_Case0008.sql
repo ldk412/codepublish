@@ -1,6 +1,7 @@
 -- @testpoint: Regress, Function, DDL_Interval
 -- @owner: zhangwenlin 
 -- 创建索引并测试查询优化，成功
+DROP TABLE IF EXISTS INTERVAL_TBL_OF;
 CREATE TEMP TABLE INTERVAL_TBL_OF (f1 interval);
 CREATE INDEX ON INTERVAL_TBL_OF USING btree (f1);
 SET enable_seqscan TO false;
