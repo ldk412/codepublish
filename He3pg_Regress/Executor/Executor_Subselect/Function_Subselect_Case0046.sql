@@ -2,18 +2,19 @@
 -- @owner: zhangwenlin
 
 -- 测试规则重写器的行为，成功
+DROP TABLE IF EXISTS parts;
 CREATE TEMP TABLE parts (
     partnum     text,
     cost        float8
 );
-
+DROP TABLE IF EXISTS shipped CASCADE ;
 CREATE TEMP TABLE shipped (
     ttype       char(2),
     ordnum      int4,
     partnum     text,
     value       float8
 );
-
+DROP VIEW IF EXISTS shipped_view;
 CREATE TEMP VIEW shipped_view AS
     SELECT * FROM shipped WHERE ttype = 'wt';
 
