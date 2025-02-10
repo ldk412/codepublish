@@ -1,5 +1,13 @@
 -- @testpoint: Regress, Function, Aggregates
--- @owner: zhangwenlin 
+-- @owner: zhangwenlin
+CREATE TABLE person (
+                        name 		text,
+                        age			int4,
+                        location 	point
+);
+CREATE TABLE student (
+                         gpa 		float8
+) INHERITS (person);
 -- 计算表 onek 中列 four 的总和，成功
 SELECT sum(four) AS sum_1500 FROM onek;
 

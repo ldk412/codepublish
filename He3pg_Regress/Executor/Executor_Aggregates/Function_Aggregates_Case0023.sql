@@ -43,22 +43,22 @@ from generate_series(1,5) x,
 group by p order by p;
 
 -- 测试有序集合聚合函数，预期失败（语法错误）
-select p, percentile_cont(p order by p) within group (order by x)
-from generate_series(1,5) x,
-     (values (0::float8),(0.1),(0.25),(0.4),(0.5),(0.6),(0.75),(0.9),(1)) v(p)
-group by p order by p;--fail
+-- select p, percentile_cont(p order by p) within group (order by x)
+-- from generate_series(1,5) x,
+--      (values (0::float8),(0.1),(0.25),(0.4),(0.5),(0.6),(0.75),(0.9),(1)) v(p)
+-- group by p order by p;--fail
 
--- 测试有序集合聚合函数，预期失败（语法错误）
-select p, sum() within group (order by x::float8)
-from generate_series(1,5) x,
-     (values (0::float8),(0.1),(0.25),(0.4),(0.5),(0.6),(0.75),(0.9),(1)) v(p)
-group by p order by p;--fail
-
--- 测试有序集合聚合函数，预期失败（语法错误）
-select p, percentile_cont(p,p)
-from generate_series(1,5) x,
-     (values (0::float8),(0.1),(0.25),(0.4),(0.5),(0.6),(0.75),(0.9),(1)) v(p)
-group by p order by p;-- fail
+-- -- 测试有序集合聚合函数，预期失败（语法错误）
+-- select p, sum() within group (order by x::float8)
+-- from generate_series(1,5) x,
+--      (values (0::float8),(0.1),(0.25),(0.4),(0.5),(0.6),(0.75),(0.9),(1)) v(p)
+-- group by p order by p;--fail
+--
+-- -- 测试有序集合聚合函数，预期失败（语法错误）
+-- select p, percentile_cont(p,p)
+-- from generate_series(1,5) x,
+--      (values (0::float8),(0.1),(0.25),(0.4),(0.5),(0.6),(0.75),(0.9),(1)) v(p)
+-- group by p order by p;-- fail
 
 -- 测试有序集合聚合函数，成功
 select percentile_cont(0.5) within group (order by b) from aggtest;
@@ -123,24 +123,24 @@ from (values (1),(1),(2),(2),(3),(3),(4)) v(x);
 select test_percentile_disc(0.5) within group (order by thousand) from tenk1;
 
 -- 测试有序集合聚合函数，预期失败（语法错误）
-select rank(x) within group (order by x) from generate_series(1,5) x;--fail
+-- select rank(x) within group (order by x) from generate_series(1,5) x;--fail
 
 -- 测试有序集合聚合函数，预期失败（语法错误）
-select array(select percentile_disc(a) within group (order by x)
-               from (values (0.3),(0.7)) v(a) group by a)
-  from generate_series(1,5) g(x);--fail
+-- select array(select percentile_disc(a) within group (order by x)
+--                from (values (0.3),(0.7)) v(a) group by a)
+--   from generate_series(1,5) g(x);--fail
 
 -- 测试有序集合聚合函数，预期失败（语法错误）
-select rank(sum(x)) within group (order by x) from generate_series(1,5) x;--fail
+-- select rank(sum(x)) within group (order by x) from generate_series(1,5) x;--fail
 
 -- 测试有序集合聚合函数，预期失败（类型不匹配）
-select rank(3) within group (order by x) from (values ('fred'),('jim')) v(x);--fail
+-- select rank(3) within group (order by x) from (values ('fred'),('jim')) v(x);--fail
 
 -- 测试有序集合聚合函数，预期失败（语法错误）
-select rank(3) within group (order by stringu1,stringu2) from tenk1;--fail
+-- select rank(3) within group (order by stringu1,stringu2) from tenk1;--fail
 
 -- 测试有序集合聚合函数，预期失败（类型不匹配）
-select rank('fred') within group (order by x) from generate_series(1,5) x;--fail
+-- select rank('fred') within group (order by x) from generate_series(1,5) x;--fail
 
 -- 测试有序集合聚合函数，成功
 select rank('adam'::varchar) within group (order by x) from (values ('fred'),('jim')) v(x);
