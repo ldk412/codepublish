@@ -1,5 +1,4 @@
--- @owner: opentestcase037
--- @date: 2020-07-31
+-- @owner: fanfada
 -- @testpoint:插入null值，null值插入成功；
 drop table if exists object_identifier_006;
 CREATE  TABLE object_identifier_006(

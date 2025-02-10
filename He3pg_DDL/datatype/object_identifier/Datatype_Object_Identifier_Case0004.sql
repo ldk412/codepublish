@@ -1,5 +1,4 @@
--- @owner: opentestcase037
--- @date: 2020-07-31
+-- @owner: fanfada
 -- @testpoint:数据类型转换至TINYINT\date,合理报错；
 drop table if exists object_identifier_004;
 CREATE  TABLE object_identifier_004(

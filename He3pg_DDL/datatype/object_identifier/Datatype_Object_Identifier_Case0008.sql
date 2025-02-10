@@ -1,5 +1,4 @@
--- @owner: opentestcase037
--- @date: 2020-07-31
+-- @owner: fanfada
 -- @testpoint:不规则数据插入；合理报错
 drop table if exists object_identifier_008;
 CREATE  TABLE object_identifier_008(
