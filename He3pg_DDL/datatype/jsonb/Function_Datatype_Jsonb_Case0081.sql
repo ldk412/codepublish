@@ -1,6 +1,6 @@
--- @owner: opentestcase002
--- @date: 2021/6/10
+
 -- @testpoint: json额外支持操作函数：json_object_agg（将名字/值对聚集成一个 JSON 对象，当入参不合理时，合理报错）
+-- @owner: yuchen
 
 --合理入参
 drop table if exists classes;

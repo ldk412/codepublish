@@ -1,6 +1,6 @@
--- @owner: opentestcase002
--- @date: 2021/6/11
+
 -- @testpoint: 行存表使用数据类型为json的列创建索引:不支持gist索引，合理报错
+-- @owner: yuchen
 
 --行存表：创建索引
 drop table if exists tab107;
@@ -15,6 +15,8 @@ drop index if exists index1071;
 drop index if exists index1072;
 drop index if exists index1073;
 drop index if exists index1074;
+
+--合理报错
 create index index1071 on tab107(message);
 create index index1072 on tab107 using gist(message);
 create index index1073 on tab107 using gin(message);
@@ -26,4 +28,3 @@ drop index if exists index1072;
 drop index if exists index1073;
 drop index if exists index1074;
 drop table if exists tab107 cascade;
-

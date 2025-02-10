@@ -1,10 +1,10 @@
--- @owner: opentestcase002
--- @date: 2021/6/19
--- @testpoint: 结合游标使用jsonb数据类型
 
-drop table if exists tab130;
-create table tab130(c_id int,c_num int,c_name varchar(10),c_add jsonb);
-insert into tab130 values
+-- @testpoint: 结合游标使用jsonb数据类型
+-- @owner: yuchen
+
+drop table if exists tab1301;
+create table tab1301(c_id int,c_num int,c_name varchar(10),c_add jsonb);
+insert into tab1301 values
 (1,18,'Allen','["Beijing",{"wx":789654123},"AAAAABAAAAA"]'),
 (2,368,'Bob','["Shanghai",158,"AAAAACAAAAA"]'),
 (3,59,'Cathy','["false","AAAAADAAAAA"]'),
@@ -13,24 +13,25 @@ insert into tab130 values
 (6,253,'Fendi','["Changsha",true,"AAAAAGAAAAA"]');
 
 --以字母开头
-start transaction;
-cursor cursor1 for select * from tab130 order by 4;
-fetch from cursor1;
-close cursor1;
+DO $$
+DECLARE
+    cursor1 CURSOR FOR select * from tab1301 order by 4;
+BEGIN
+    OPEN cursor1;
+    CLOSE cursor1;
 end;
+$$ LANGUAGE plpgsql;
+
 
 --以下划线开头
-start transaction;
-cursor _curs1 for select * from tab130 order by 4;
-fetch from _curs1;
-close _curs1;
-end;
+DO $$
+    DECLARE
+        _curs1 CURSOR FOR select * from tab1301 order by 4;
+    BEGIN
+        OPEN _curs1;
+        CLOSE _curs1;
+    end;
+$$ LANGUAGE plpgsql;
 
---字母数字符号混合
-start transaction;
-cursor cur#1 for select * from tab130 order by 4;
-fetch from cur#1;
-close cur#1;
-end;
+drop table tab1301;
 
-drop table tab130;

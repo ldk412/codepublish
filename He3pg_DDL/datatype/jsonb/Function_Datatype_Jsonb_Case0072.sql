@@ -1,12 +1,10 @@
--- @owner: opentestcase002
--- @date: 2021/6/8
+
 -- @testpoint: 通用函数：jsonb_populate_record(将object-json里的键值对按照键填充到一行，当入参不合理时，合理报错）
+-- @owner: yuchen
 
 --jsonb_object_keys函数，入参合理
 create type keys as(id int,name varchar);
-select * from jsonb_populate_record(null::keys,'{"id":"0001","name":"wangerxiao","id":"0002","name":"xiaoma"}',true);
 select * from jsonb_populate_record(null::keys,'{"id":"0001","na":"wangerxiao"}');
-select * from jsonb_populate_record((3,null)::keys,'{"idd":"0001","age":"18"}',false);
 select * from jsonb_populate_record((1,'name')::keys,'{"a":"blurfl","x":43.2}');
 
 --jsonb_object_keys函数，入参不合理

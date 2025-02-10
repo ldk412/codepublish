@@ -1,6 +1,6 @@
--- @owner: opentestcase002
--- @date: 2021/6/9
+
 -- @testpoint: json额外支持操作函数：json_build_array（从一个可变参数列表构造出一个JSON数组，当入参不合理时，合理报错）
+-- @owner: yuchen
 
 --合理入参
 select json_build_array('a',1,'b',1.2,'c',true,'d',null,'e',json '{"x": 3, "y": [1,2,3]}','');

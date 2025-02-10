@@ -1,6 +1,6 @@
--- @owner: opentestcase002
--- @date: 2021/6/18
+
 -- @testpoint: 对数据时jsonb的表进行DML操作
+-- @owner: yuchen
 
 drop table if exists tab128;
 create table tab128(id int,name varchar,message jsonb,number text);
@@ -14,13 +14,13 @@ select * from  tab128;
 --update
 update tab128 set number = 888888 where id = 012;
 select * from  tab128;
-update tab128 set number = 888888;
+update tab128 set number = 888888 where 1=1;
 select * from  tab128;
 
 --delete
 delete from tab128 where id < 10;
 select * from  tab128;
-delete from tab128;
+delete from tab128 where 1=1;
 select * from  tab128;
 --truncate
 insert into tab128 values(001,'Jane','{"age":18,"city":"xianyang"}',1596);
@@ -33,4 +33,3 @@ truncate table tab128;
 select * from  tab128;
 --删除表
 drop table if exists tab128;
-

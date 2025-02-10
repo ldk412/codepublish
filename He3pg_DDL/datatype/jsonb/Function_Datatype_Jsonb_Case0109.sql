@@ -1,6 +1,6 @@
--- @owner: opentestcase002
--- @date: 2021/6/15
+
 -- @testpoint: json类型的临时创建主键:不支持，合理报错
+-- @owner: yuchen
 
 --在本地临时表上建主键：不支持
 drop table if exists tab111 cascade;

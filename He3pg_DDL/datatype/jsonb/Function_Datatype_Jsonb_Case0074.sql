@@ -1,6 +1,6 @@
--- @owner: opentestcase002
--- @date: 2021/6/8
+
 -- @testpoint: 通用函数：json(b)_typeof（返回json的数据类型，当入参不合理时，合理报错）
+-- @owner: yuchen
 
 --jsonb_typeof函数，入参合理
 select value, jsonb_typeof(value)  from (values (jsonb '123.4'), (jsonb '"foo"'), (jsonb 'true'), (jsonb 'null'), (jsonb '[1, 2, 3]'), (jsonb '{"x":"foo", "y":123}'), (NULL::jsonb))  as data(value);

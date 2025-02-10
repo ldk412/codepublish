@@ -1,6 +1,6 @@
--- @owner: opentestcase002
--- @date: 2021/6/19
+
 -- @testpoint: 创建jsonb类型字段的表，并设置缺省值为"null"
+-- @owner: yuchen
 
 drop table if exists tab134;
 create table tab134

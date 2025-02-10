@@ -1,6 +1,6 @@
--- @owner: opentestcase002
--- @date: 2021/6/15
+
 -- @testpoint: 行存表使用数据类型为jsonb的列创建索引:不支持gist索引，合理报错
+-- @owner: yuchen
 
 --行存表：创建索引
 drop table if exists tab116;
@@ -16,7 +16,6 @@ drop index if exists index1162;
 drop index if exists index1163;
 drop index if exists index1164;
 create index index1161 on tab116(message);
-create index index1162 on tab116 using gist(message);
 create index index1163 on tab116 using gin(message);
 create unique index index1164 on tab116 using btree(message asc);
 

@@ -1,7 +1,6 @@
--- @owner: opentestcase002
--- @date: 2021/5/28
+
 -- @testpoint: jsonb格式校验：Num-jsonb（不符合格式合理报错）
--- @modified by opentestcase004 2023/03/13:格式校验结果发生变化，优化期望
+-- @owner: yuchen
 
 --符合格式
 --1.正负数

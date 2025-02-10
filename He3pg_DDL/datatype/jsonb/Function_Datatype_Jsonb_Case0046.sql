@@ -1,6 +1,6 @@
--- @owner: opentestcase002
--- @date: 2021/6/7
+
 -- @testpoint: 通用函数：json_each（扩展最外层的 JSON 对象成为一组键/值对，当入参不合理时，合理报错）
+-- @owner: yuchen
 
 --json_each函数，入参合理
 select json_each ('{"f1":[1,2,3],"f2":{"f3":1},"f4":null}');

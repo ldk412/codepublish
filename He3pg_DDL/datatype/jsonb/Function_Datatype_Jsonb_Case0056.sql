@@ -1,6 +1,6 @@
--- @owner: opentestcase002
--- @date: 2021/6/8
+
 -- @testpoint: 通用函数：json_populate_recordsetset(对array-json中的每一个object-json执行上一个函数的功能，当入参不合理时，合理报错）
+-- @owner: yuchen
 
 --json_populate_recordsetset函数，入参合理
 create type keys as(id int,name varchar);

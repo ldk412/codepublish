@@ -1,7 +1,6 @@
--- @owner: opentestcase002
--- @date: 2021/6/10
--- @testpoint: jsonb额外支持操作函数：jsonb_contains（判断A的顶层中是否包含B中的所有元素,同操作符 @>，当入参不合理时，合理报错）
 
+-- @testpoint: jsonb额外支持操作函数：jsonb_contains（判断A的顶层中是否包含B中的所有元素,同操作符 @>，当入参不合理时，合理报错）
+-- @owner: yuchen
 
 --合理入参：存在
 select jsonb_contains('"ffff"','"ffff"');

@@ -1,6 +1,6 @@
--- @owner: opentestcase002
--- @date: 2021/6/10
+
 -- @testpoint: jsonb额外支持操作函数：jsonb_hash(遍历json结构和数据，计算出来一个hash值),不合理入参，合理报错
+-- @owner: yuchen
 
 --合理入参
 select jsonb_hash('"abcdefg"');

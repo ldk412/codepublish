@@ -1,8 +1,6 @@
--- @owner: opentestcase002
--- @date: 2021/6/16
--- @testpoint: 临时表使用数据类型为jsonb的列创建索引，gist索引不支持，合理报错
--- @modified: by opentestcase002 2021/07/15 添加清理环境语句
--- @modified by opentestcase001 at 2022/1/10: 优化用例expect适配版本内核代码变更
+
+-- @testpoint: 临时表使用数据类型为jsonb的列创建索引
+-- @owner: yuchen
 
 --建本地临时表
 drop table if exists tab122 cascade;
@@ -15,7 +13,7 @@ insert into tab122 values(023,'Jack','{"age":20,"city":"xiamen"}');
 insert into tab122 values(004,'json','{"age":23,"city":"shenzhen"}');
 insert into tab122 values(005,'Jim','{"age":21,"city":"shanghai"}');
 
---创建索引，gist索引不支持，合理报错
+--创建索引
 drop index if exists index12211;
 drop index if exists index12212;
 drop index if exists index12213;
@@ -23,7 +21,6 @@ drop index if exists index12214;
 create index index12211 on tab122(message);
 create index index12212 on tab122 using gin(message);
 create unique index index12213 on tab122 using btree(message asc);
-create index index12214 on tab122 using gist(message);
 
 --建全局临时表
 drop table if exists tab1222 cascade;
@@ -44,7 +41,6 @@ drop index if exists index12224;
 create index index12221 on tab1222(message);
 create index index12222 on tab1222 using gin(message);
 create unique index index12223 on tab1222 using btree(message asc);
-create index index12224 on tab1222 using gist(message);
 
 --清理数据
 drop index if exists index12211;

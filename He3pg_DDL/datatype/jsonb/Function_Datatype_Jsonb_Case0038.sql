@@ -1,6 +1,6 @@
--- @owner: opentestcase002
--- @date: 2021/6/4
+
 -- @testpoint: Jsonb额外支持的操作符:>判断左边的jsonb是否大于右边的jsonb
+-- @owner: yuchen
 
 --同类型
 select '"str"'::jsonb > '"string"'::jsonb;

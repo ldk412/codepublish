@@ -1,14 +1,14 @@
--- @owner: opentestcase002
--- @date: 2021/6/15
--- @testpoint: 普通表使用数据类型为json的列创建主外键，不支持，合理报错
 
---创建普通列存表创建主键
+-- @testpoint: 普通表使用数据类型为json的列创建主外键，不支持，合理报错
+-- @owner: yuchen
+
+--创建普通列存表创建主键，合理报错
 drop table if exists tab1131;
 create table tab1131(id int,name varchar,message json primary key);
 drop table if exists tab1132;
 create table tab1132(id int,name varchar,message json, primary key(message));
 
---创建普通列存表创建外键
+--创建普通列存表创建外键，合理报错
 drop table if exists tab1133;
 drop table if exists tab1134;
 create table tab1133(a int primary key, b json,c integer);

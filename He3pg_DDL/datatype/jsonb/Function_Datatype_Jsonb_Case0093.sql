@@ -1,6 +1,6 @@
--- @owner: opentestcase002
--- @date: 2021/6/11
+
 -- @testpoint: jsonb额外支持操作函数：jsonb_ge(greater equal(>=)。大于等于。判断两个jsonb是不是左边大于等于右边,输入不合理，合理报错）
+-- @owner: yuchen
 -- 比较规则:object-jsonb > array-jsonb > bool-jsonb > num-jsonb > str-jsonb > null-jsonb
 
 --同类型

@@ -1,6 +1,6 @@
--- @owner: opentestcase002
--- @date: 2021/5/28
+
 -- @testpoint: openGauss可否正确判断JSON类型:数组（不符合规范的合理报错）
+-- @owner: yuchen
 
 --符合规范
 select '["www@13^", 1, {"name": "john"}, "2", []]'::JSON;

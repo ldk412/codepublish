@@ -1,6 +1,6 @@
--- @owner: opentestcase002
--- @date: 2021/6/11
+
 -- @testpoint: Jsonb高级特性：object_json类型大小比较：使用数据库默认排序规则，正数代表大于，负数代表小于，0表示相等
+-- @owner: yuchen
 
 -- = 相等
 select '"test@dd1.."'::jsonb = '"test@dd1.."'::jsonb;

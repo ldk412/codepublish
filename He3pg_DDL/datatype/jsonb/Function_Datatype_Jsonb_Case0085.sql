@@ -1,9 +1,8 @@
--- @owner: opentestcase002
--- @date: 2021/6/10
+
 -- @testpoint: jsonb额外支持操作函数：jsonb_exists（字符串text是否以key\elem\scalar的形式存在JSON的顶层，同操作符 ?，当入参不合理时，合理报错）
+-- @owner: yuchen
 
 --合理入参：存在
-select jsonb_exists('"188"',188);
 select jsonb_exists('{"a":1, "b":2}','b');
 select jsonb_exists('["abcdefg",1,{"db":"test"},null,"true",false]','true');
 select jsonb_exists('["abcdefg",138,{"db":"test"},null,"true",false]','abcdefg');
@@ -22,6 +21,7 @@ select jsonb_exists('{"db":{"test":"111"}}','{"db":"test"}');
 select jsonb_exists('["abcdefg",1,{"db":"test"},null,"true",false]','(select false ::text)');
 
 --不合理入参：报错
+select jsonb_exists('"188"',188);
 select jsonb_exists('{"a":1, "b":2}', (select '"b"'::jsonb));
 select jsonb_exists('["abcdefg",1,{"db":"test"},null,"true",false]', (select 'true'::jsonb));
 select jsonb_exists('["abcdefg",138,{"db":"test"},null,"true",false]', abcdefg);

@@ -1,6 +1,6 @@
--- @owner: opentestcase002
--- @date: 2021/6/15
+
 -- @testpoint: 行存表使用数据类型为jsonb的列创建主外键，合理报错
+-- @owner: yuchen
 
 --创建行存表创建主键
 drop table if exists tab1201;

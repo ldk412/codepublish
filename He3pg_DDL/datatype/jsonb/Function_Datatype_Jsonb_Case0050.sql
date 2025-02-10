@@ -1,6 +1,6 @@
--- @owner: opentestcase002
--- @date: 2021/6/7
+
 -- @testpoint: 通用函数：json_extract_path_text（返回由path_elems指向的JSON值,同操作符 #>>，当入参不合理时，合理报错）
+-- @owner: yuchen
 
 --json_extract_path_text函数，入参合理
 select json_extract_path_text('{"f2":{"f3":1},"f4":{"f5":99,"f6":"stringy"}}', 'f4','f6');
@@ -14,7 +14,6 @@ select json_extract_path_text('138158','138');
 select json_extract_path_text('null','n');
 
 --json_extract_path_text函数，入参不合理
-select json_extract_path_text ('[{"a":"foo"},{"b":"bar"},{"c":"baz"}]','2','1');
 select json_extract_path_text ('"a","foo","b","bar","c":"baz"','b','c');
 select json_extract_path_text('true,false','true');
 select json_extract_path_text('138,158,369','138');

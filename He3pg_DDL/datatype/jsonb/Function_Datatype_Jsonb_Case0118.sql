@@ -1,6 +1,6 @@
--- @owner: opentestcase002
--- @date: 2021/6/17
+
 -- @testpoint: 临时表（global）使用数据类型为jsonb的列创建主外键，合理报错
+-- @owner: yuchen
 
 --创建临时表创建主键
 drop table if exists tab1241;

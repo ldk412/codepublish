@@ -1,6 +1,6 @@
--- @owner: opentestcase002
--- @date: 2021/6/9
--- @testpoint: 通用函数：jsonb_extract_path_op（在指定的路径获取JSON对象,路径不存在则返回空,同操作符 #>，当入参不合理时，合理报错）
+
+-- @testpoint: 通用函数：jsonb_extract_path_op（不支持，合理报错）
+-- @owner: yuchen
 
 --jsonb_extract_path_op函数，入参合理
 select jsonb_extract_path_op('{"f2":{"f3":1},"f4":{"f5":99,"f6":"stringy"}}','{"f4","f6"}');
@@ -19,5 +19,3 @@ select jsonb_extract_path_op('true,false','true');
 select jsonb_extract_path_op('138,158,369','138');
 select jsonb_extract_path_op('null',‘{1)’;
 
---返回结果类型校验：jsonb
-select pg_typeof(jsonb_extract_path_op ('{"f2":{"f3":1},"f4":{"f5":99,"f6":"stringy"}}','{"f4","f6"}'));

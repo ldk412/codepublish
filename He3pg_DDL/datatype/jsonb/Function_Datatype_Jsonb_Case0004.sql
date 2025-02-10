@@ -1,6 +1,6 @@
--- @owner: opentestcase002
--- @date: 2021/5/28
+
 -- @testpoint: openGauss可否正确判断JSON类型:字面值（不符合规范的合理报错）
+-- @owner: yuchen
 
 --符合规范
 select 'true'::JSON;

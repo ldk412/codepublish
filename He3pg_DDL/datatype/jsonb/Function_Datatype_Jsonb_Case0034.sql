@@ -1,6 +1,6 @@
--- @owner: opentestcase002
--- @date: 2021/6/3
+
 -- @testpoint: Jsonb额外支持的操作符:<@左边的JSON的所有项是否存在于右边JSON的顶层，右侧不为jsonb，合理报错
+-- @owner: yuchen
 
 --当右侧不为jsonb
 select '"ffff"'::jsonb <@ '"ffff"'::json;

@@ -1,6 +1,6 @@
--- @owner: opentestcase002
--- @date: 2021/6/9
+
 -- @testpoint: 通用函数：jsonb_extract_path（返回由path_elems指向的JSON值,路径不存在则返回空同操作符 #>，当入参不合理时，合理报错）
+-- @owner: yuchen
 
 --jsonb_extract_path函数，入参合理
 select jsonb_extract_path('{"f2":{"f3":1},"f4":{"f5":99,"f6":"stringy"}}', 'f4','f6');

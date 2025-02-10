@@ -1,6 +1,6 @@
--- @owner: opentestcase002
--- @date: 2021/5/31
+
 -- @testpoint: jsonb格式校验：Object-jsonb（不符合格式合理报错）
+-- @owner: yuchen
 
 --符合规范
 select '{}'::jsonb;

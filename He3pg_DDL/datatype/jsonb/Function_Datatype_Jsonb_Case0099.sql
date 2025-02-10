@@ -1,6 +1,6 @@
--- @owner: opentestcase002
--- @date: 2021/6/11
+
 -- @testpoint: Jsonb高级特性：array-jsonb类型：1.长度长的 > 长度短的 2.长度相同则依次比较数组里的每个元素
+-- @owner: yuchen
 
 -- = 相等:长度不同
 select '["","","","a"]'::jsonb = '["a"]'::jsonb;

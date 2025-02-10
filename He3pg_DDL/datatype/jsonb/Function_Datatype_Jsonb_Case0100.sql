@@ -1,6 +1,6 @@
--- @owner: opentestcase002
--- @date: 2021/6/11
+
 -- @testpoint: Jsonb高级特性：object-jsonb类型:1.长度长的 > 长度短的2.长度相同则依次比较数组里的每个键值对，先比较键，再比较值
+-- @owner: yuchen
 
 -- = 相等:长度不同
 select '{"a":1, "b":"test", "a":2}'::jsonb = '{"a":2, "b":"test"}'::jsonb;

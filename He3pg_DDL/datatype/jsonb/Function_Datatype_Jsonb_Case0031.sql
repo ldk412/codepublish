@@ -1,6 +1,6 @@
--- @owner: opentestcase002
--- @date: 2021/6/2
+
 -- @testpoint: Jsonb额外支持的操作符:@> 当右侧不为jsonb类型,合理报错
+-- @owner: yuchen
 
 --当右侧不为jsonb
 select '"ffff"'::jsonb @> '"ffff"'::json;

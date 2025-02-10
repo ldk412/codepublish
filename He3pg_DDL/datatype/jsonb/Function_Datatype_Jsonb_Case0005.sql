@@ -1,13 +1,12 @@
--- @owner: opentestcase002
--- @date: 2021/5/28
+
 -- @testpoint: json格式校验：Null-json（不符合格式合理报错）
+-- @owner: yuchen
 
 --json格式校验：Null-json
 --符合格式
 --1.Null-json格式
 select 'null'::json;
 --2.空值
-select ''::json;
 select null::json;
 --3.字符串null
 select '"null"'::json;
@@ -17,3 +16,4 @@ select '""'::json;
 select 'NULL'::json;
 select ''null''::json;
 select '''null'''::json;
+select ''::json;

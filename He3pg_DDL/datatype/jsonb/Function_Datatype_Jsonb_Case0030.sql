@@ -1,6 +1,6 @@
--- @owner: opentestcase002
--- @date: 2021/6/2
+
 -- @testpoint: Jsonb额外支持的操作符:@>左边的JSON的顶层不包含右边JSON的顶层所有JSON项
+-- @owner: yuchen
 
 --1.左右两侧类型相同
 select '"ffff    "'::jsonb @> '"ffff"'::jsonb;

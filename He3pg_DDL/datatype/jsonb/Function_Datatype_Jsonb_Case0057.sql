@@ -1,6 +1,6 @@
--- @owner: opentestcase002
--- @date: 2021/6/8
+
 -- @testpoint: 通用函数：json_typeof（返回json的数据类型，当入参不合理时，合理报错）
+-- @owner: yuchen
 
 --json_typeof函数，入参合理
 select value, json_typeof(value)  from (values (json '123.4'), (json '"foo"'), (json 'true'), (json 'null'), (json '[1, 2, 3]'), (json '{"x":"foo", "y":123}'), (NULL::json))  as data(value);

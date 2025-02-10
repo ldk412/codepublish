@@ -1,6 +1,6 @@
--- @owner: opentestcase002
--- @date: 2021/6/11
+
 -- @testpoint: 行存表使用数据类型为jsonb的列创建索引:gist索引不支持，合理报错
+-- @owner: yuchen
 
 --行存表
 drop table if exists tab119;

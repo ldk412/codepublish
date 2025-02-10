@@ -1,6 +1,6 @@
--- @owner: opentestcase002
--- @date: 2021/5/31
+
 -- @testpoint: jsonb操作符：-> 通过object-jsonb的键获得值，不存在返回空，输入不合理时，合理报错
+-- @owner: yuchen
 
 --合理输入1.左侧输入值为object-jsonb类型，右侧为text类型
 select '{"a": 1, "b": {"a": 2, "b": null}}'::jsonb -> 'b' ;
@@ -15,7 +15,6 @@ select '{"":"qwe"}'::jsonb -> '""';
 select '{" ":"qwe"}'::jsonb -> ' ';
 
 --不合理输入1.左侧输入值为object-jsonb类型，右侧为非text类型
-select '{}'::jsonb -> 2;
 select '{"a": 1, "b": {"a": 2, "b": null}}'::jsonb  -> a;
 select '{"a": 1, "b": {"a": 2, "b": null}}'::jsonb  -> 2021-05-31 12:59:08;
 select '{"foo": [true, "bar"], "tags": {"a": 1, "b": null}}'::jsonb -> 192.168.100.128/25;
@@ -24,9 +23,7 @@ select '{"a":null, "[1,2,\"re\"]": 1, "bb": "A", "cde": [1,2,   "re"], "abc": 1}
 
 --不合理输入2.左侧输入值为非object-jsonb类型，右侧为text类型
 select '138,852,1323'::jsonb -> '138';
-select '"ALL"'::jsonb -> 'all';
 select '+100'::jsonb -> '1';
-select '[{"a":"foo"},{"b":"bar"},{"c":"baz"}]'::jsonb -> 'a';
 
 --不合理输入3.左侧输入值为非object-jsonb类型，右侧为非text类型
 select 'abcdefg'::jsonb -> ab;

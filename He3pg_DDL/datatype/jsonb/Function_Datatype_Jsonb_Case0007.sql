@@ -1,6 +1,6 @@
--- @owner: opentestcase002
--- @date: 2021/5/28
+
 -- @testpoint: json格式校验：Num-json（不符合格式合理报错）
+-- @owner: yuchen
 
 --符合格式
 --1.正负数

@@ -1,6 +1,6 @@
--- @owner: opentestcase002
--- @date: 2021/6/2
+
 -- @testpoint: json操作符：#>> 获取在指定路径的JSON对象，路径不存在则返回空，输入不合理时，合理报错
+-- @owner: yuchen
 
 --合理输入1.左侧输入值为object-json类型，右侧为text[]类型
 select '{"a": {"b":{"c":{"a":"b"}}}}'::json #>> (select '{a,b}'::text[]);

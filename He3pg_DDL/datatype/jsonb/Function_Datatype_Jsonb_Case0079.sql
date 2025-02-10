@@ -1,6 +1,6 @@
--- @owner: opentestcase002
--- @date: 2021/6/9
+
 -- @testpoint: json额外支持操作函数：json_object（从一个文本数组构造一个 JSON 对象，当入参不合理时，合理报错）
+-- @owner: yuchen
 
 --合理入参
 select json_object('{a,1,b,2,3,NULL,"d e f","a b c"}');

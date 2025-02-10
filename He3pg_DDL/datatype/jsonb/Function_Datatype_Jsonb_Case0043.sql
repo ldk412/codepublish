@@ -1,6 +1,6 @@
--- @owner: opentestcase002
--- @date: 2021/6/7
+
 -- @testpoint: 通用函数：json(b)_array_elements（将array_json顶层的每一项拆成一行，当入参不合理时，合理报错）
+-- @owner: yuchen
 
 --json_array_elements函数，入参合理
 select json_array_elements('[1,true,[1,[2,3]],null,"test"]');
@@ -14,5 +14,5 @@ select json_array_elements('false,138,852,1323');
 select json_array_elements('null');
 select json_array_elements('{"a":1,"b":2,"c":3}');
 
---返回结果类型检验：Setof json(b)
+--返回结果类型检验：Setof json
 select pg_typeof(json_array_elements('[1,true,[1,[2,3]],null,"test"]'));

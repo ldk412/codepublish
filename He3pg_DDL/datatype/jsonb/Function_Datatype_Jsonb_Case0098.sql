@@ -1,6 +1,6 @@
--- @owner: opentestcase002
--- @date: 2021/6/11
+
 -- @testpoint: Jsonb高级特性：bool-jsonb类型：true > false
+-- @owner: yuchen
 
 -- = 相等
 select 'true'::jsonb = 'true'::jsonb;
@@ -31,4 +31,3 @@ select 'false'::jsonb >= 'false'::jsonb;
 select 'true'::jsonb <= 'true'::jsonb;
 select 'false'::jsonb <= 'true'::jsonb;
 select 'false'::jsonb <= 'false'::jsonb;
-

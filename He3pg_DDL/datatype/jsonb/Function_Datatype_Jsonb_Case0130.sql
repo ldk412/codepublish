@@ -1,6 +1,6 @@
--- @owner: opentestcase002
--- @date: 2021/6/19
+
 -- @testpoint: 表与聚合函数,入参类型不符合，合理报错
+-- @owner: yuchen
 
 drop table if exists tab136;
 create table tab136 (id int,name char(20),class char(10),course char(20),score jsonb);
@@ -12,6 +12,13 @@ insert into tab136 values(3,'小黄',2,'数学','[88]');
 insert into tab136 values(5,'小紫',1,'数学','[57]');
 insert into tab136 values(7,'小白',1,'数学','[100]');
 
+--成功
+--count（）
+select count(*) from tab136;
+--array_agg(expression)
+select array_agg(score) from tab136 ;
+
+--合理报错
 --sum(expression)
 select sum(score)fromtab136whereclass=2andcourse='数学';
 --max(expression)
@@ -22,10 +29,6 @@ select min(score)fromtab136whereclass=2andcourse='数学';
 select avg(score)fromtab136whereclass=1andcourse='数学';
 --string_agg(expression, delimiter)
 select string_agg(score,';') from tab136;
---count（）
-select count(*) from tab136;
---array_agg(expression)
-select array_agg(score) from tab136 ;
 --bit_length(string)
 select char_length(score) from tab136 ;
 drop table if exists tab136;

@@ -1,6 +1,6 @@
--- @owner: opentestcase002
--- @date: 2021/6/8
+
 -- @testpoint: 通用函数：json_object_keys(获取object-json对应键的值,等效于->>操作符，当入参不合理时，合理报错）
+-- @owner: yuchen
 
 --json_object_keys函数，入参合理
 select json_object_keys ('{"f2":{"f3":1},"f4":{"f5":99,"f6":"stringy"}}');

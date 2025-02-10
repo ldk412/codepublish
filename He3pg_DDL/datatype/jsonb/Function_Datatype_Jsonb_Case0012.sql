@@ -1,6 +1,6 @@
--- @owner: opentestcase002
--- @date: 2021/5/28
+
 -- @testpoint: jsonb格式校验：Str-jsonb（不符合格式合理报错）
+-- @owner: yuchen
 
 --符合规范(使用反斜杠转义后，数据库显示包含反斜杠)
 select '"abcdefg"'::jsonb;

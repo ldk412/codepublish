@@ -1,6 +1,6 @@
--- @owner: opentestcase002
--- @date: 2021/5/31
+
 -- @testpoint: json格式校验：Object-json（不符合格式合理报错）
+-- @owner: yuchen
 
 --符合规范
 select '{}'::json;

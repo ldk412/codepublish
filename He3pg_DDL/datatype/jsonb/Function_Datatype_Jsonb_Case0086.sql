@@ -1,7 +1,7 @@
--- @owner: opentestcase002
--- @date: 2021/6/10
+
 -- @testpoint: jsonb额外支持操作函数：jsonb_exists_all（同操作符 ?&，当入参不合理时，合理报错）
---字符串数组text[]里面，是否所有的元素，都在JSON的顶层以key\elem\scalar的形式存在，
+-- @owner: yuchen
+
 
 --合理入参：存在
 select jsonb_exists_all('"str"',array['str']);

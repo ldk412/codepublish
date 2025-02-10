@@ -1,6 +1,6 @@
--- @owner: opentestcase002
--- @date: 2021/6/19
+
 -- @testpoint: 序列与包含jsonb类型的表
+-- @owner: yuchen
 
 drop table if exists tab1321;
 drop sequence if exists seq1 cascade;

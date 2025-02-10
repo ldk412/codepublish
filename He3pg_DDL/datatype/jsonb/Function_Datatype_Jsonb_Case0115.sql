@@ -1,4 +1,5 @@
--- @testpoint: 分区表使用数据类型为jsonb的列创建索引，部分测试点合理报错
+-- @testpoint: 分区表使用数据类型为jsonb的列创建索引，不支持，合理报错
+-- @owner: yuchen
 
 --step1: 创建分区表; expect:成功
 drop table if exists tab121;
@@ -11,15 +12,9 @@ col_5 jsonb,
 col_6 nchar(30),
 col_7 float
 )
-partition by range (col_4)
-interval ('1 month')
-(
-	partition tab121_p1 values less than ('2020-03-01'),
-	partition tab121_p2 values less than ('2020-04-01'),
-	partition tab121_p3 values less than ('2020-05-01')
-);
+partition by range (col_4);
 
---step2:分区表local索引;expect:成功
+--step2:分区表local索引;expect:合理报错
 drop index if exists index1211;
 create index index1211 on tab121(col_2) local;
 create unique index index1212 on tab121 using btree(col_5 asc)local;

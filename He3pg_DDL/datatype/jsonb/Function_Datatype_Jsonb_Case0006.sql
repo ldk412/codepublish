@@ -1,13 +1,12 @@
--- @owner: opentestcase002
--- @date: 2021/5/28
+
 -- @testpoint: jsonb格式校验：Null-jsonb（不符合格式合理报错）
+-- @owner: yuchen
 
 --jsonb格式校验：Null-jsonb
 --符合格式
 --1.Null-jsonb格式
 select 'null'::jsonb;
 --2.空值
-select ''::jsonb;
 select null::jsonb;
 --3.字符串null
 select '"null"'::jsonb;
@@ -17,3 +16,4 @@ select '""'::jsonb;
 select 'NULL'::jsonb;
 select ''null''::jsonb;
 select '''null'''::jsonb;
+select ''::jsonb;

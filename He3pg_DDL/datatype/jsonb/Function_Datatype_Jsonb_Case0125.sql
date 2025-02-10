@@ -1,11 +1,11 @@
--- @owner: opentestcase002
--- @date: 2021/6/19
+
 -- @testpoint: 结合触发器使用jsonb数据类型
+-- @owner: yuchen
 
 drop table if exists tab1311;
 drop table if exists tab1312;
-create  table tab1311(id int,name jsonb,sal number);
-create  table tab1312(id int,name jsonb,sal number);
+create  table tab1311(id int,name jsonb,sal numeric);
+create  table tab1312(id int,name jsonb,sal numeric);
 --创建触发器函数
 create or replace function tri_insert_func() returns trigger as
            $$

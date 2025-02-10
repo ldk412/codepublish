@@ -1,6 +1,6 @@
--- @owner: opentestcase002
--- @date: 2021/6/19
+
 -- @testpoint: JSON函数和jsonb
+-- @owner: yuchen
 
 --array_to_json:返回JSON类型的数组
 select array_to_json('{{1,5},{99,100}}'::jsonb[]);

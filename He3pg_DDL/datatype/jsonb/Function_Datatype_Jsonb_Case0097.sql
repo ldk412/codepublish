@@ -1,6 +1,6 @@
--- @owner: opentestcase002
--- @date: 2021/6/11
+
 -- @testpoint: Jsonb高级特性：num-jsonb类型大小比较：数值比较
+-- @owner: yuchen
 
 -- = 相等
 select '123.0'::jsonb = '123'::jsonb;

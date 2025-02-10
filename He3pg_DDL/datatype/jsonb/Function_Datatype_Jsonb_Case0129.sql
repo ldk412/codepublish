@@ -1,6 +1,6 @@
--- @owner: opentestcase002
--- @date: 2021/6/19
+
 -- @testpoint: 表与自定义函数
+-- @owner: yuchen
 
 drop table if exists tab135;
 create table tab135(a jsonb);
@@ -13,6 +13,6 @@ begin
 end;
 $$ language plpgsql;
 /
-call fun_for_return_query();
+select fun_for_return_query();
 drop function if exists fun_for_return_query();
 drop table if exists tab135 cascade;
