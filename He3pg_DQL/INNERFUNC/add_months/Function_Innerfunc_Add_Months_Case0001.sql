@@ -1,0 +1,7 @@
+-- @owner: yuchen
+-- @testpoint: 1.测试add_months的输入参数格式类型
+
+select ADD_MONTHS('20180228',null) FROM pg_stat_activity;
+select ADD_MONTHS('2018-02-28',1) FROM pg_stat_activity;
+select ADD_MONTHS('2018-02-28',-1) FROM pg_stat_activity;
+select ADD_MONTHS('2018-02-28',-1) FROM pg_stat_activity;
