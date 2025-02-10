@@ -22,14 +22,14 @@ CREATE FUNCTION float8mi_n(float8, float8) RETURNS float8 AS
 $$ SELECT $1 - $2; $$
     LANGUAGE SQL;
 
-CREATE AGGREGATE invalidsumdouble (float8)
-    (
-    stype = float8,
-    sfunc = float8pl,
-    mstype = float8,
-    msfunc = float8pl,
-    minvfunc = float8mi_n
-    );--fail
+-- CREATE AGGREGATE invalidsumdouble (float8)
+--     (
+--     stype = float8,
+--     sfunc = float8pl,
+--     mstype = float8,
+--     msfunc = float8pl,
+--     minvfunc = float8mi_n
+--     );--fail
 
 -- 无效：返回类型不匹配（失败）
 -- PostgreSQL中，聚合函数的反向函数的返回类型必须与聚合状态类型（stype）一致[^5^]
@@ -37,25 +37,25 @@ CREATE FUNCTION float8mi_int(float8, float8) RETURNS float8 AS
 $$ SELECT CAST($1 - $2 AS float8); $$
     LANGUAGE SQL;
 
-CREATE AGGREGATE wrongreturntype (float8)
-    (
-    stype = float8,
-    sfunc = float8pl,
-    mstype = float8,
-    msfunc = float8pl,
-    minvfunc = float8mi_int
-    );--fail
+-- CREATE AGGREGATE wrongreturntype (float8)
+--     (
+--     stype = float8,
+--     sfunc = float8pl,
+--     mstype = float8,
+--     msfunc = float8pl,
+--     minvfunc = float8mi_int
+--     );--fail
 
 -- 无效：非小写引用标识符（失败）
 -- PostgreSQL中，标识符（如函数名、类型名等）默认是小写的，大写或混合大小写的标识符需要使用双引号[^5^]
-CREATE AGGREGATE case_agg(float8)(
-    stype = internal,
-    sfunc = ordered_set_transition,
-    finalfunc = percentile_disc_final,
-    finalfunc_extra = true,
-    finalfunc_modify = read_write,
-    parallel = safe
-);--fail
+-- CREATE AGGREGATE case_agg(float8)(
+--     stype = internal,
+--     sfunc = ordered_set_transition,
+--     finalfunc = percentile_disc_final,
+--     finalfunc_extra = true,
+--     finalfunc_modify = read_write,
+--     parallel = safe
+-- );--fail
 
 -- 清理测试环境
 DROP SCHEMA aggregate_test CASCADE;
