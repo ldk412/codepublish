@@ -1,4 +1,4 @@
--- @testpoint: Regress, Function, Procedure_Select_having, 使用 HAVING 过滤分组结果（count(*) = 1）
+-- @testpoint: Regress, Function, DQL_Select_having, HAVING 等价于 WHERE 的情况
 -- @owner: sunhuiying 
 --step1：创建表并插入测试数据；expect：成功
 DROP TABLE IF EXISTS test_having;
@@ -15,13 +15,13 @@ INSERT INTO test_having VALUES (7, 4, 'cccc', 'h');
 INSERT INTO test_having VALUES (8, 4, 'CCCC', 'I');
 INSERT INTO test_having VALUES (9, 4, 'CCCC', 'j');
 
---step2：使用 HAVING 过滤分组结果（count(*) = 1）；expect：成功
+--step3：HAVING 等价于 WHERE 的情况；expect：成功
 SELECT b, c FROM test_having
-	GROUP BY b, c HAVING count(*) = 1 ORDER BY b, c;
+	GROUP BY b, c HAVING b = 3 ORDER BY b, c;
 -- expect：
 -- b |    c     
 -- ---+----------
--- 1 | XXXX    
+-- 3 | BBBB    
 -- 3 | bbbb    
 -- (2 rows)
 

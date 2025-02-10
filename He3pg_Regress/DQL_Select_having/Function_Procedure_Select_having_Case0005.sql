@@ -1,4 +1,4 @@
--- @testpoint: Regress, Function, Procedure_Select_having, 使用 HAVING 过滤分组结果（count(*) > 2 OR min(a) = max(a)）
+-- @testpoint: Regress, Function, DQL_Select_having, 使用 HAVING 过滤分组结果（count(*) > 2 OR min(a) = max(a)）
 -- @owner: sunhuiying 
 --step1：创建表并插入测试数据；expect：成功
 DROP TABLE IF EXISTS test_having;

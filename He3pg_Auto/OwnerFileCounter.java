@@ -64,7 +64,9 @@ public class OwnerFileCounter {
             if (developerList.contains(entry.getKey())) {
                 res.add(entry.getValue());
             }
-            System.out.printf("Owner: %-20s -> %-5d files\n", entry.getKey(), entry.getValue());
+            if(!entry.getKey().equals("zhouwen")){
+                System.out.printf("Owner: %-20s -> %-5d files\n", entry.getKey(), entry.getValue());
+            }
         }
         LocalDateTime now = LocalDateTime.now();
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");

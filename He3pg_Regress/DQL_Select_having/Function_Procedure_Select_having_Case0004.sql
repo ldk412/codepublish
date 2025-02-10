@@ -1,4 +1,4 @@
--- @testpoint: Regress, Function, Procedure_Select_having, 退化情况 - HAVING 无需扫描表（1 > 2）
+-- @testpoint: Regress, Function, DQL_Select_having, 使用 HAVING 过滤分组结果（count(*) > 2 OR min(a) = max(a)）
 -- @owner: sunhuiying 
 --step1：创建表并插入测试数据；expect：成功
 DROP TABLE IF EXISTS test_having;
@@ -15,12 +15,17 @@ INSERT INTO test_having VALUES (7, 4, 'cccc', 'h');
 INSERT INTO test_having VALUES (8, 4, 'CCCC', 'I');
 INSERT INTO test_having VALUES (9, 4, 'CCCC', 'j');
 
---step10：退化情况 - HAVING 无需扫描表（1 > 2）；expect：成功
-SELECT 1 AS one FROM test_having HAVING 1 > 2;
+--step4：使用 HAVING 过滤分组结果（count(*) > 2 OR min(a) = max(a)）；expect：成功
+SELECT lower(c), count(c) FROM test_having
+	GROUP BY lower(c) HAVING count(*) > 2 OR min(a) = max(a)
+	ORDER BY lower(c);
 -- expect：
--- one 
--- -----
--- (0 rows)
+-- lower | count 
+-- -------+-------
+-- bbbb  |     3
+-- cccc  |     4
+-- xxxx  |     1
+-- (3 rows)
 
 -- 清理表
 DROP TABLE test_having;

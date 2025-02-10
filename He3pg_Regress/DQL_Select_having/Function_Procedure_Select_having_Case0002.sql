@@ -1,4 +1,4 @@
--- @testpoint: Regress, Function, Procedure_Select_having, 错误用例 - 未分组列引用（HAVING a > 1）
+-- @testpoint: Regress, Function, DQL_Select_having, 使用 HAVING 过滤分组结果（count(*) = 1）
 -- @owner: sunhuiying 
 --step1：创建表并插入测试数据；expect：成功
 DROP TABLE IF EXISTS test_having;
@@ -15,10 +15,15 @@ INSERT INTO test_having VALUES (7, 4, 'cccc', 'h');
 INSERT INTO test_having VALUES (8, 4, 'CCCC', 'I');
 INSERT INTO test_having VALUES (9, 4, 'CCCC', 'j');
 
---step9：错误用例 - 未分组列引用（HAVING a > 1）；expect：失败
-SELECT 1 AS one FROM test_having HAVING a > 1;
--- expect：报错
--- ERROR:  column "test_having.a" must appear in the GROUP BY clause or be used in an aggregate function
+--step2：使用 HAVING 过滤分组结果（count(*) = 1）；expect：成功
+SELECT b, c FROM test_having
+	GROUP BY b, c HAVING count(*) = 1 ORDER BY b, c;
+-- expect：
+-- b |    c     
+-- ---+----------
+-- 1 | XXXX    
+-- 3 | bbbb    
+-- (2 rows)
 
 -- 清理表
 DROP TABLE test_having;

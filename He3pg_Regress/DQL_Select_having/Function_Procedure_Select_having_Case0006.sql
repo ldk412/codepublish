@@ -1,4 +1,4 @@
--- @testpoint: Regress, Function, Procedure_Select_having, HAVING 等价于 WHERE 的情况
+-- @testpoint: Regress, Function, DQL_Select_having, HAVING 无 GROUP BY（min(a) = max(a)）
 -- @owner: sunhuiying 
 --step1：创建表并插入测试数据；expect：成功
 DROP TABLE IF EXISTS test_having;
@@ -15,15 +15,12 @@ INSERT INTO test_having VALUES (7, 4, 'cccc', 'h');
 INSERT INTO test_having VALUES (8, 4, 'CCCC', 'I');
 INSERT INTO test_having VALUES (9, 4, 'CCCC', 'j');
 
---step3：HAVING 等价于 WHERE 的情况；expect：成功
-SELECT b, c FROM test_having
-	GROUP BY b, c HAVING b = 3 ORDER BY b, c;
+--step6：HAVING 无 GROUP BY（min(a) = max(a)）；expect：成功
+SELECT min(a), max(a) FROM test_having HAVING min(a) = max(a);
 -- expect：
--- b |    c     
--- ---+----------
--- 3 | BBBB    
--- 3 | bbbb    
--- (2 rows)
+-- min | max 
+-- -----+-----
+-- (0 rows)
 
 -- 清理表
 DROP TABLE test_having;

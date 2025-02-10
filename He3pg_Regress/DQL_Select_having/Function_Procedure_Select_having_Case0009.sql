@@ -1,4 +1,4 @@
--- @testpoint: Regress, Function, Procedure_Select_having, HAVING 无 GROUP BY（min(a) < max(a)）
+-- @testpoint: Regress, Function, DQL_Select_having, 错误用例 - 未分组列引用（HAVING a > 1）
 -- @owner: sunhuiying 
 --step1：创建表并插入测试数据；expect：成功
 DROP TABLE IF EXISTS test_having;
@@ -15,13 +15,10 @@ INSERT INTO test_having VALUES (7, 4, 'cccc', 'h');
 INSERT INTO test_having VALUES (8, 4, 'CCCC', 'I');
 INSERT INTO test_having VALUES (9, 4, 'CCCC', 'j');
 
---step7：HAVING 无 GROUP BY（min(a) < max(a)）；expect：成功
-SELECT min(a), max(a) FROM test_having HAVING min(a) < max(a);
--- expect：
--- min | max 
--- -----+-----
---   0 |   9
--- (1 row)
+--step9：错误用例 - 未分组列引用（HAVING a > 1）；expect：失败
+SELECT 1 AS one FROM test_having HAVING a > 1;
+-- expect：报错
+-- ERROR:  column "test_having.a" must appear in the GROUP BY clause or be used in an aggregate function
 
 -- 清理表
 DROP TABLE test_having;

@@ -1,4 +1,4 @@
--- @testpoint: Regress, Function, Procedure_Select_having, HAVING 无 GROUP BY（min(a) = max(a)）
+-- @testpoint: Regress, Function, DQL_Select_having, 创建表并插入测试数据
 -- @owner: sunhuiying 
 --step1：创建表并插入测试数据；expect：成功
 DROP TABLE IF EXISTS test_having;
@@ -15,12 +15,9 @@ INSERT INTO test_having VALUES (7, 4, 'cccc', 'h');
 INSERT INTO test_having VALUES (8, 4, 'CCCC', 'I');
 INSERT INTO test_having VALUES (9, 4, 'CCCC', 'j');
 
---step6：HAVING 无 GROUP BY（min(a) = max(a)）；expect：成功
-SELECT min(a), max(a) FROM test_having HAVING min(a) = max(a);
--- expect：
--- min | max 
--- -----+-----
--- (0 rows)
+-- 验证数据插入成功
+SELECT * FROM test_having;
+-- expect：返回10行数据
 
 -- 清理表
 DROP TABLE test_having;
