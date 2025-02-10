@@ -1,0 +1,9 @@
+-- @testpoint: Regress, Function, DDL_numeric_big
+-- @owner:jiamin
+-- 测试整数次幂计算(底数大于1)，成功
+WITH t(b, p, bc_result) AS (VALUES
+(37.821637, -20, .000000000000000000000000000009247064512095633),
+(37.821637, -19, .0000000000000000000000000002518436817750859),
+(37.821637, 20, 35876200451584291931921101974730.6901038166532866))
+SELECT b, p, bc_result, b^p AS power, b^p - bc_result AS diff FROM t;
+

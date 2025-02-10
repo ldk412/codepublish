@@ -3,6 +3,8 @@ import java.nio.file.*;
 import java.util.*;
 import java.util.regex.*;
 import java.util.stream.Collectors;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 public class OwnerFileCounter {
     private Map<String, Integer> ownerCountMap = new HashMap<>();
@@ -64,7 +66,10 @@ public class OwnerFileCounter {
             }
             System.out.printf("Owner: %-20s -> %-5d files\n", entry.getKey(), entry.getValue());
         }
-        System.out.println("Modified counts: " + res.stream().mapToInt(Integer::intValue).sum());
+        LocalDateTime now = LocalDateTime.now();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+        String formattedDateTime = now.format(formatter);
+        System.out.println("Modified counts: " + res.stream().mapToInt(Integer::intValue).sum() + ", statistical time: " + formattedDateTime);
     }
 
     public static void main(String[] args) {

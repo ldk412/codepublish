@@ -1,0 +1,22 @@
+-- @testpoint: Regress, Function, Procedure_Publication
+-- @owner: huangwei
+-- 测试视图和表的 publication
+-- 预期结果：失败
+-- CREATE PUBLICATION testpub_fortbl FOR TABLE testpub_view;
+-- ERROR:  "testpub_view" is not a table
+-- DETAIL:  Only tables can be added to publications.
+CREATE PUBLICATION testpub_fortbl FOR TABLE testpub_tbl1, pub_test.testpub_nopk;
+-- 预期结果：失败
+-- ALTER PUBLICATION testpub_fortbl ADD TABLE testpub_tbl1;
+-- ERROR:  relation "testpub_tbl1" is already member of publication "testpub_fortbl"
+-- 预期结果：失败
+-- CREATE PUBLICATION testpub_fortbl FOR TABLE testpub_tbl1;
+-- ERROR:  publication "testpub_fortbl" already exists
+--\dRp+ testpub_fortbl
+--                           Publication testpub_fortbl
+--          Owner           | All tables | Inserts | Updates | Deletes | Truncates 
+-- --------------------------+------------+---------+---------+---------+-----------
+--  regress_publication_user | f          | t       | t       | t       | t
+-- Tables:
+--     "pub_test.testpub_nopk"
+--     "public.testpub_tbl1"
