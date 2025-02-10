@@ -1,0 +1,8 @@
+-- @owner: fanfada
+-- @testpoint: path类型，使用[(x1,y1),...,(xn,yn)]方式插入较大坐标值
+
+drop table if exists test_path04;
+create table test_path04 (name path);
+insert into test_path04 values (path '[(99999999999999999999999999999,99999999999999999999999999999999),(99999999999999999999999999999,99999999999999999999999999999999),(99999999999999999999999999999,99999999999999999999999999999999)]');
+select * from test_path04;
+drop table test_path04;

@@ -56,15 +56,13 @@ public class OwnerFileCounter {
     }
 
     public void printOwnerStatistics() {
-        Integer count = 0;
         List<Integer> res = new ArrayList<>();
         System.out.println("Owner Statistics:");
         for (Map.Entry<String, Integer> entry : ownerCountMap.entrySet()) {
             if (developerList.contains(entry.getKey())) {
-                count += entry.getValue();
+                res.add(entry.getValue());
             }
             System.out.printf("Owner: %-20s -> %-5d files\n", entry.getKey(), entry.getValue());
-            res.add(entry.getValue());
         }
         System.out.println("Modified counts: " + res.stream().mapToInt(Integer::intValue).sum());
     }
