@@ -1,5 +1,4 @@
--- @owner: opentestcase037
--- @date: 2020-07-31
+-- @owner: fanfada
 -- @testpoint:正常临时表（列存表）及数据插入；
 drop table if exists object_identifier_013;
 CREATE TEMPORARY TABLE object_identifier_013(

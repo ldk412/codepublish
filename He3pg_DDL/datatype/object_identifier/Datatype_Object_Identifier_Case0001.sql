@@ -1,5 +1,4 @@
--- @owner: opentestcase037
--- @date: 2020-07-31
+-- @owner: fanfada
 -- @testpoint:数据表建立及查询；
 drop table if exists object_identifier_001;
 CREATE  TABLE object_identifier_001(

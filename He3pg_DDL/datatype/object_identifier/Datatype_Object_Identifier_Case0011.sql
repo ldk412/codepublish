@@ -1,5 +1,4 @@
--- @owner: opentestcase037
--- @date: 2020-07-31
+-- @owner: fanfada
 -- @testpoint:正常建行存表（分区表）及数据插入
 drop table if exists object_identifier_011;
 create table object_identifier_011
