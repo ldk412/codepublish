@@ -1,5 +1,5 @@
 -- @testpoint: Regress, Function, DDL_Horology
--- @owner: chaiziqi
+-- @owner: zhangwenlin
 
 -- 测试用例 10：测试时间与时间间隔的时区运算
 -- 用例描述：测试时间与时间间隔的时区运算。

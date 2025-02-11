@@ -1,5 +1,5 @@
 -- @testpoint: Regress, Function, DDL_Horology
--- @owner: chaiziqi
+-- @owner: zhangwenlin
 
 -- 测试用例 6：测试时间戳的特殊值
 -- 用例描述：测试时间戳的特殊值，如“today”、“yesterday”、“tomorrow”。

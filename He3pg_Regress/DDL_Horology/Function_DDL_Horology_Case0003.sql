@@ -1,5 +1,5 @@
 -- @testpoint: Regress, Function, DDL_Horology
--- @owner: chaiziqi
+-- @owner: zhangwenlin
 
 -- 测试用例 3：测试 Julian 日期格式
 -- 用例描述：测试 Julian 日期格式的输入。

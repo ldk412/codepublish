@@ -1,5 +1,5 @@
 -- @testpoint: Regress, Function, DDL_Horology
--- @owner: chaiziqi
+-- @owner: zhangwenlin
 
 -- 测试用例 11：测试时间戳的 OVERLAPS 运算
 -- 用例描述：测试时间戳的 OVERLAPS 运算。

@@ -1,0 +1,16 @@
+-- @testpoint: Regress, Function, DML_Insert
+-- @owner: zhangrongzhen 
+-- 测试用例10：验证插入大文本数据后的结果，成功
+SELECT col1, col2, char_length(col3) FROM inserttest;
+-- 预期结果：
+--  col1 | col2 | char_length 
+-- ------+------+-------------
+--       |    3 |           7
+--       |    5 |           7
+--       |    5 |           4
+--       |    7 |           7
+--    10 |   20 |           2
+--    -1 |    2 |           7
+--     2 |    3 |          15
+--    30 |   50 |       10000
+
