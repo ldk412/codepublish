@@ -13,5 +13,5 @@ SELECT timestamp with time zone '2005-04-03 12:00-06' - interval '24 hours' AS "
 -- Step3：重置时区
 RESET TIME ZONE;
 -- 预期结果：所有查询成功
-测试用例 9：测试时间与时间间隔的算术运算
+
 

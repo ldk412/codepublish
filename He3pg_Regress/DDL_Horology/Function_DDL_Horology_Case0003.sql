@@ -15,5 +15,5 @@ SELECT timestamp with time zone 'J2452271T040506-08';
 SELECT timestamp with time zone 'J2452271T040506.789+08';
 SELECT timestamp with time zone 'J2452271T040506.789-08';
 -- 预期结果：所有查询成功
-测试用例 4：测试日期和时间的算术运算
+
 

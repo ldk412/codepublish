@@ -13,5 +13,5 @@ SELECT '2012-12-12 12:00 America/New_York'::timestamptz;
 -- Step3：重置时区
 RESET TIME ZONE;
 -- 预期结果：所有查询成功
-测试用例 16：清理测试表
+
 

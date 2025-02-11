@@ -9,5 +9,5 @@ SELECT CAST(interval '02:03' AS time) AS "02:03:00";
 SELECT time '01:30' + interval '02:01' AS "03:31:00";
 SELECT time '01:30' - interval '02:01' AS "23:29:00";
 -- 预期结果：所有查询成功
-测试用例 10：测试时间与时间间隔的时区运算
+
 

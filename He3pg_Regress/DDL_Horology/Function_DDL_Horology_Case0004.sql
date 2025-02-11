@@ -14,5 +14,5 @@ SELECT date '2001-12-13' - interval '2 years' AS "Subtract Two Years";
 -- SELECT date '1991-02-03' - time '04:05:06' AS "Subtract Time"; -- 预期失败
 -- SELECT date '1991-02-03' - time with time zone '04:05:06 UTC' AS "Subtract Time UTC"; -- 预期失败
 -- 预期结果：加法成功，减法失败
-测试用例 5：测试时间戳与时间间隔的算术运算
+
 

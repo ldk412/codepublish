@@ -9,5 +9,5 @@ SELECT (timestamp with time zone '2000-11-27', timestamp with time zone '2000-11
 SELECT (timestamp with time zone '2000-11-26', timestamp with time zone '2000-11-27')
   OVERLAPS (timestamp with time zone '2000-11-27 12:00', timestamp with time zone '2000-11-30') AS "False";
 -- 预期结果：第一条查询返回 True，第二条查询返回 False
-测试用例 12：测试时间的 OVERLAPS 运算
+
 

@@ -11,5 +11,5 @@ SELECT (time '00:00', interval '1 hour')
 SELECT (time '00:00', interval '1 hour')
   OVERLAPS (time '01:30', interval '1 hour') AS "False";
 -- 预期结果：前两条查询返回 True，第三条查询返回 False
-测试用例 13：测试时间戳的格式化
+
 

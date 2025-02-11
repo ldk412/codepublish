@@ -9,5 +9,4 @@ SELECT timestamp without time zone '1999-03-01' - interval '1 second' AS "Feb 28
 SELECT timestamp without time zone '2000-03-01' - interval '1 second' AS "Feb 29";
 SELECT timestamp without time zone '1999-12-01' + interval '1 month - 1 second' AS "Dec 31";
 -- 预期结果：所有查询成功
-测试用例 6：测试时间戳的特殊值
 
