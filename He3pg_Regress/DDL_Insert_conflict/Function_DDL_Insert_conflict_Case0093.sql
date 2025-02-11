@@ -1,0 +1,5 @@
+-- @testpoint: Regress, Function, DDL_Insert_conflict
+-- @owner: lijing3 
+-- 测试整行引用的冲突处理，预期成功
+insert into insertconflicttest as i values (23, 'Avocado') on conflict (key) do update set fruit = excluded.*::text
+  returning *;
