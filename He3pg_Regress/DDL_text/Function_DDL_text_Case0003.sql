@@ -1,0 +1,9 @@
+-- @testpoint: Regress, Function, DDL_text
+-- @owner:jiamin
+--检查表是否存在，如果存在先删除表，预期成功
+drop table if exists TEXT_TBL;
+-- 创建表 TEXT_TBL，成功
+CREATE TABLE TEXT_TBL (f1 text);
+-- 删除表，成功
+DROP TABLE TEXT_TBL;
+
