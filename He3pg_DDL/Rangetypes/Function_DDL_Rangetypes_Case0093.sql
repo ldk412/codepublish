@@ -1,0 +1,13 @@
+-- @testpoint: Regress, Function, DDL_Rangetypes
+-- @owner: liangjingwen 
+-- 查询范围类型数据
+SELECT tr, isempty(tr), lower(tr), upper(tr) FROM textrange_test;
+-- 结果：
+--  tr   | isempty | lower | upper 
+-- -------+---------+-------+-------
+--  (,)   | f       |       | 
+--  [a,)  | f       | a     | 
+--  (,q)  | f       |       | q
+--  [b,g) | f       | b     | g
+--  empty | t       |       | 
+--  [d,d] | f       | d     | d

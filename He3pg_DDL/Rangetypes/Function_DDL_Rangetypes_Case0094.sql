@@ -1,0 +1,13 @@
+-- @testpoint: Regress, Function, DDL_Rangetypes
+-- @owner: liangjingwen 
+-- 查询范围类型数据
+SELECT tr, lower_inc(tr), lower_inf(tr), upper_inc(tr), upper_inf(tr) FROM textrange_test;
+-- 结果：
+--  tr   | lower_inc | lower_inf | upper_inc | upper_inf 
+-- -------+-----------+-----------+-----------+-----------
+--  (,)   | f         | t         | f         | t
+--  [a,)  | t         | f         | f         | t
+--  (,q)  | f         | t         | f         | f
+--  [b,g) | t         | f         | f         | f
+--  empty | f         | f         | f         | f
+--  [d,d] | t         | f         | t         | f

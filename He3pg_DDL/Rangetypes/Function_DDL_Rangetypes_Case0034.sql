@@ -1,0 +1,13 @@
+-- @testpoint: Regress, Function, DDL_Rangetypes
+-- @owner: liangjingwen 
+-- 查询范围类型数据
+SELECT nr, isempty(nr), lower(nr), upper(nr) FROM numrange_test;
+-- 结果：
+--    nr     | isempty | lower | upper 
+-- -----------+---------+-------+-------
+--  (,)       | f       |       |      
+--  [3,)      | f       |     3 |      
+--  (,5)      | f       |       |     5
+--  [1.1,2.2) | f       |    1.1|    2.2
+--  empty     | t       |       |      
+--  [1.7,1.7] | f       |    1.7|    1.7
