@@ -1,6 +1,6 @@
 -- @testpoint: Regress, Function, DDL_Geometry
 -- @owner: zhangwenlin 
-用例描述：将PATH_TBL表中的路径转换为多边形。
+-- 用例描述：将PATH_TBL表中的路径转换为多边形。
 
 -- Step1：将路径转换为多边形（仅闭合路径），成功
 SELECT '' AS four, polygon(f1)
