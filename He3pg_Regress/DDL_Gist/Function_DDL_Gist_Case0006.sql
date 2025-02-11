@@ -6,5 +6,4 @@
 alter index gist_pointidx SET (fillfactor = 40);
 reindex index gist_pointidx;
 -- 预期结果：索引重建成功，fillfactor设置生效。
-测试用例7：创建表并插入数据用于索引测试
 

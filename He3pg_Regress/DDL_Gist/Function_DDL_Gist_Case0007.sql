@@ -11,5 +11,3 @@ select box(point(0.05*i, 0.05*i), point(0.05*i, 0.05*i)),
 from generate_series(0,10000) as i;
 vacuum analyze gist_tbl;
 -- 预期结果：表和数据插入成功。
-测试用例8：验证point类型的GiST索引的Index-only扫描
-

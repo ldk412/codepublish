@@ -8,5 +8,4 @@ explain (costs off)
 select p, c from gist_tbl
 where p <@ box(point(5,5), point(6, 6));
 -- 预期结果：查询计划显示不使用Index-only扫描。
-测试用例15：执行circle类型的GiST索引查询
 
