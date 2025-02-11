@@ -1,0 +1,3 @@
+-- @testpoint: Regress, Function, DQL_with
+-- @owner: jikang 
+-- 测试用例中，规则 `y_rule` 会将删除操作转换为插入操作，因此不会真正删除数据
