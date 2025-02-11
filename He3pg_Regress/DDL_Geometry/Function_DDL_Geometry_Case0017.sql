@@ -1,6 +1,6 @@
 -- @testpoint: Regress, Function, DDL_Geometry
 -- @owner: zhangwenlin 
-用例描述：检查POINT_TBL表中的点是否包含在POLYGON_TBL表中的多边形内。
+-- 用例描述：检查POINT_TBL表中的点是否包含在POLYGON_TBL表中的多边形内。
 
 -- Step1：检查点是否包含在多边形内，成功
 SELECT '' AS twentyfour, p.f1, poly.f1, poly.f1 @> p.f1 AS contains

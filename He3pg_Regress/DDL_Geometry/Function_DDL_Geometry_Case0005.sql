@@ -1,6 +1,6 @@
 -- @testpoint: Regress, Function, DDL_Geometry
 -- @owner: zhangwenlin 
-用例描述：检查POINT_TBL表中的点是否垂直。
+-- 用例描述：检查POINT_TBL表中的点是否垂直。
 
 -- Step1：使用isvertical函数检查点是否垂直，成功
 SELECT '' AS one, p1.f1
