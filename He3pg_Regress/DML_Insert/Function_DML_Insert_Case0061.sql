@@ -1,0 +1,22 @@
+-- @testpoint: Regress, Function, DML_Insert
+-- @owner: zhangrongzhen 
+-- 测试用例61：验证插入数据后的结果，成功
+SELECT tableoid::regclass AS part, a, a % 4 AS "remainder = a % 4" FROM hash_parted ORDER BY part;
+-- 预期结果：
+--  part  | a  | remainder = a % 4 
+--------+----+-------------------
+-- hpart0 |  4 |                 0
+-- hpart0 |  8 |                 0
+-- hpart0 | 12 |                 0
+-- hpart0 | 16 |                 0
+-- hpart1 |  1 |                 1
+-- hpart1 |  5 |                 1
+-- hpart1 |  9 |                 1
+-- hpart2 |  2 |                 2
+-- hpart2 |  6 |                 2
+-- hpart2 | 10 |                 2
+-- hpart3 |  3 |                 3
+-- hpart3 |  7 |                 3
+-- hpart3 | 11 |                 3
+-- (13 rows)
+
