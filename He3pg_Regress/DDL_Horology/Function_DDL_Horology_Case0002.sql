@@ -1,5 +1,5 @@
 -- @testpoint: Regress, Function, DDL_Horology
--- @owner: chaiziqi
+-- @owner: zhangwenlin
 
 -- 测试用例 2：测试时间戳输入格式
 -- 用例描述：测试各种时间戳输入格式是否正确。

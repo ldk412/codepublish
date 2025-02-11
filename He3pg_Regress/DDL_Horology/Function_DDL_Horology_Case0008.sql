@@ -1,5 +1,5 @@
 -- @testpoint: Regress, Function, DDL_Horology
--- @owner: chaiziqi
+-- @owner: zhangwenlin
 
 -- 测试用例 8：测试时间戳的 DST 转换
 -- 用例描述：测试时间戳在夏令时（DST）变化时的转换。

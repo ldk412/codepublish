@@ -1,5 +1,5 @@
 -- @testpoint: Regress, Function, DDL_Horology
--- @owner: chaiziqi
+-- @owner: zhangwenlin
 
 -- 测试用例 7：测试时间戳的时区转换
 -- 用例描述：测试时间戳在不同时间区的转换。

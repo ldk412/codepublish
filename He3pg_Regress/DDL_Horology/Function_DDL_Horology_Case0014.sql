@@ -1,5 +1,5 @@
 -- @testpoint: Regress, Function, DDL_Horology
--- @owner: chaiziqi
+-- @owner: zhangwenlin
 
 -- 测试用例 14：测试时间戳的错误格式化
 -- 用例描述：测试时间戳的错误格式化。

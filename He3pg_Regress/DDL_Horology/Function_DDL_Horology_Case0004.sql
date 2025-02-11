@@ -1,5 +1,5 @@
 -- @testpoint: Regress, Function, DDL_Horology
--- @owner: chaiziqi
+-- @owner: zhangwenlin
 
 -- 测试用例 4：测试日期和时间的算术运算
 -- 用例描述：测试日期和时间的加法和减法运算。

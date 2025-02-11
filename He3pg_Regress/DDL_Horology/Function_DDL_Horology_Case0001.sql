@@ -1,5 +1,5 @@
 -- @testpoint: Regress, Function, DDL_Horology
--- @owner: chaiziqi
+-- @owner: zhangwenlin
 
 -- 测试用例 1：测试时间戳的时区行为
 -- 用例描述：测试时间戳的时区行为。
