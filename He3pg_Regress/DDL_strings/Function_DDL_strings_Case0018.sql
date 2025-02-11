@@ -1,0 +1,14 @@
+-- @testpoint: Regress, Function, DDL_strings
+-- @owner:jiamin
+-- 测试 regexp_split_to_table 函数，成功
+SELECT foo, length(foo) FROM regexp_split_to_table('the quick brown fox jumps over the lazy dog', $re$\s+$re$) AS foo;
+-- 预期结果：
+-- the   | 3
+-- quick | 5
+-- brown | 5
+-- fox   | 3
+-- jumps | 5
+-- over  | 4
+-- the   | 3
+-- lazy  | 4
+-- dog   | 3
