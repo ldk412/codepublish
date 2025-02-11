@@ -1,7 +1,8 @@
 -- @testpoint: Regress, Function, DDL_Inherit
 -- @owner: lijing3 
 --6：验证继承表的更新操作（带子查询）
-drop table if exists some_tab;
+drop table if exists some_tab cascade;
+drop table if exists some_tab_child cascade;
 create table some_tab (a int, b int);
 create table some_tab_child () inherits (some_tab);
 insert into some_tab_child values(1,2);
