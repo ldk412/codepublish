@@ -1,6 +1,6 @@
 -- @owner: opentestcase006
 -- @date: 2020/11/9
--- @testpoint: opengauss比较操作符>=，二进制类型
+-- @testpoint: 比较操作符>=，二进制类型
 
 -- 二进制类型,比较的是数值大小
 SELECT '101010101010'::blob >= '101010101009'::blob;
