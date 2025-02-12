@@ -1,5 +1,4 @@
--- @owner: opentestcase006
--- @date: 2020/11/9
+-- @owner: yuchen
 -- @testpoint: 比较操作符>=,几何类型
 -- 几何类型，比较的是面积大小
 SELECT box'(1,1),(2,3)' >= box'(1,1),(2,2)';
