@@ -9,4 +9,3 @@ WHERE o.opcmethod != 403 OR
      (o.opcintype = 'pg_catalog.anyarray'::regtype AND
       EXISTS(select 1 from pg_catalog.pg_type where
              oid = p1.rngsubtype and typelem != 0 and typlen = -1)));
--- 预期结果：(0 rows)

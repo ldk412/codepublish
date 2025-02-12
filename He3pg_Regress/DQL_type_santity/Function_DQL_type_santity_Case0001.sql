@@ -10,4 +10,3 @@ WHERE p1.typnamespace = 0 OR
     NOT p1.typisdefined OR
     (p1.typalign NOT IN ('c', 's', 'i', 'd')) OR
     (p1.typstorage NOT IN ('p', 'x', 'e', 'm'));
--- 预期结果：(0 rows)

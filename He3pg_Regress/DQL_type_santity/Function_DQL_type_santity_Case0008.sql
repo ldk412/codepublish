@@ -10,4 +10,3 @@ WHERE p1.typtype = 'r' AND
     (p1.typalign != (CASE WHEN p2.typalign = 'd' THEN 'd'::"char"
                           ELSE 'i'::"char" END)
      OR p2.oid IS NULL);
--- 预期结果：(0 rows)

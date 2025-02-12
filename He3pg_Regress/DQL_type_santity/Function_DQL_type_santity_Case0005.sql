@@ -9,4 +9,3 @@ WHERE p1.typtype NOT IN ('c', 'd', 'p') AND p1.typname NOT LIKE E'\\_%'
     (SELECT 1 FROM pg_type AS p2
      WHERE p2.typname = ('_' || p1.typname)::name AND
            p2.typelem = p1.oid AND p1.typarray = p2.oid);
--- 预期结果：(0 rows)

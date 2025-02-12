@@ -9,4 +9,3 @@ WHERE p1.typsend = p2.oid AND NOT
      (p2.proargtypes[0] = p1.oid OR
       (p2.oid = 'array_send'::regproc AND
        p1.typelem != 0 AND p1.typlen = -1)));
--- 预期结果：(0 rows)
