@@ -3,6 +3,11 @@
 -- 测试用例 63：分区聚合（并行计算，单级分区）
 
 -- 分区聚合（并行计算，单级分区），预期成功
+drop table if exists pagg_tab_para;
+drop table if exists pagg_tab_para_p1;
+drop table if exists pagg_tab_para_p2;
+drop table if exists pagg_tab_para_p3;
+
 CREATE TABLE pagg_tab_para(x int, y int) PARTITION BY RANGE(x);
 CREATE TABLE pagg_tab_para_p1 PARTITION OF pagg_tab_para FOR VALUES FROM (0) TO (10);
 CREATE TABLE pagg_tab_para_p2 PARTITION OF pagg_tab_para FOR VALUES FROM (10) TO (20);

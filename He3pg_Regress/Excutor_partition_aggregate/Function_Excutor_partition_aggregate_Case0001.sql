@@ -38,3 +38,5 @@ drop table if exists pagg_tab_para;
 drop table if exists pagg_tab_para_p1;
 drop table if exists pagg_tab_para_p2;
 drop table if exists pagg_tab_para_p3;
+
+--创建表脚本，用例2,3,4,26,46,52,63

@@ -3,6 +3,10 @@
 -- 测试用例 46：分区聚合（多级分区）
 
 -- 分区聚合（多级分区），预期成功
+drop table if exists pagg_tab_m;
+drop table if exists pagg_tab_m_p1;
+drop table if exists pagg_tab_m_p2;
+drop table if exists pagg_tab_m_p3;
 CREATE TABLE pagg_tab_m (a int, b int, c int) PARTITION BY RANGE(a, ((a+b)/2));
 CREATE TABLE pagg_tab_m_p1 PARTITION OF pagg_tab_m FOR VALUES FROM (0, 0) TO (10, 10);
 CREATE TABLE pagg_tab_m_p2 PARTITION OF pagg_tab_m FOR VALUES FROM (10, 10) TO (20, 20);

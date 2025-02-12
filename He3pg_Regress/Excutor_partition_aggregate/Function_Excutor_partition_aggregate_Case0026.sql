@@ -3,6 +3,16 @@
 -- 测试用例 26：分区聚合（JOIN 查询）
 
 -- 分区聚合（JOIN 查询），预期成功
+drop table if exists pagg_tab1;
+drop table if exists pagg_tab1_p1;
+drop table if exists pagg_tab1_p2;
+drop table if exists pagg_tab1_p3;
+
+drop table if exists pagg_tab2;
+drop table if exists pagg_tab2_p1;
+drop table if exists pagg_tab2_p2;
+drop table if exists pagg_tab2_p3;
+
 CREATE TABLE pagg_tab1(x int, y int) PARTITION BY RANGE(x);
 CREATE TABLE pagg_tab1_p1 PARTITION OF pagg_tab1 FOR VALUES FROM (0) TO (10);
 CREATE TABLE pagg_tab1_p2 PARTITION OF pagg_tab1 FOR VALUES FROM (10) TO (20);

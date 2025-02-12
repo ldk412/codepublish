@@ -3,6 +3,16 @@
 -- 测试用例 52：分区聚合（多级分区，多列分区键）
 
 -- 分区聚合（多级分区，多列分区键），预期成功
+drop table if exists pagg_tab_ml;
+drop table if exists pagg_tab_ml_p1;
+drop table if exists pagg_tab_ml_p2;
+drop table if exists pagg_tab_ml_p2_s1;
+drop table if exists pagg_tab_ml_p2_s2;
+
+drop table if exists pagg_tab_ml_p3;
+drop table if exists pagg_tab_ml_p3_s1;
+drop table if exists pagg_tab_ml_p3_s2;
+
 CREATE TABLE pagg_tab_ml (a int, b int, c text) PARTITION BY RANGE(a);
 CREATE TABLE pagg_tab_ml_p1 PARTITION OF pagg_tab_ml FOR VALUES FROM (0) TO (10);
 CREATE TABLE pagg_tab_ml_p2 PARTITION OF pagg_tab_ml FOR VALUES FROM (10) TO (20) PARTITION BY LIST (c);
