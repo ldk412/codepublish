@@ -1,0 +1,19 @@
+-- @testpoint: Regress, Function, DDL_text
+-- @owner:jiamin
+-- 测试 left 和 right 函数，成功
+SELECT i, left('ahoj', i), right('ahoj', i) FROM generate_series(-5, 5) t(i) ORDER BY i;
+-- 预期结果：
+-- i  | left | right
+-- ----+------+-------
+--  -5 |      |
+--  -4 |      |
+--  -3 | a    | j
+--  -2 | ah   | oj
+--  -1 | aho  | hoj
+--   0 |      |
+--   1 | a    | j
+--   2 | ah   | oj
+--   3 | aho  | hoj
+--   4 | ahoj | ahoj
+--   5 | ahoj | ahoj
+-- (11 rows)

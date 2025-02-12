@@ -1,0 +1,13 @@
+-- @testpoint: Regress, Function, DDL_Rangetypes
+-- @owner: liangjingwen 
+-- 查询范围类型数据
+SELECT nr, lower_inc(nr), lower_inf(nr), upper_inc(nr), upper_inf(nr) FROM numrange_test;
+-- 结果：
+--    nr     | lower_inc | lower_inf | upper_inc | upper_inf 
+-- -----------+-----------+-----------+-----------+-----------
+--  (,)       | f         | t         | f         | t
+--  [3,)      | t         | f         | f         | t
+--  (,5)      | f         | t         | f         | f
+--  [1.1,2.2) | t         | f         | f         | f
+--  empty     | f         | f         | f         | f
+--  [1.7,1.7] | t         | f         | t         | f

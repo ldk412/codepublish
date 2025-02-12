@@ -12,3 +12,6 @@ GROUP BY x.b ORDER BY x.b;
 --  2 |     2
 --  3 |     3
 --  4 |     4
+
+-- 清理环境
+DROP TABLE IF EXISTS test_missing_target;
