@@ -1,0 +1,15 @@
+-- @testpoint: Regress, Function, DDL_rowtypes
+-- @owner:jiamin
+--检查资源
+drop table if exists people;
+drop table if exists fullname;
+-- 创建临时表 fullname，成功
+create temp table fullname (first text, last text);
+
+-- 创建临时表 people，成功
+create temp table people (fn fullname, bd date);
+
+
+-- 清理资源
+drop table  people;
+drop table  fullname;
