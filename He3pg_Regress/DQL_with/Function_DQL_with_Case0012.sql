@@ -1,8 +1,8 @@
 -- @testpoint: Regress, Function, DQL_with
 -- @owner: jikang 
--- 测试用例 14：In a perfect world, this would work and resolve the literal as int ...（预期失败）
+-- 测试用例 14：In a perfect world, this would work and resolve the literal as int ...（预期失败，不支持）
 
--- In a perfect world, this would work and resolve the literal as int ...，预期失败
+-- In a perfect world, this would work and resolve the literal as int ...，预期失败，不支持
 WITH RECURSIVE t(n) AS (
     SELECT '7'
 UNION ALL

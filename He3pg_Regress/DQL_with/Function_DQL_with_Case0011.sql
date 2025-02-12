@@ -1,8 +1,8 @@
 -- @testpoint: Regress, Function, DQL_with
 -- @owner: jikang 
--- 测试用例 13：WITH RECURSIVE - SELECT 'foo'（预期成功）
+-- 测试用例 13：WITH RECURSIVE - SELECT 'foo'（预期失败，不支持）
 
--- WITH RECURSIVE - SELECT 'foo'，预期成功
+-- WITH RECURSIVE - SELECT 'foo'，预期失败，不支持
 WITH RECURSIVE t(n) AS (
     SELECT 'foo'
 UNION ALL
