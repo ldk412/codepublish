@@ -6,3 +6,5 @@
 CREATE TEMP TABLE test (i INT);
 WITH test AS (SELECT 42) INSERT INTO test SELECT * FROM test;
 SELECT * FROM test;
+
+drop table if exists test;
