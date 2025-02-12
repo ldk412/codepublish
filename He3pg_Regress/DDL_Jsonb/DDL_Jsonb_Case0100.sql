@@ -1,7 +1,7 @@
 -- @testpoint: Regress, Function, Jsonb
 -- @owner: chenxumei
 
--- 测试用例100: 验证jsonb的排序和哈希聚合功能
+-- 测试用例100：验证jsonb的排序和哈希聚合功能
 -- Step1: 统计testjsonb表中不同jsonb值的数量
 SELECT count(distinct j) FROM testjsonb;
 -- 预期结果：返回testjsonb表中不同jsonb值的数量
@@ -24,3 +24,4 @@ SELECT distinct * FROM (values (jsonb '{}' || ''::text),('{}')) v(j);
 RESET enable_hashagg;
 RESET enable_sort;
 -- 预期结果：恢复默认设置
+

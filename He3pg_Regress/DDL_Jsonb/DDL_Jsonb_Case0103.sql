@@ -1,7 +1,7 @@
 -- @testpoint: Regress, Function, Jsonb
 -- @owner: chenxumei
 
--- 测试用例103: 验证jsonb的嵌套测试功能
+-- 测试用例103：验证jsonb的嵌套测试功能
 -- Step1: 测试jsonb对象的嵌套结构
 SELECT '{"ff":{"a":12,"b":16}}'::jsonb;
 -- 预期结果：返回jsonb对象{"ff":{"a":12,"b":16}}
@@ -23,3 +23,4 @@ SELECT
   ('{"ff":{"a":12,"b":16},"qq":123,"x":[1,2],"Y":null}'::jsonb ->> 'Y') IS NULL AS t,
    '{"ff":{"a":12,"b":16},"qq":123,"x":[1,2],"Y":null}'::jsonb -> 'x';
 -- 预期结果：依次返回jsonb对象{"a":12,"b":16}、123、True、True、[1,2]
+

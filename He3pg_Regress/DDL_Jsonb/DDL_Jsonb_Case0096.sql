@@ -1,7 +1,7 @@
 -- @testpoint: Regress, Function, Jsonb
 -- @owner: chenxumei
 
--- 测试用例96: 验证jsonb的索引功能
+-- 测试用例96：验证jsonb的索引功能
 -- Step1: 查询符合条件的记录数
 SELECT count(*) FROM testjsonb WHERE j @> '{"wait":null}';
 -- 预期结果：返回符合条件的记录数
@@ -50,3 +50,4 @@ SELECT count(*) FROM testjsonb WHERE j ?| ARRAY['public','disabled'];
 -- 预期结果：返回符合条件的记录数
 SELECT count(*) FROM testjsonb WHERE j ?& ARRAY['public','disabled'];
 -- 预期结果：返回符合条件的记录数
+

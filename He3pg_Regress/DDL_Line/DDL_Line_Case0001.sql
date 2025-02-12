@@ -11,8 +11,8 @@ INSERT INTO LINE_TBL VALUES ('(0,0),(6,6)');
 INSERT INTO LINE_TBL VALUES ('10,-10 ,-5,-4');
 INSERT INTO LINE_TBL VALUES ('[(1,0),(1,0)]');
 -- Step3：插入无效数据（用于测试解析器）
-INSERT INTO LINE_TBL VALUES ('[-1e6,2e2,3e5, -4e1]'); -- invalid
-INSERT INTO LINE_TBL VALUES ('(11,22,33,44)'); -- invalid
+INSERT INTO LINE_TBL VALUES ('[-1e6,2e2,3e5, -4e1]'); -- valid
+INSERT INTO LINE_TBL VALUES ('(11,22,33,44)'); -- valid
 INSERT INTO LINE_TBL VALUES ('{0,0,1}'); -- invalid
 INSERT INTO LINE_TBL VALUES ('(3asdf,2 ,3,4r2)'); -- invalid
 INSERT INTO LINE_TBL VALUES ('[1,2,3, 4'); -- invalid

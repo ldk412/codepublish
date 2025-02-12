@@ -8,5 +8,5 @@ SELECT rec FROM jsonb_populate_record(
 		row('x',3,'2012-12-31 15:30:56')::jbpop,NULL)::jsbrec,
 	'{"rec": {"a": "abc", "c": "01.02.2003", "x": 43.2}}'
 ) q;
--- 预期结果：返回记录类型字段，字段 rec 被正确填充为复杂对象
+-- 预期结果：失败，date/time field value out of range: "01.02.2003"
 

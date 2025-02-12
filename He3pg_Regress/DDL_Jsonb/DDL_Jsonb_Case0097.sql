@@ -1,7 +1,7 @@
 -- @testpoint: Regress, Function, Jsonb
 -- @owner: chenxumei
 
--- 测试用例97: 验证jsonb数组元素的索引功能
+-- 测试用例97：验证jsonb数组元素的索引功能
 -- Step1: 创建GIN索引用于数组元素的查询
 CREATE INDEX jidx_array ON testjsonb USING gin((j->'array'));
 -- 预期结果：成功创建GIN索引
@@ -14,3 +14,4 @@ SELECT count(*) FROM testjsonb WHERE j->'array' ? '5'::text;
 -- Step4: 验证数组中包含特定标量值的记录数
 SELECT count(*) FROM testjsonb WHERE j->'array' @> '5'::jsonb;
 -- 预期结果：返回符合条件的记录数
+

@@ -5,7 +5,7 @@
 -- 用例描述：验证 jsonb_populate_record 函数是否可以正确填充自定义类型 jsbrec 的数组字段 ia2d
 -- Step1：验证填充数组字段 ia2d 为二维数组
 SELECT ia2d FROM jsonb_populate_record(NULL::jsbrec, '{"ia2d": [[1, "2"], [null, 4]]}') q;
--- 预期结果：返回二维数组 [[1, 2], [null, 4]]，字段 ia2d 被正确填充
+-- 预期结果：失败，check constraint "jsb_int_array_2d_check"
 -- Step2：验证填充数组字段 ia2d 为三维数组
 SELECT ia2d FROM jsonb_populate_record(NULL::jsbrec, '{"ia2d": [[1, "2", 3], [null, 5, 6]]}') q;
 -- 预期结果：返回三维数组 [[1, 2, 3], [null, 5, 6]]，字段 ia2d 被正确填充

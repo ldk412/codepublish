@@ -7,14 +7,14 @@ SELECT ca FROM jsonb_populate_record(NULL::jsbrec, '{"ca": null}') q;
 -- 预期结果：返回 NULL，因为 JSONB 中的值为 null
 -- Step2：验证填充字段 ca 为整数
 SELECT ca FROM jsonb_populate_record(NULL::jsbrec, '{"ca": 123}') q;
--- 预期结果：返回 NULL，字段 ca 是数组类型，不能直接赋值为整数
+-- 预期结果：失败，expected JSON array
 -- Step3：验证填充字段 ca 为一维数组
 SELECT ca FROM jsonb_populate_record(NULL::jsbrec, '{"ca": [1, "2", null, 4]}') q;
 -- 预期结果：返回数组 [1, "2", null, 4]，字段 ca 被正确填充为一维数组
 -- Step4：验证填充字段 ca 为嵌套数组
 SELECT ca FROM jsonb_populate_record(NULL::jsbrec, '{"ca": ["aaaaaaaaaaaaaaaa"]}') q;
--- 预期结果：返回数组 ["aaaaaaaaaaaaaaaa"]，字段 ca 被正确填充为嵌套数组
+-- 预期结果：失败，value too long for type character(10)
 -- Step5：验证填充字段 ca 为不规则嵌套数组
 SELECT ca FROM jsonb_populate_record(NULL::jsbrec, '{"ca": [[1, 2, 3], {"k": "v"}]}') q;
--- 预期结果：返回数组 [[1, 2, 3], {"k": "v"}]，字段 ca 被正确填充为不规则嵌套数组
+-- 预期结果：失败，expected JSON array
 

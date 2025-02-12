@@ -20,5 +20,5 @@ SELECT ia3 FROM jsonb_populate_record(NULL::jsbrec, '{"ia3": [ [[1, 2], [3, 4]],
 -- 预期结果：返回三维数组 [ [[1, 2], [3, 4]], [[5, 6], [7, 8]] ]，字段 ia3 被正确填充
 -- Step6：验证填充数组字段 ia3 为不规则三维数组
 SELECT ia3 FROM jsonb_populate_record(NULL::jsbrec, '{"ia3": [ [[1, 2], [3, 4]], [[5, 6], [7, 8], [9, 10]] ]}') q;
--- 预期结果：返回三维数组 [ [[1, 2], [3, 4]], [[5, 6], [7, 8], [9, 10]] ]，字段 ia3 被正确填充
+-- 预期结果：失败，Multidimensional arrays must have sub-arrays with matching dimensions.
 

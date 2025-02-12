@@ -1,7 +1,7 @@
 -- @testpoint: Regress, Function, Jsonb
 -- @owner: chenxumei
 
--- 测试用例102: 验证jsonb的GIN路径操作类索引功能
+-- 测试用例102：验证jsonb的GIN路径操作类索引功能
 -- Step1: 删除现有btree索引
 DROP INDEX jidx;
 -- 预期结果：成功删除btree索引
@@ -28,3 +28,4 @@ RESET enable_seqscan;
 -- Step5: 删除GIN路径操作类索引
 DROP INDEX jidx;
 -- 预期结果：成功删除GIN路径操作类索引
+

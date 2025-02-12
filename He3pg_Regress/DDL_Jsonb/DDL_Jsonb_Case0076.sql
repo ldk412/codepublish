@@ -13,5 +13,5 @@ SELECT c FROM jsonb_populate_record(NULL::jsbrec, '{"c": "aaaaaaaaaa"}') q;
 -- 预期结果：返回 "aaaaaaaaaa"，字段 c 被正确填充为长度为10的字符串
 -- Step4：验证填充字段 c 为长度超过10的字符串
 SELECT c FROM jsonb_populate_record(NULL::jsbrec, '{"c": "aaaaaaaaaaaaa"}') q;
--- 预期结果：返回 "aaaaaaaaaaaaa"，字段 c 被正确填充为长度超过10的字符串
+-- 预期结果：失败，value too long for type character(10)
 

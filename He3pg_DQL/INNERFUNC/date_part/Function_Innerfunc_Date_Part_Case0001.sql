@@ -1,5 +1,4 @@
--- @owner: opentestcase005
--- @date: 2022/11/20
+-- @owner: fanfada
 -- @testpoint: date_part函数入参给interval类型的时间段
 --step1:建表;expect:成功
 drop table if exists t_date_part0030;

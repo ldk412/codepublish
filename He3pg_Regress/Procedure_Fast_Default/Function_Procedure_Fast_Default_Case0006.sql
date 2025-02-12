@@ -4,8 +4,7 @@
 CREATE TABLE has_volatile AS
 SELECT * FROM generate_series(1,10) id;
 CREATE EVENT TRIGGER has_volatile_rewrite
-                  ON table_rewrite
-   EXECUTE PROCEDURE log_rewrite();
+    ON table_rewrite EXECUTE FUNCTION log_rewrite();
 -- only the last of these should trigger a rewrite
 ALTER TABLE has_volatile ADD col1 int;
 ALTER TABLE has_volatile ADD col2 int DEFAULT 1;

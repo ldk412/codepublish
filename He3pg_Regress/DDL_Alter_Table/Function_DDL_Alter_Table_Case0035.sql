@@ -1,0 +1,14 @@
+-- @testpoint: Regress, Function, DDL_Alter_Table
+-- @owner: chenxumei
+
+--测试用例35: 测试外键约束的可延迟性（IMMEDIATE）。预期结果：成功
+--Step1: 创建外键约束
+ALTER TABLE FKTABLE ADD CONSTRAINT fkdi FOREIGN KEY(ftest1) REFERENCES PKTABLE
+  ON DELETE CASCADE ON UPDATE NO ACTION DEFERRABLE INITIALLY IMMEDIATE;
+
+--Step2: 插入数据
+INSERT INTO PKTABLE VALUES (3);
+INSERT INTO FKTABLE VALUES (3); -- 成功
+
+
+

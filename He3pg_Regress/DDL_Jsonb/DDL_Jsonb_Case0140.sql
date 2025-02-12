@@ -8,13 +8,13 @@ SELECT 'true'::jsonb::bool;
 -- 预期结果：返回布尔值true
 -- Step2：验证空数组到布尔值的转换
 SELECT '[]'::jsonb::bool;
--- 预期结果：返回布尔值false
+-- 预期结果：失败，cannot cast jsonb array to type boolean
 -- Step3：验证浮点数转换
 SELECT '1.0'::jsonb::float;
 -- 预期结果：返回浮点数1.0
 -- Step4：验证包含浮点数的数组到浮点数的转换
 SELECT '[1.0]'::jsonb::float;
--- 预期结果：返回浮点数1.0
+-- 预期结果：失败，cannot cast jsonb array to type double precision
 -- Step5：验证整数转换
 SELECT '12345'::jsonb::int4;
 -- 预期结果：返回整数12345
@@ -26,7 +26,7 @@ SELECT '12345'::jsonb::numeric;
 -- 预期结果：返回数值12345
 -- Step8：验证空对象到数值的转换
 SELECT '{}'::jsonb::numeric;
--- 预期结果：返回数值0
+-- 预期结果：失败，cannot cast jsonb object to type numeric
 -- Step9：验证浮点数到数值的转换
 SELECT '12345.05'::jsonb::numeric;
 -- 预期结果：返回数值12345.05
