@@ -1,5 +1,4 @@
 -- @owner: huangwei
--- @date: 2020-06-12
 -- @testpoint: 聚集函数var_samp，入参为字符串，合理报错
 
 drop table if exists t_nvl_rca_tab;
