@@ -3,6 +3,7 @@
 -- 测试用例 24：Another reverse-listing example - CREATE VIEW sums_1_100（预期成功）
 
 -- Another reverse-listing example - CREATE VIEW sums_1_100，预期成功
+drop view if exists sums_1_100;
 CREATE VIEW sums_1_100 AS
 WITH RECURSIVE t(n) AS (
     VALUES (1)

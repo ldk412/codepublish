@@ -3,6 +3,7 @@
 -- 测试用例 30：test cycle detection（预期成功）
 
 -- test cycle detection，预期成功
+drop table if exists graph;
 create temp table graph( f int, t int, label text );
 insert into graph values
     (1, 2, 'arc 1 -> 2'),
