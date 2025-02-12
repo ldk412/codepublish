@@ -11,4 +11,3 @@ WHERE p1.typreceive = p2.oid AND NOT
      (p2.pronargs = 3 AND p2.proargtypes[0] = 'internal'::regtype AND
       p2.proargtypes[1] = 'oid'::regtype AND
       p2.proargtypes[2] = 'int4'::regtype));
--- 预期结果：(0 rows)

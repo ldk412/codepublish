@@ -9,4 +9,3 @@ WHERE p1.typbyval AND
     (p1.typlen != 2 OR p1.typalign != 's') AND
     (p1.typlen != 4 OR p1.typalign != 'i') AND
     (p1.typlen != 8 OR p1.typalign != 'd');
--- 预期结果：(0 rows)

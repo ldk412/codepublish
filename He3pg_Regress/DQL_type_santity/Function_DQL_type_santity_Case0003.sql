@@ -6,4 +6,3 @@ SELECT p1.oid, p1.typname
 FROM pg_type AS p1
 WHERE p1.typstorage != 'p' AND
     (p1.typbyval OR p1.typlen != -1);
--- 预期结果：(0 rows)

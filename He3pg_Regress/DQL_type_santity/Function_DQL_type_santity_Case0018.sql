@@ -7,4 +7,3 @@ FROM pg_attribute AS p1
 WHERE p1.attrelid = 0 OR p1.atttypid = 0 OR p1.attnum = 0 OR
     p1.attcacheoff != -1 OR p1.attinhcount < 0 OR
     (p1.attinhcount = 0 AND NOT p1.attislocal);
--- 预期结果：(0 rows)

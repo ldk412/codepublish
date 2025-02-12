@@ -5,4 +5,3 @@
 SELECT p1.oid, p1.typname
 FROM pg_type AS p1
 WHERE (p1.typinput = 0 OR p1.typoutput = 0);
--- 预期结果：(0 rows)

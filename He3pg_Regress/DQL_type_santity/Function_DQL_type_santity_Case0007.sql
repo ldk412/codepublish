@@ -6,4 +6,3 @@ SELECT p1.oid, p1.typname
 FROM pg_type AS p1
 WHERE p1.typtype = 'r' AND
    NOT EXISTS (SELECT 1 FROM pg_range r WHERE rngtypid = p1.oid);
--- 预期结果：(0 rows)
