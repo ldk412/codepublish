@@ -11,3 +11,5 @@ drop table pp_intrangepart;
 drop table inh_lp1;
 drop table inh_lp2;
 drop table inh_lp;
+drop table pp_arrpart;
+drop table pp_lp;
