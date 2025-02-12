@@ -14,3 +14,5 @@ set constraint_exclusion to 'on';
 explain (costs off) select * from listp1 where a = 2;
 
 -- 预期结果：不扫描任何分区
+
+drop table listp;

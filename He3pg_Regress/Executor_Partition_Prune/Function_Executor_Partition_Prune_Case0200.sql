@@ -1,5 +1,6 @@
 -- @testpoint: Regress, Function, Executor_Partition_Prune
 -- @owner: huangwei
+drop table if exists pp_arrpart;
 -- 创建表并分区
 create table pp_arrpart (a int[]) partition by list (a);
 create table pp_arrpart1 partition of pp_arrpart for values in ('{1}');

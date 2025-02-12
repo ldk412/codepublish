@@ -1,5 +1,6 @@
 -- @testpoint: Regress, Function, Executor_Partition_Prune
 -- @owner: huangwei
+drop table if exists pp_lp;
 -- 创建表并分区
 create table pp_lp (a int, value int) partition by list (a);
 create table pp_lp1 partition of pp_lp for values in(1);
